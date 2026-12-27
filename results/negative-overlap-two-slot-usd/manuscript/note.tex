@@ -1,0 +1,402 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathcal E}
+\newcommand{\I}{\mathcal I}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\popt}{p_{\mathrm{opt}}}
+\title{A note on unambiguous discrimination of two-position\\
+non-repeating quantum sequences with negative real overlap}
+\author{Theoretical Physics Project\\
+\small \href{https://github.com/positer/theoretical-physics}{github.com/positer/theoretical-physics}}
+\date{27 December 2026\\ \small Project technical note}
+\begin{document}
+\maketitle
+\begin{abstract}
+Murshid, Gupta and Bandyopadhyay (arXiv:2612.40653v1)
+give bounds for the optimum probability of unambiguously identifying
+uniformly distributed quantum-state sequences sampled without
+replacement from an ensemble with constant negative real overlap.
+We establish attainment of their upper bound for sequences of length
+two. For $N\geq3$ normalized parent states with common off-diagonal
+inner product $-1/(N-1)<s<0$, the optimum over joint
+positive-operator-valued measurements is
+\[
+\min\{1+2(N-2)s+(N^2-3N+3)s^2,\ (1-s)[1+(N-1)s]\}.
+\]
+The argument combines the established Gram-matrix reduction of
+unambiguous discrimination with the known adjacency spectral
+structure of the line graph of the crown graph. We give a
+self-contained proof valid for parent states in any finite-dimensional
+complex Hilbert space, including a measurement attaining the bound.
+No general result for larger sequence lengths or a restriction to
+local measurements is asserted.
+\end{abstract}
+\section{Introduction}
+Unambiguous state discrimination permits inconclusive outcomes but
+not incorrect conclusive identifications. Its standard Gram-matrix
+semidefinite formulation for linearly independent pure states and the
+optimality of equal conditional probabilities under suitable symmetry
+are well established \cite{eldar,chefles}.
+
+The non-repeating sequence problem in \cite{mgb} differs from sampling
+independently with replacement \cite{gmb24}. A sequence is a product
+of distinct members of a parent ensemble; the entire ordered
+sequence must be identified. Proposition~5 of \cite{mgb} provides
+upper and lower bounds for negative real equal overlaps when the
+sequence is shorter than the parent set. Its numerical results for $N\leq6$
+support sharpness of the upper bound. We prove
+that sharpness at two positions for every $N\geq3$, without
+relying on numerical extrapolation. Proposition~8 of \cite{mgb}
+already establishes the reduction to the least eigenvalue of the
+sequence Gram matrix.
+
+The graph spectrum used here is known \cite[Eq.~(3)]{mirafzal};
+the graph is also the arrangement graph $A(N,2)$
+\cite{arrangement}. The complete six-dimensional two-position
+Gram spectrum for $N=3$ and real equal overlaps also appears in
+\cite[Eq.~(38)]{mgrb}. The contribution of this note is the
+application of those structures to the full two-position
+negative-real optimization for arbitrary $N$, not a new graph
+spectrum, a new general Gram-matrix principle, or a first solution
+of the three-state real case.
+
+\section{Operational model and main result}
+Let $H$ be any finite-dimensional complex Hilbert space, with inner
+product conjugate-linear in the first entry. Let $\I=\{1,\ldots,N\}$
+with $N\geq3$, and suppose $\psi_i\in H$ have inner products
+\begin{equation}
+G_{ij}:=\langle\psi_i,\psi_j\rangle=
+\begin{cases}1&i=j,\\s&i\ne j,\end{cases}
+\qquad -\frac1{N-1}<s<0,\quad s\in\R .
+\label{eq:parent}
+\end{equation}
+Define the ordered unequal pairs by
+$\E=\{(i,j)\in\I^2:i\ne j\}$ and let $M=N(N-1)$.
+For $e=(i,j)\in\E$, write $\chi_e=\psi_i\otimes\psi_j$
+and assign each such state prior probability $1/M$.
+A joint POVM consists of conclusive effects $Q_e$ and an
+inconclusive effect $Q_?$ on $H\otimes H$, satisfying
+\begin{equation}
+\begin{split}
+ Q_e&\succeq0,\quad Q_?\succeq0,\quad Q_?+\sum_{e\in\E}Q_e=I,\\
+ \langle\chi_f,Q_e\chi_f\rangle&=0\quad(e\ne f).
+\end{split}
+\label{eq:povm}
+\end{equation}
+The symbol $\succeq0$ means Hermitian positive semidefinite.
+The conditional success probabilities
+$p_e=\langle\chi_e,Q_e\chi_e\rangle$ are real. Define
+$\popt$ as the supremum over these POVMs of
+$\overline p=M^{-1}\sum_ep_e$; the following theorem proves
+that the supremum is attained.
+
+\begin{theorem}\label{thm:main}
+In the model \eqref{eq:parent}--\eqref{eq:povm},
+\begin{equation}
+\boxed{\popt=\min\{R_N(s),B_N(s)\}},\qquad
+\begin{aligned}
+R_N(s)&=1+2(N-2)s+(N^2-3N+3)s^2,\\
+B_N(s)&=(1-s)[1+(N-1)s].
+\end{aligned}
+\label{eq:answer}
+\end{equation}
+A joint POVM achieves this value as its conditional success
+probability on every input pair. At
+\[
+s_*=-\frac{N-2}{N^2-2N+2}
+\]
+the two branches agree; $B_N(s)$ is the minimum for $s<s_*$ and
+$R_N(s)$ is the minimum for $s>s_*$ within the admissible interval.
+\end{theorem}
+
+\section{From actual measurements to the Gram matrix}
+For completeness, we rederive the established optimization
+principle \cite{eldar,mgb}. Put $a=1-s$ and let $J_N$ be
+the all-ones matrix. The parent Gram matrix $G=aI+sJ_N$ has
+eigenvalues $a$ on the sum-zero subspace and $1+(N-1)s$
+on the constant vector, both strictly positive.
+Its vectors are linearly independent, as are their tensor
+products indexed by distinct ordered pairs.
+Let $V:\C^\E\to H\otimes H$ have columns $\chi_e$ and let
+$K=V^*V$ (positive definite); $*$ denotes the adjoint.
+We have
+\begin{equation}
+K_{(i,j),(k,l)}=G_{ik}G_{jl}.
+\label{eq:kentry}
+\end{equation}
+
+\begin{lemma}\label{lem:feasible}
+A real vector $(p_e)_{e\in\E}$ occurs as the conditional successes
+of a POVM \eqref{eq:povm} if and only if $p_e\geq0$ for all
+$e$ and $K-\diag(p)\succeq0$.
+\end{lemma}
+\begin{proof}
+If the POVM exists, positivity and absence of errors imply
+$Q_e\chi_f=0$ for every $f\ne e$: the zero quadratic form
+is $\|Q_e^{1/2}\chi_f\|^2$. Thus $V^*Q_eV$ has only the
+possibly nonzero diagonal entry $p_e\geq0$ at index $(e,e)$.
+Compressing the inconclusive effect gives
+$V^*Q_?V=K-\diag(p)\succeq0$.
+
+Conversely, let $\mathbf e_e$ denote a coordinate vector
+in $\C^\E$ and set $w_e=VK^{-1}\mathbf e_e$.
+Then $V^*w_e=\mathbf e_e$, so the reciprocal vectors satisfy
+$\langle\chi_f,w_e\rangle=\delta_{fe}$.
+Use the conclusive effects
+$Q_e=p_e|w_e\rangle\langle w_e|$ and set $Q_?=I-\sum_eQ_e$.
+They have the required Born probabilities. To see that $Q_?$
+is positive, put $S=\operatorname{ran}(V)$ and write
+$v=Vu+v_\perp$ with $u\in\C^\E$ and $v_\perp\perp S$.
+The conclusive effects annihilate $v_\perp$ and have range in
+$S$. Consequently
+\[
+ \langle v,Q_?v\rangle
+ =u^*[K-\diag(p)]u+\|v_\perp\|^2\geq0 .
+\]
+This gives a complete measurement on the original ambient Hilbert
+space, including its unused orthogonal complement.
+\end{proof}
+
+\begin{lemma}\label{lem:transitive}
+The optimum is $\lambda_{\min}(K)$ and is attainable with
+equal conditional success on every pair.
+\end{lemma}
+\begin{proof}
+The symmetric group of $\I$ acts transitively on $\E$ by
+simultaneous relabeling of both coordinates. Its permutation
+matrices leave $K$ invariant by \eqref{eq:kentry}. From the
+matrix inequality in Lemma~\ref{lem:feasible}, conjugate by
+these permutation matrices and average over the group.
+The diagonal of the averaged success matrix is constant by
+transitivity, and this constant is $\overline p$. Thus
+$K-\overline pI\succeq0$, so every attainable average is
+at most $\lambda_{\min}(K)$. Conversely
+$p_e=\lambda_{\min}(K)>0$ is feasible by the same lemma,
+giving a measurement attaining it.
+\end{proof}
+
+\section{Two-position spectral calculation}
+Use off-diagonal arrays $x=(x_{ij})_{i\ne j}$ for $\C^\E$.
+With their standard Hermitian inner product, write
+\[
+ r_i=\sum_{l\ne i}x_{il},\qquad c_j=\sum_{k\ne j}x_{kj},
+ \qquad T=\sum_{k\ne l}x_{kl}.
+\]
+By expanding both factors of \eqref{eq:kentry},
+\begin{equation}
+(Kx)_{ij}=a^2x_{ij}+as(r_i+c_j)+s^2T\qquad(i\ne j).
+\label{eq:arrayaction}
+\end{equation}
+Let $U=\{u\in\C^N:\sum_i u_i=0\}$. The following spaces of
+arrays are mutually orthogonal and exhaust $\C^\E$:
+\[
+\begin{aligned}
+W_0&=\C\mathbf 1,\\
+W_+&=\{x:x_{ij}=u_i+u_j,\ u\in U\},\\
+W_-&=\{x:x_{ij}=u_i-u_j,\ u\in U\},\\
+W_\perp&=\{x:r_i=c_i=0\text{ for all }i\}.
+\end{aligned}
+\]
+Indeed, the elements of $W_+$ and $W_-$ have total sum zero.
+Under transpose of arrays they are respectively even and odd,
+so are orthogonal. The first three spaces span the space of
+all arrays of the form $v_i+w_j$: separate the constant and
+zero-sum parts of $v,w$ and then take the half-sum and
+half-difference of the zero-sum parts. Orthogonality to every
+such additive array is equivalent to vanishing of all row and
+column sums. Its orthogonal complement is therefore $W_\perp$,
+which proves completeness.
+
+On these subspaces, \eqref{eq:arrayaction} has the scalar actions
+\begin{equation}
+\begin{array}{c|l}
+ W_0 & a^2+2as(N-1)+s^2M=R_N(s)\\
+ W_+ & a^2+as(N-2)\\
+ W_- & a^2+asN=(1-s)[1+(N-1)s]=B_N(s)\\
+ W_\perp & a^2 .
+\end{array}
+\label{eq:eigenspaces}
+\end{equation}
+For $W_0$, the row and column sums are $(N-1)$ times the
+common entry and the total sum is $M$ times it. On $W_+$,
+$r_i=(N-2)u_i$ and $c_j=(N-2)u_j$; on $W_-$,
+$r_i=Nu_i$ and $c_j=-Nu_j$. In each case $T=0$ except on
+$W_0$, which gives all the entries in the table.
+
+Because $as<0$ and $N\geq3$, the scalar on $W_-$ is smaller
+than those on $W_+$ and $W_\perp$. Both $W_0$ and $W_-$
+are nonzero (for the latter, take any nonconstant zero-sum
+vector). Hence the least eigenvalue of $K$ is
+$\min\{R_N(s),B_N(s)\}$. By Lemma~\ref{lem:transitive}, this
+gives the optimal success and its attainability.
+
+It remains to check the stated switch. We have
+\[
+R_N(s)-B_N(s)=s[(N-2)+(N^2-2N+2)s].
+\]
+Since $N^2-2N+2-(N-1)(N-2)=N>0$, the nonzero root $s_*$
+lies strictly in the admissible interval. The factor $s$
+is negative there; thus $R_N(s)>B_N(s)$ below the root
+and $R_N(s)<B_N(s)$ above it, proving the stated branches
+and concluding the proof of Theorem~\ref{thm:main}.
+
+\section{Relation to the existing upper bound and spectrum}
+In \cite[Proposition~5, Eqs.~(22)--(24)]{mgb}, the first
+upper bound is the common row sum $R_{N,k}(s)$ of the
+$k$-position Gram matrix, while the second is
+$(1-s)^{k-1}[1+(N-1)s]$. For $k=2$, a fixed ordered pair
+has one pair at Hamming distance zero, $2(N-2)$ pairs at
+distance one, and $N^2-3N+3$ at distance two. The two terms
+of that upper bound are therefore exactly $R_N(s)$ and $B_N(s)$.
+Theorem~\ref{thm:main} attains their minimum throughout the
+admissible negative-real region. The branch crossing is an
+algebraic change of the limiting success probability, not a
+claim about a physical thermodynamic phase transition.
+
+For the graph-theoretic description, let $A$ join distinct
+ordered unequal pairs if they agree in one coordinate.
+The pairs are edges of a bipartite graph with a left and a
+right copy of $\I$, joined except at equal labels. This is
+the crown graph. The matrix $A$ is the adjacency matrix of
+its line graph. With $J_M$ the all-ones matrix of size $M$,
+\[
+K=(1-s^2)I+(s-s^2)A+s^2J_M.
+\]
+For $N\geq4$, its known adjacency spectral values are
+$2N-4$ (once), $N-2$ and $N-4$ (each $N-1$ times),
+and $-2$ (multiplicity $N^2-3N+1$)
+\cite[Eq.~(3)]{mirafzal}. At $N=3$ the line graph is a
+six-cycle with the same formula. The constant vector has
+adjacency eigenvalue $2N-4$ and $J_M$ vanishes on its
+orthogonal complement; this independently explains the
+scalar actions in \eqref{eq:eigenspaces}. Only the
+\emph{adjacency} spectrum is relevant, not the distance
+spectrum principally studied in \cite{mirafzal}.
+As a further check, for $N=3$ the four scalar values
+are $1+2s+3s^2$, $1-s$, $(1-s)(1+2s)$ and $(1-s)^2$
+with multiplicities $1,2,2,1$, respectively, as in
+\cite[Eq.~(38)]{mgrb}. Neither the graph spectral
+calculation nor this three-state special case is new.
+
+\section{Scope and formal verification}
+This result assumes equal priors, a real common negative
+overlap in the strict interval, distinct ordered pairs of
+pure states, and unrestricted joint POVMs. It does not
+determine whether local operations and classical communication
+attain the same bound. Nor does it address arbitrary overlaps,
+singular parent Gram matrices, repetitions, or sequences of
+three or more positions. The authors of \cite{mgb} explicitly
+discuss the larger problem; the present theorem only settles
+its two-position section.
+
+\paragraph{Associated formal proof.}
+An independently rebuilt Lean~4 development checks the
+operative optimality statement of Theorem~\ref{thm:main},
+including the switching comparison. It quantifies over
+arbitrary finite complex coordinate matrices for the parent
+states, with unit diagonal and common real $s$ in their
+Gram matrix. Word states are formed by products of their
+coordinates on the set of ordered unequal pairs. The
+measurement predicate includes positivity of every conclusive
+and failure effect, completeness on the entire tensor product,
+and all zero-error Born constraints. The main theorem
+establishes existence of an achieving constant success vector
+at the displayed minimum and bounds the mean of every
+achievable success vector by the same number. Choosing
+orthonormal coordinates in any finite-dimensional complex
+Hilbert space gives the physical interpretation used here.
+
+The associated development has been rebuilt in a fresh
+compiled-object directory with Lean 4.35.0 (compiler commit
+\texttt{eb6cafb7290e8bd5f2937522d8d804f58f02bafc}) and
+Mathlib commit
+\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679},
+reusing a fixed dependency cache. All eight application
+modules compiled; the independent axiom audit on the main
+operational theorem, the measurement feasibility equivalence,
+the upper bound and the sign-switch result found only
+\texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. This is a verification of the
+operational result and its stated hypotheses, not an assertion
+that every expository remark or the separate graph spectrum
+has been formalized as an independent theorem. The formal
+proof need not mirror this exposition's diagonalization.
+Earlier public Lean work on the positive-overlap problem
+\cite{trureturing} covers a different overlap range.
+The associated source archive and build evidence belong to
+this project's reproducibility materials.
+
+\paragraph{Project provenance and AI-use disclosure.}
+This is a technical note of the Theoretical Physics Project,
+not a claimed peer-reviewed publication or a statement of
+institutional endorsement. The project maintainer established the research and technical-integration direction and verification criteria. Generative AI systems participated in constructing and refining the mathematical propositions, completing and integrating proof derivations, constructing the Lean~4 formalization, and preparing the text.
+Separate AI agents reviewed the argument, inspected the
+meaning of the formal statement and rebuilt the application
+modules independently. This is independent internal
+model-assisted verification, not independent human peer
+review. The models are not listed as authors, and no
+claim of human derivation or human verification is made.
+
+\begin{thebibliography}{99}
+\bibitem{eldar}
+Y. C. Eldar,
+A semidefinite programming approach to optimal unambiguous
+discrimination of quantum states,
+\emph{IEEE Trans. Inform. Theory} \textbf{49}, 446--456 (2003).
+\href{https://doi.org/10.1109/TIT.2002.807291}{doi:10.1109/TIT.2002.807291}.
+
+\bibitem{chefles}
+A. Chefles and S. M. Barnett,
+Optimum unambiguous discrimination between linearly independent
+symmetric states,
+\emph{Physics Letters A} (1998).
+\href{https://doi.org/10.1016/S0375-9601(98)00827-5}{doi:10.1016/S0375-9601(98)00827-5}.
+
+\bibitem{mgb}
+S. Murshid, T. Gupta and S. Bandyopadhyay,
+Unambiguous discrimination of quantum sequences with non-repeating
+elements,
+\href{https://arxiv.org/abs/2612.40653v1}{arXiv:2612.40653v1}
+(24 December 2026), especially Propositions~5 and~8 and the
+numerical remarks following the proof of Proposition~5.
+
+\bibitem{gmb24}
+T. Gupta, S. Murshid and S. Bandyopadhyay,
+Unambiguous discrimination of sequences of quantum states,
+\emph{Phys. Rev. A} \textbf{109}, 052222 (2024).
+\href{https://doi.org/10.1103/PhysRevA.109.052222}{doi:10.1103/PhysRevA.109.052222}.
+
+\bibitem{mgrb}
+S. Murshid, T. Gupta, V. Russo and S. Bandyopadhyay,
+Quantum nonlocality without entanglement and state discrimination
+measures, \emph{Quantum} \textbf{10}, 2174 (2026).
+\href{https://doi.org/10.22331/q-2026-07-23-2174}{doi:10.22331/q-2026-07-23-2174};
+\href{https://arxiv.org/abs/2506.20560v3}{arXiv:2506.20560v3},
+especially Eq.~(38).
+
+\bibitem{mirafzal}
+S. M. Mirafzal,
+The distance spectrum of the line graph of the crown graph,
+\href{https://arxiv.org/abs/2508.07202v3}{arXiv:2508.07202v3}
+(21 October 2025), especially Eq.~(3).
+
+\bibitem{arrangement}
+B. F. Chen, E. Ghorbani and K. B. Wong,
+Cyclic decomposition of $k$-permutations and eigenvalues of the
+arrangement graphs,
+\href{https://arxiv.org/abs/1308.5490}{arXiv:1308.5490} (2013).
+
+\bibitem{trureturing}
+The Omega Institute, \emph{trureturing}, formal development
+\emph{Unambiguous discrimination without repeated labels},
+\href{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Quantum/PureState/NoRepetitionSequenceUnambiguousDiscrimination.html}{online blueprint};
+\href{https://github.com/the-omega-institute/trureturing/blob/0ebbadbe2d10135cde8e8af678c1aa70e8211b99/D5/S3/Quantum/PureState/NoRepetitionSequenceUnambiguousDiscrimination.lean}{source revision
+0ebbadbe2d10135cde8e8af678c1aa70e8211b99}.
+\end{thebibliography}
+\end{document}

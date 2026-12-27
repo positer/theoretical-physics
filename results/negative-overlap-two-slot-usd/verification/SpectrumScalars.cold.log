@@ -1,0 +1,4 @@
+'Nielsen.Review.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.Review.other_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.Review.switch_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.Review.sign_switch' depends on axioms: [propext, Classical.choice, Quot.sound]

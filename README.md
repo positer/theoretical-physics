@@ -21,7 +21,7 @@ results/
 
 Related or superseding versions of the same result stay in its existing partition with clear version history; independent results get separate partitions.
 
-No manuscripts have been released yet. Licenses and source attribution will be stated in each manuscript package.
+First project technical note: [negative-overlap two-slot unambiguous discrimination](results/negative-overlap-two-slot-usd/README.md). Its full proof has passed Lean 4 kernel verification and independent AI cold replay; this is not human peer review. Licenses and source attribution will be stated in each manuscript package.
 
 ## 中文说明
 
