@@ -6,13 +6,23 @@ A public archive of independently verified research manuscripts and their accomp
 
 Only self-contained manuscripts whose stated main results have passed end-to-end formal verification and independent review are added. Each release will include the manuscript, matching Lean 4 source, pinned toolchain and dependencies, build instructions, and a verification manifest. Claims covered only by partial or finite-model checks are not published here as fully verified results.
 
-## Repository layout
+## Repository layout — one independent result per partition
 
-- `papers/<manuscript>/` — manuscript source and PDF, bibliographic references, and verification notes.
-- `papers/<manuscript>/lean/` — corresponding Lean 4 project with pinned dependencies and reproducible build instructions.
+Each self-contained research result has its own directory under `results/`, independent of the research program that produced it. Keep all materials for that result together:
+
+```text
+results/
+  <result-slug>/
+    README.md          # result, scope, citations and version
+    manuscript/       # manuscript source and PDF
+    lean/             # Lean 4 source, pinned toolchain and dependencies
+    verification/     # build instructions, proof coverage and audit manifest
+```
+
+Related or superseding versions of the same result stay in its existing partition with clear version history; independent results get separate partitions.
 
 No manuscripts have been released yet. Licenses and source attribution will be stated in each manuscript package.
 
 ## 中文说明
 
-本仓库仅发布经过完整独立审查与 Lean 4 核验的理论物理手稿及对应形式化代码。尚未完成核验的材料不公开。
+本仓库仅发布经过完整独立审查与 Lean 4 核验的理论物理手稿及对应形式化代码。按独立成果分区存放，每项成果的论文、Lean4 项目和核验记录集中于同一分区；尚未完成核验的材料不公开。
