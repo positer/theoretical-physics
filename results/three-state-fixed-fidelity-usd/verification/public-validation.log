@@ -1,0 +1,6 @@
+AuditComplete {'theorem': 138, 'def': 91, 'abbrev': 8} =  237 audited; axiom occurrences {'propext': 217, 'Classical.choice': 209, 'Quot.sound': 211} sha eaa10544400c989c3a00bf9dfb9b5526e0abc2960aa2f8356467e3f478eac1b9
+PhaseAudit {'def': 22, 'theorem': 66, 'structure': 2, 'inductive': 1, 'abbrev': 1} =  92 audited; axiom occurrences {'propext': 92, 'Classical.choice': 92, 'Quot.sound': 92} sha 7dd42b9e5a6dd8825abac2671b6ea73a2c3f9d3228309fce6557b4b6a29c07e7
+Compiled 38 source files in a fresh project build (21+1 old and 15+1 new); zero module failure. No unchecked body or custom axiom.
+Published Lean source manifest SHA-256 3b86460624406ce43903f7fe3e2909e611a091be62924984b669b5df3a50bcec
+Core sha b422e0b127ee4aafe04a0914cbf2667e6f7af7660c379713b15425e399d91ad7
+Replay-log sha 9b9d6a3f309559457dfbed4700fad5c3865addaf1b44dc219c29efbce1f2182b

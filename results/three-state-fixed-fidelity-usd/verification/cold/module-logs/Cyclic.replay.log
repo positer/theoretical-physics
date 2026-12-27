@@ -1,0 +1,39 @@
+Cyclic.lean:43:36: warning: This simp argument is unused:
+  star_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mul_apply, Fin.sum_univ_succ, v, Matrix.conjTranspose_apply, m, sig, f, modes, Matrix.cons_val,
+    star_sub, hc, Matrix.one_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Cyclic.lean:43:45: warning: This simp argument is unused:
+  star_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mul_apply, Fin.sum_univ_succ, v, Matrix.conjTranspose_apply, m, sig, f, modes, Matrix.cons_val,
+    star_neg, hc, Matrix.one_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Cyclic.lean:43:58: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mul_apply, Fin.sum_univ_succ, v, Matrix.conjTranspose_apply, m, sig, f, modes, Matrix.cons_val,
+    star_neg, star_sub, hc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Cyclic.lean:56:40: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Cyclic.lean:56:44: warning: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Cyclic.lean:56:44: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'Nielsen.Cyclic.ev_selfconj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.Cyclic.root_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.Cyclic.root_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.Cyclic.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.Cyclic.conjugate_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.Cyclic.frame' depends on axioms: [propext, Classical.choice, Quot.sound]

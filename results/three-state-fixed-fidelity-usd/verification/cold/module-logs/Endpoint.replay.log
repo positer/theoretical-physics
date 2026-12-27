@@ -1,0 +1,21 @@
+Endpoint.lean:53:10: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Endpoint.lean:91:45: warning: This simp argument is unused:
+  Matrix.diagonal_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Nielsen.Endpoint.common_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.Endpoint.parent_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.Endpoint.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.Endpoint.bits_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.Endpoint.endpoint_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.Endpoint.endpoint_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.Endpoint.spectr' depends on axioms: [propext, Classical.choice, Quot.sound]

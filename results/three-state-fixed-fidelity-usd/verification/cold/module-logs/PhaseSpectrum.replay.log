@@ -1,0 +1,6 @@
+PhaseSpectrum.lean:29:4: warning: Unused tactic linter: `push_cast` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PhaseSpectrum.lean:29:18: warning: Unused tactic linter: `(try simp only [C])` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

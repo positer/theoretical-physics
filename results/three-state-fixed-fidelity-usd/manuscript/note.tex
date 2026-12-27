@@ -1,0 +1,722 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Id}{\mathrm I}
+\title{Fixed-fidelity ordering reversals in unambiguous discrimination\\
+of non-repeating three-state sequences}
+\author{Theoretical Physics Project\\
+\small \href{https://github.com/positer/theoretical-physics}{github.com/positer/theoretical-physics}}
+\date{27 December 2026\\ \small Project technical note}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider three linearly independent pure states with identical
+pairwise fidelity $r^2$. An ordered word of either two or three
+distinct labels is selected uniformly, and its product state is
+given to a receiver who may use any joint measurement with no
+erroneous conclusive outcomes. If $a\leq b\leq c$ are the
+eigenvalues of the parent Gram matrix, the optimal probabilities
+for the two tasks are
+\[
+P_2=\min\{ab,(2a^2+bc)/3\},\qquad P_3=abc .
+\]
+The second expression is the established determinant formula;
+the first follows from an explicit two-slot Fourier compression.
+We classify the variation of $P_2$ over the full admissible
+phase domain at fixed $r$, parametrized by the determinant $D$:
+one interior maximum for $0<r<1/5$, strict decrease for
+$1/5\leq r\leq1/4$, one interior minimum for $1/4<r<1/2$,
+and strict increase for $1/2\leq r<1$. Consequently two
+genuinely complex full-rank ensembles of the same pairwise
+fidelity can have opposite strict rankings under the two tasks
+if and only if $0<r<1/2$. This is an ordering across ensembles,
+not a deterioration of the success rate when going from two to
+three positions in a given ensemble. We give an exact pair of
+order-three unitary devices with a common fixed Choi-input
+dimension of 48 that exhibits the effect. No optimized-probe
+channel discrimination or general sequence-length claim is made.
+\end{abstract}
+
+\section{Introduction and relation to prior work}
+Pairwise overlaps do not determine the global geometry of three
+pure states. Jozsa and Schlienz \cite{jozsa} exhibited the resulting
+non-pairwise behavior of ensemble distinguishability and entropy.
+Roa \emph{et al.} \cite{roa} analyzed complex overlaps in
+unambiguous discrimination of equidistant single states. The
+three-state cyclic overlap also has an operational role as a
+triad phase in multiparticle interference \cite{menssen}.
+Moreover, different discrimination criteria can rank ensembles
+differently, as studied by Chefles \cite{ordering}.
+These works supply the background for the present question, rather
+than claims newly derived here.
+
+Our setting is unambiguous state discrimination (USD) of uniformly
+distributed ordered words sampled without replacement from three
+parents. Murshid \emph{et al.} \cite{mgb} studied these ensembles
+for equal real overlaps. Their Proposition~6 gives the optimal
+success probability as the parent determinant for full-length
+permutations of arbitrary linearly independent pure states,
+including complex overlaps. Their Lemma~9 and its accompanying
+footnote already identify the products of distinct parent-Gram
+eigenvalues as eigenvalues of the compressed tensor-power
+Gram matrix. In particular, $ab$ is not a new two-slot upper bound.
+The six two-slot eigenvalues at three real equal overlaps were
+listed in Eq.~(38) of the preceding work \cite{mgrb}.
+The project's earlier technical note \cite{prior} treated
+arbitrary $N$ at two slots and negative real equal overlaps,
+and is not a result of the present note.
+The standard USD feasible-probability formulation and the
+optimality of equal conditional successes under a transitive
+symmetry are also established \cite{eldar,chefles}.
+
+What is examined here is the complete phase dependence of the
+two-slot optimum for \emph{three} parents, in comparison with
+the known full-length determinant. We compute the competing
+symmetric Fourier sector, classify the two-slot optimum for
+every physically allowed value of the phase at fixed overlap
+modulus, and determine exactly when a reversal can occur
+between two intrinsically complex ensembles. The novelty of
+the topic is not taken to follow from use of an automated proof
+assistant or from absence of a match in a targeted literature
+search.
+
+\section{Measurement model and the admissible invariant domain}
+Let $H$ be an arbitrary finite-dimensional complex Hilbert space,
+with the first entry of the inner product conjugate-linear.
+The three normalized parent states $\psi_0,\psi_1,\psi_2\in H$
+are linearly independent, with
+\[
+G_{ij}=\langle\psi_i,\psi_j\rangle,\qquad
+|G_{ij}|=r\quad(i\ne j).
+\]
+Thus $G$ is positive definite, $0\leq r<1$, and the common
+pairwise fidelity is $r^2$. Define
+\[
+ \Delta=G_{01}G_{12}G_{20},\qquad
+ D=\det G=1-3r^2+2\operatorname{Re}\Delta.
+\]
+For $k=2,3$ let $\mathcal W_k$ be the set of length-$k$ ordered
+words in distinct symbols from $\{0,1,2\}$. Each set has six
+elements. The input for test $k$ is the product state
+\[
+ \chi_w=\psi_{w_1}\otimes\cdots\otimes\psi_{w_k},\qquad
+ w\in\mathcal W_k,
+\]
+with prior $1/6$. The receiver gets the state, not the label.
+An admissible joint POVM on $H^{\otimes k}$ has one positive
+effect $E_w$ for each word and a positive failure effect $E_?$,
+with
+\[
+ E_?+\sum_wE_w=\Id,\qquad
+ \langle\chi_v,E_w\chi_v\rangle=0 \quad(v\ne w).
+\]
+Here positivity is Hermitian positive semidefiniteness.
+Write $P_k$ for the greatest average correct conclusive
+probability, equivalently the supremum if existence is not
+yet known.
+
+Individual rephasings of the parents rephase each full word
+and do not change any Born probability. For $r>0$, choose
+a cubic root $z$ of $\Delta$ and rephase the parents so that
+$G_{01}=G_{12}=G_{20}=z$ and the reverse entries are $\bar z$.
+Indeed, successive ratios $z/G_{01}$ and $z/G_{12}$ give
+the first two phase changes, and consistency of the third
+follows from $z^3=\Delta$. This makes $G$ circulant.
+For $r=0$, simply take $G=\Id$. We call a triple
+\emph{genuinely complex} if no such parent rephasing can
+make all edges real. This is equivalent to
+$\operatorname{Im}\Delta\ne0$: real edges force a real cycle,
+while a real nonzero cycle has a real cubic root and thus a
+real representative under the rephasing just described.
+Complex conjugation need not preserve the oriented cycle
+invariant. It does preserve $D$ and both success probabilities
+below, so $D$ is not a complete invariant of labelled
+gauge-equivalence classes.
+
+Let $a\leq b\leq c$ denote the sorted eigenvalues of $G$.
+They obey
+\begin{equation}
+ a+b+c=3,\qquad ab+bc+ca=3(1-r^2),\qquad abc=D,
+ \label{eq:invariants}
+\end{equation}
+by the trace, principal minors and determinant. In particular,
+at fixed $r$ and $D$, the ordered triple is unique as the
+ordered roots of a cubic.
+
+\begin{lemma}[Admissible domains]\label{lem:domain}
+For $0<r<1$, put
+\[
+ D_-=(1-2r)(1+r)^2,\qquad D_+=(1+2r)(1-r)^2.
+\]
+The possible determinants of full-rank parent triples are precisely
+\begin{equation}
+ \mathcal D_r=
+ \begin{cases}
+ [D_-,D_+],&0<r<1/2,\\
+ (0,D_+],&1/2\leq r<1.
+ \end{cases}
+ \label{eq:domain}
+\end{equation}
+The genuinely complex subset has
+$\max\{0,D_-\}<D<D_+$. Every such invariant pair $(r,D)$
+has a three-dimensional physical realization. At $r=0$,
+$D=1$ and there is no genuinely complex phase.
+\end{lemma}
+\begin{proof}
+For $r>0$, the cycle has modulus $r^3$; therefore necessarily
+$D_-\leq D\leq D_+$. Positive definiteness requires $D>0$.
+Conversely, for any $D$ in the right-hand interval in
+\eqref{eq:domain}, take
+$\Delta=r^3 e^{i\theta}$ with
+$\cos\theta=(D-1+3r^2)/(2r^3)$, and choose a cubic root $z$.
+The resulting Hermitian circulant Gram matrix has leading
+principal minors $1$, $1-r^2$, $D$, all positive.
+It is positive definite by Sylvester's criterion and admits
+a Gram factor, for example the columns of its positive square
+root in $\C^3$. It thus describes actual independent normalized
+states. The condition of non-real $\Delta$ excludes the two
+phase endpoints $D_\pm$; if $D_-\leq0$ the lower phase
+endpoint has already been excluded by positivity. This yields
+the stated genuinely complex interval.
+\end{proof}
+
+\section{Reduction to physical optimum probabilities}
+Let $K_k$ be the Gram matrix of the six word states at length
+$k$. The parents are independent, so their full tensor
+products are independent; restricting to words without repeated
+labels preserves independence. Thus each $K_k$ is positive
+definite.
+
+\begin{lemma}[Feasibility and symmetry]\label{lem:usd}
+For each task, every feasible vector of real conditional
+successes $p_w$ satisfies $p_w\geq0$ and
+$K_k-\diag(p)\succeq0$, and these conditions are sufficient.
+In the equal-modulus three-parent setting, the optimum
+probability is $\lambda_{\min}(K_k)$ and can be achieved
+uniformly on all words.
+\end{lemma}
+\begin{proof}
+Write $V$ for the column map with the word states as columns,
+so that $K_k=V^*V$. Positivity and zero error imply that
+$E_w\chi_v=0$ if $v\ne w$, using the square root of $E_w$.
+Hence $V^*E_wV$ is diagonal with only the possible
+$(w,w)$ entry $p_w$. The compression of the failure effect
+gives the claimed inequality.
+
+Conversely, let $L=(V^*V)^{-1}V^*$ and use effects
+$E_w=L^*\diag(p_w\mathbf e_w)L$, where $\mathbf e_w$
+is a coordinate unit vector. They are positive, and $LV=\Id$
+gives the required probabilities. On $\operatorname{ran}V$
+the operator $\Id-\sum E_w$ has nonnegative quadratic form
+by $K_k-\diag(p)\succeq0$; on the orthogonal complement all
+conclusive effects vanish. Thus the remaining operator is
+a positive failure effect on the actual ambient space.
+
+In the circulant gauge, the cyclic permutation of labels
+preserves the parent Gram matrix, and the exchange of the
+first two word positions preserves both word Gram matrices.
+These two operations act transitively on each six-word set:
+each label orbit has three words, and the exchange changes
+the orientation of a word. Averaging the feasible success
+matrices over these permutations preserves feasibility and
+replaces the diagonal by $\bar p\Id$, with
+$\bar p=(1/6)\sum_wp_w$. Therefore
+$\bar p\leq\lambda_{\min}(K_k)$ for any POVM, including
+those with unequal conditional successes. Conversely the
+constant choice $\lambda_{\min}(K_k)>0$ is feasible by
+the first part and attains the bound.
+\end{proof}
+
+This is the established symmetry-based USD reduction,
+included here to specify its physical meaning and explicitly
+exclude a restriction to symmetric candidate measurements.
+
+\section{Exact two-slot and three-slot optima}
+\begin{theorem}[Parent-spectrum formula]\label{thm:spectrum}
+For the model above, the optimal success probabilities are
+\[
+ \boxed{P_2=\min\{ab,(2a^2+bc)/3\},\qquad P_3=abc.}
+\]
+Both are attained by actual joint POVMs. For $r>0$,
+$P_3>P_2$ for the same ensemble.
+\end{theorem}
+\begin{proof}
+By the preceding lemma it suffices to calculate the minimum
+word-Gram eigenvalues. Work with the circulant parent Gram
+matrix. With $\omega=\exp(2\pi i/3)$, its Fourier eigenvectors
+$f_i$ have components $f_i(l)=\omega^{il}/\sqrt3$ and
+eigenvalues $\lambda_i=1+2\operatorname{Re}(z\omega^i)$,
+for $i,l$ modulo 3.
+
+For two slots, the word Gram matrix is the principal
+compression of $G\otimes G$ to the subspace obtained by
+deleting the \emph{label} coordinates $|ll\rangle$. To calculate
+the compression in Fourier coordinates, first decompose
+$G\otimes G$ according to the total Fourier label $m$ modulo 3.
+For each $m$ let $i$ be the unique label with $2i=m$; denote
+the other two labels by $j,k$, so that $j+k=m$.
+In that block the vectors
+\[
+  f_i\otimes f_i,\quad f_j\otimes f_k,\quad f_k\otimes f_j
+\]
+are an orthonormal eigenbasis of the uncompressed tensor product
+with respective eigenvalues
+\[
+\lambda_i^2,\quad\lambda_j\lambda_k,\quad\lambda_j\lambda_k.
+\]
+The excluded repeated-label directions have, in this block,
+exactly the normalized direction
+\[
+ \frac{1}{\sqrt3}(f_i\otimes f_i+f_j\otimes f_k+f_k\otimes f_j).
+\]
+Indeed it is the normalized Fourier sum
+$3^{-1/2}\sum_l\omega^{ml}|ll\rangle$.
+The retained two-dimensional subspace therefore has an
+orthonormal exchange-odd and exchange-even basis
+\[
+ \frac{f_j\otimes f_k-f_k\otimes f_j}{\sqrt2},
+ \qquad
+ \sqrt{\frac23}\,f_i\otimes f_i-
+ \frac{f_j\otimes f_k+f_k\otimes f_j}{\sqrt6}.
+\]
+The compression commutes with exchange. The two directions are
+thus eigenvectors of the compression, with eigenvalues
+$\lambda_j\lambda_k$ and
+$(2\lambda_i^2+\lambda_j\lambda_k)/3$ respectively.
+This gives six eigenvalues, traversing the three Fourier
+blocks. Their order is unchanged if the parent eigenvalues
+are sorted. The least exchange-odd value is $ab$.
+The exchange-even terms with $\lambda_i=b,c$ cannot
+be smaller than $ab$, since, for example,
+$2b^2+ac\geq3ab$ and $2c^2+ab\geq3ab$.
+The other exchange-even term is $(2a^2+bc)/3$,
+which proves the formula for $P_2$.
+
+For three slots the result $P_3=\det G$ is known more
+generally \cite[Proposition~6]{mgb}. Here it also has a
+short direct proof. Organize the six permutations into
+two cyclic label orbits of three words, distinguished by
+the parity of their permutation. In each orbit the Gram
+block is circulant with diagonal 1 and forward and reverse
+entries $\Delta,\bar\Delta$. Every entry of the off-diagonal
+block equals $r^2$, as the relative permutation is a
+transposition. Fourier transformation in each orbit
+leaves the two constant modes with eigenvalues
+\[
+ 1+2\operatorname{Re}\Delta\pm3r^2
+\]
+and the other four with values
+$1+2\operatorname{Re}(\Delta\omega^q)$ for $q=1,2$,
+each occurring twice. The smaller constant-mode value is $D$.
+For $q=1,2$ a Fourier expansion gives
+\[
+ 1+2\operatorname{Re}(\Delta\omega^q)
+ =\frac13\sum_{l=0}^2\lambda_l^2\lambda_{l+q}.
+\]
+The product of the three positive summands
+$\lambda_l^2\lambda_{l+q}$ is $(abc)^3$, so their arithmetic
+mean is at least $abc=D$ by AM--GM. The least
+three-slot value is therefore $D$. Lemma~\ref{lem:usd}
+proves operational attainability for both expressions.
+
+Finally, when $r>0$, \eqref{eq:invariants} and positivity imply
+$c>1$ (the three eigenvalues sum to 3 and are not all
+equal). Therefore $P_3=abc>ab\geq P_2$.
+\end{proof}
+
+The compression calculation includes cases where parent
+eigenvalues coincide; it does not presume they are distinct.
+For $r=0$ both probabilities equal 1. We emphasize that the
+three-slot formula and the exchange-odd products are known
+results, as noted in the introduction; the extra symmetric
+branch and its competition with the odd branch are what
+enter the classification below.
+
+\section{The complete fixed-fidelity phase diagram}
+For $0<r<1$, define
+\[
+ t=3(1-r^2),\quad q_r(x)=x^3-3x^2+tx,\qquad
+ A_r(c)=c^2-3c+t,\quad S_r(a)=a^2-a+t/3 .
+\]
+By \eqref{eq:invariants} and the preceding theorem,
+\begin{equation}
+ q_r(a)=q_r(c)=D,\qquad
+ P_2=\min\{A_r(c),S_r(a)\}.
+ \label{eq:branches}
+\end{equation}
+The functions $A_r,S_r$ are respectively the competing
+exchange-odd and exchange-even minimum candidates. Neither
+$r$ nor $D$ here is a signed angle; the comparison is as the
+determinant increases at a \emph{fixed} common overlap modulus.
+
+\begin{lemma}[Ordered roots and branch inequalities]\label{lem:branches}
+On the admissible domain at fixed $r>0$, both outer roots
+$a,c$ are strictly increasing functions of $D$ and
+\begin{equation}
+ 1-2r\leq a\leq1-r,\qquad 1+r\leq c\leq1+2r .
+ \label{eq:bounds}
+\end{equation}
+When $r\leq1/4$, the candidate $S_r(a)$ strictly increases
+and $A_r(c)$ strictly decreases with $D$.
+When $r\geq1/4$, $A_r(c)\leq S_r(a)$.
+\end{lemma}
+\begin{proof}
+Elementary expansion of \eqref{eq:invariants} gives
+\[
+\begin{split}
+3((c-1)^2-r^2)&=(c-a)(c-b),\\
+3((1-a)^2-r^2)&=(b-a)(c-a),\\
+(b-a)^2&=12r^2-3(c-1)^2,\\
+(c-b)^2&=12r^2-3(1-a)^2 .
+\end{split}
+\]
+Using order, $a\leq1\leq c$ and $r\geq0$ yields
+\eqref{eq:bounds}.
+
+If $x<y$ and $x,y\geq1+r$, then
+\[
+q_r(y)-q_r(x)=(y-x)
+ [(y-1)^2+(y-1)(x-1)+(x-1)^2-3r^2]>0.
+\]
+The bracket is strictly positive because each of its first
+three terms is at least $r^2$, with the first strictly greater.
+The same strict increase holds on the interval $x,y\leq1-r$,
+by the identity $q_r(1+u)+q_r(1-u)=2(1-3r^2)$.
+Thus $q_r(a)=q_r(c)=D$ and the root bounds imply strict
+increase of both $a,c$ with $D$, including admissible
+repeated-root endpoints. Their continuity follows from the
+monotone inverses of the continuous cubic on these two
+intervals (equivalently continuity of the eigenvalues).
+
+For $r\leq1/4$, we have $a\geq1/2$ and $c\leq3/2$.
+For $x<y$ in the first range,
+$S_r(y)-S_r(x)=(y-x)(x+y-1)>0$.
+For $x<y$ in the second range,
+$A_r(y)-A_r(x)=(y-x)(x+y-3)<0$.
+The strict increase of the outer roots proves the asserted
+candidate monotonicity.
+
+For $r\geq1/4$, assume by contradiction that
+$S_r(a)<A_r(c)$. Written in the original eigenvalues this is
+$2a^2+bc<3ab$. Put $u=b/a$, $v=c/a$.
+Since $a>0$ and $1\leq u\leq v$, this inequality is
+$v<3-2/u$. It forces $1<u<2$ and $v<2$, hence $c<2a$.
+Another identity from \eqref{eq:invariants} is
+\[
+ (b-a)(c-b)=3[(c-1)(1-a)-2r^2]\geq0 .
+\]
+For $r>0$ one has $a<1$. Combining the identity with $c<2a$,
+\[
+ 2r^2\leq(c-1)(1-a)<(2a-1)(1-a)
+ =\frac18-2(a-\tfrac34)^2\leq\frac18 .
+\]
+This contradicts $r\geq1/4$. Thus the odd candidate is
+always minimal at those radii.
+\end{proof}
+
+\begin{theorem}[Fixed-fidelity classification]\label{thm:phase}
+As $D$ increases through $\mathcal D_r$ in \eqref{eq:domain},
+$P_2$ has exactly the following shapes:
+\begin{center}
+\begin{tabular}{@{}lp{0.60\linewidth}@{}}
+\hline
+Overlap modulus $r$ & Behavior of $P_2(D)$\\
+\hline
+$0<r<1/5$ & Strictly increasing, then strictly decreasing,
+with one interior maximum where the two candidates agree.\\
+$1/5\leq r\leq1/4$ & Strictly decreasing over the full domain.\\
+$1/4<r<1/2$ & Strictly decreasing, then strictly increasing,
+with one interior minimum at $c=3/2$.\\
+$1/2\leq r<1$ & Strictly increasing over the full domain.\\
+\hline
+\end{tabular}
+\end{center}
+In the third row the minimum occurs at
+\[
+ D_{\rm v}=\frac98(1-4r^2),\qquad
+ P_2(D_{\rm v})=\frac34-3r^2 .
+\]
+\end{theorem}
+\begin{proof}
+For $0<r<1/2$ the full-rank endpoints have sorted spectra
+\[
+ (a,b,c)_-=(1-2r,1+r,1+r),\qquad
+ (a,b,c)_+=(1-r,1-r,1+2r).
+\]
+These follow by using the negative and positive real
+circulant gauges. At the upper endpoint the latter formula
+also holds for $1/2\leq r<1$. Direct substitution gives
+\[
+ (S_r-A_r)_-=r(5r-1),\qquad
+ (S_r-A_r)_+=r(1-r).
+\]
+For $0<r\leq1/4$, the continuous difference
+$S_r(a(D))-A_r(c(D))$ is strictly increasing by
+Lemma~\ref{lem:branches}. If $r<1/5$, the difference
+is negative at the left endpoint and positive at the right.
+The intermediate value theorem gives exactly one zero in
+the interior. The smaller candidate is $S_r$ up to the
+zero and $A_r$ after it. Their strict monotonicities
+produce exactly one interior maximum.
+For $1/5\leq r\leq1/4$, the difference is nonnegative
+at the left endpoint, increasing thereafter, so $A_r$
+is always the minimum and strictly decreases. At $r=1/5$
+the lower-endpoint tie does not create
+an interior turning point.
+
+For $r\geq1/4$, the other conclusion of
+Lemma~\ref{lem:branches} leaves only the odd candidate.
+Its strict decrease for $c\leq3/2$ and strict increase
+for $c\geq3/2$ follow from the difference
+$A_r(y)-A_r(x)=(y-x)(x+y-3)$, or from its completed square.
+For $1/4<r<1/2$, the continuously increasing $c$ ranges
+from $1+r<3/2$ to $1+2r>3/2$, giving a unique interior
+minimum at $c=3/2$. Substitution into $q_r(c)=D$ and into
+$A_r(c)$ gives the values displayed in the theorem.
+At $r=1/4$, $c=3/2$ is the upper endpoint rather than
+an interior minimum; at $r=1/2$ the formula for the trough
+would give the excluded determinant $D=0$.
+For $1/2\leq r<1$ every admissible $c\geq1+r\geq3/2$,
+so the strict increase of $c$ implies strict increase of $P_2$
+on the positive-determinant domain. This completes the
+classification without invoking derivative formulas at
+degenerate spectra.
+\end{proof}
+
+\begin{theorem}[Strict ranking reversal]\label{thm:reversal}
+For a given $r\geq0$, there exist two genuinely complex,
+linearly independent three-state ensembles with identical
+pairwise fidelity $r^2$ and with
+\[
+ P_2^{(A)}>P_2^{(B)},\qquad P_3^{(A)}<P_3^{(B)}
+\]
+if and only if $0<r<1/2$.
+\end{theorem}
+\begin{proof}
+When $0<r<1/2$, every case in the first three rows of
+Theorem~\ref{thm:phase} contains a nonempty open descending
+interval, with a subinterval strictly between $D_-$ and
+$D_+$. Choose distinct determinants $D_A<D_B$ in it.
+Lemma~\ref{lem:domain} supplies genuinely complex full-rank
+realizations in $\C^3$. The chosen interval gives
+$P_2^{(A)}>P_2^{(B)}$, while Theorem~\ref{thm:spectrum}
+gives $P_3^{(A)}=D_A<D_B=P_3^{(B)}$.
+
+Conversely, opposite strict rankings necessarily imply
+distinct determinants, since $P_3=D$. For $1/2\leq r<1$
+the strict increase in the fourth row prevents this ordering.
+At $r=0$ the determinant is unique and the phase is real;
+$r\geq1$ is excluded by independence of the parents.
+These exhaust the possible overlap radii.
+\end{proof}
+The theorem describes comparisons \emph{between} ensembles
+at the same radius. Theorem~\ref{thm:spectrum} proves that
+within any one such ensemble with $r>0$, the probability for
+the three-slot task always exceeds that for the two-slot task.
+
+\section{An exact fixed-probe unitary realization}
+The previous existence theorem concerns arbitrary physical
+pure-state ensembles. To give a concrete device realization
+without implying an optimization over channel probes, fix a target
+dimension $d=m_0+m_1+m_2$ with three positive integer multiplicities.
+Let $U$ be diagonal unitary with eigenvalues $1,\omega,\omega^2$
+in these multiplicities. A classical hidden label $j\in\{0,1,2\}$
+selects the unitary $U^j$; a controlled implementation uses
+$\sum_{j=0}^2 |j\rangle\langle j|\otimes U^j$ with the control
+register \emph{not} handed to the receiver. For each position
+the target is probed with one half of the fixed normalized
+maximally entangled state
+$\Phi_d=d^{-1/2}\sum_{l=1}^d|l\rangle|l\rangle$.
+The two retained registers are in the normalized pure state
+\[
+ \psi_j=(U^j\otimes I)\Phi_d .
+\]
+Their overlap satisfies
+\[
+ G_{jk}=\frac1d\tr(U^{k-j}),\qquad
+ z=\frac{m_0+m_1\omega+m_2\omega^2}{d}.
+\]
+The Fourier eigenvalues of the corresponding parent Gram are,
+up to permutation, $3m_i/d$. They are positive, and
+\[
+ r^2=\frac{3\sum_i m_i^2/d^2-1}{2}.
+\]
+If the three multiplicities are distinct, the cycle is genuinely
+complex: otherwise a real cyclic gauge with common real
+overlap would have a repeated eigenvalue. This construction
+realizes the specified product-state detection experiment with
+the Choi input fixed at each word position, not black-box
+channel discrimination in which the input can be optimized.
+
+Consider two choices of multiplicities in the same target
+dimension $d=48$:
+\[
+ A=(5,21,22),\qquad B=(6,17,25).
+\]
+Both have distinct positive multiplicities and
+$\sum_i m_i^2=950$. The fixed-probe fidelities and
+success probabilities, by Theorem~\ref{thm:spectrum}, are
+\[
+\begin{array}{c|c|c|c}
+  \text{Device}&r^2&P_2&P_3\\\hline
+  A&91/768&105/256&1155/2048\\
+  B&91/768&51/128&1275/2048
+\end{array}
+\]
+Thus $P_2(A)>P_2(B)$ but $P_3(A)<P_3(B)$, with neither
+device equivalent by rephasing to a real cycle.
+The example is an exact algebraic construction of unitary
+devices and fixed Choi tests, not experimental data.
+There is no assertion that 48 is the least possible target
+dimension, or that every radius in the pure-state existence
+theorem is realizable by a pair of these integer-multiplicity
+devices.
+
+\section{Scope, reproducibility and attribution}
+The formulas and the comparison apply to normalized,
+linearly independent pure parents with equal pairwise overlap
+modulus, equal priors on the six non-repeating words and
+unrestricted joint POVMs. They do not assert equality of a
+local-measurement optimum, handle larger ensembles or arbitrary
+overlaps, or solve general-length sequence discrimination.
+The range and reversal statements concern physical
+pure-state ensembles; the fixed-probe device comparison is
+one distinct, explicitly realized example.
+The determinant is a useful parameter only because these
+tasks depend on the sorted three-state parent spectrum.
+It cannot by itself recover the sign of the imaginary part
+of the oriented cyclic overlap.
+
+\paragraph{Associated formal verification.}
+A Lean~4 development supplies actual measurement semantics and
+finite-dimensional complex Gram matrices for the statements
+above. Its parent-spectrum and minimum-eigenvalue statements
+connect the word Grams to the achievable conditional
+probabilities and bound all admissible probability vectors,
+not just uniform ones. The newly developed theorem
+\texttt{PhaseMain.physicalReversal\_iff} states the operational
+reversal criterion for any pair of actual finite-dimensional
+ensembles, with a non-real cycle. The proof also constructs
+full-rank parents realizing the admissible domain, establishes
+the four regime statements, and verifies the two fixed-Choi
+devices exactly. Its inherited supporting layer comprises
+previously audited measurement and tensor-state results; these
+are not newly reported results of this note.
+
+The development-side clean-directory replay of the 15 new
+mathematical modules and their audit succeeded on Lean 4.35.0
+and Mathlib revision
+\texttt{56a0058} (the full commit and locked dependencies are in the companion source).
+The audit lists 92 new explicit declarations, of which 66
+are named theorems, and reports only the standard Lean
+axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The existing 237-declaration support
+audit is separate. A separate AI reviewer rebuilt the application proof from the
+frozen sources into a fresh compiled-object directory, reusing
+the locked upstream dependency cache. On 27 December 2026
+(12:53:03--12:56:42 UTC) all 38 compilation units returned
+exit code zero. The 92 new declarations and the 237 inherited
+declarations were checked individually for their axiom use,
+with only the three standard axioms reported. The reviewer
+also checked the operational meaning of the main theorem
+and independently verified all 63 principal minors of each
+of the four shifted six-word Gram matrices in the dimension-48
+example using exact integer arithmetic. This is source-level
+model-assisted rechecking and not a claim to have recompiled
+the Lean kernel or the upstream Mathlib library from source.
+The formal source and replay evidence are the companion
+materials of this technical note.
+
+\paragraph{Project provenance and AI-use disclosure.}
+This is a technical note of the Theoretical Physics Project.
+Its maintainer provided the research and technical-integration
+direction and the verification criteria. Generative AI systems
+participated substantively in constructing and refining the
+mathematical claims, completing and integrating the proofs,
+developing their Lean~4 formalization, and drafting this
+manuscript. Independent AI agents reviewed mathematical
+arguments and verification evidence; compilation verifies the
+formal statements in the specified environment. This is not
+independent human peer review. Models are not named as authors.
+No institutional affiliation or endorsement, or human-derived
+proof, is claimed for this note.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{jozsa}
+R. Jozsa and J. Schlienz,
+Distinguishability of states and von Neumann entropy,
+\emph{Phys. Rev. A} \textbf{62}, 012301 (2000).
+\href{https://doi.org/10.1103/PhysRevA.62.012301}{doi:10.1103/PhysRevA.62.012301};
+\href{https://arxiv.org/abs/quant-ph/9911009}{arXiv:quant-ph/9911009}.
+
+\bibitem{roa}
+L. Roa, C. Hermann-Avigliano, R. Salazar and A. B. Klimov,
+Conclusive discrimination among $N$ equidistant pure states,
+\emph{Phys. Rev. A} \textbf{84}, 014302 (2011).
+\href{https://doi.org/10.1103/PhysRevA.84.014302}{doi:10.1103/PhysRevA.84.014302}.
+
+\bibitem{menssen}
+A. J. Menssen, A. E. Jones, B. J. Metcalf, M. C. Tichy,
+S. Barz, W. S. Kolthammer and I. A. Walmsley,
+Distinguishability and many-particle interference,
+\emph{Phys. Rev. Lett.} \textbf{118}, 153603 (2017).
+\href{https://doi.org/10.1103/PhysRevLett.118.153603}{doi:10.1103/PhysRevLett.118.153603};
+\href{https://arxiv.org/abs/1609.09804}{arXiv:1609.09804}.
+
+\bibitem{ordering}
+A. Chefles, Distinguishability measures and ensemble orderings,
+\emph{Phys. Rev. A} \textbf{66}, 042325 (2002).
+\href{https://doi.org/10.1103/PhysRevA.66.042325}{doi:10.1103/PhysRevA.66.042325}.
+
+\bibitem{mgb}
+S. Murshid, T. Gupta and S. Bandyopadhyay,
+Unambiguous discrimination of quantum sequences with
+non-repeating elements,
+\href{https://arxiv.org/abs/2612.40653v1}{arXiv:2612.40653v1}
+(24 December 2026), especially Proposition~6 and Lemma~9
+(including its footnote on arbitrary parent Grams).
+
+\bibitem{mgrb}
+S. Murshid, T. Gupta, V. Russo and S. Bandyopadhyay,
+Quantum nonlocality without entanglement and state discrimination
+measures, \emph{Quantum} \textbf{10}, 2174 (2026).
+\href{https://doi.org/10.22331/q-2026-07-23-2174}{doi:10.22331/q-2026-07-23-2174};
+\href{https://arxiv.org/abs/2506.20560v3}{arXiv:2506.20560v3},
+especially Eq.~(38).
+
+\bibitem{prior}
+Theoretical Physics Project,
+A note on unambiguous discrimination of two-position non-repeating
+quantum sequences with negative real overlap,
+\href{https://github.com/positer/theoretical-physics/tree/main/results/negative-overlap-two-slot-usd}{project technical note and formal proof},
+2026. Independent result restricted to negative real equal overlap.
+
+\bibitem{eldar}
+Y. C. Eldar,
+A semidefinite programming approach to optimal unambiguous
+discrimination of quantum states,
+\emph{IEEE Trans. Inform. Theory} \textbf{49}, 446--456 (2003).
+\href{https://doi.org/10.1109/TIT.2002.807291}{doi:10.1109/TIT.2002.807291};
+\href{https://arxiv.org/abs/quant-ph/0206093}{arXiv:quant-ph/0206093}.
+
+\bibitem{chefles}
+A. Chefles and S. M. Barnett,
+Optimum unambiguous discrimination between linearly independent
+symmetric states,
+\emph{Physics Letters A} \textbf{250}, 223--229 (1998).
+\href{https://doi.org/10.1016/S0375-9601(98)00827-5}{doi:10.1016/S0375-9601(98)00827-5};
+\href{https://arxiv.org/abs/quant-ph/9807023}{arXiv:quant-ph/9807023}.
+
+\end{thebibliography}
+\end{document}
+

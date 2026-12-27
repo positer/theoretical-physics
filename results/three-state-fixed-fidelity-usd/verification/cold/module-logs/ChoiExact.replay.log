@@ -1,0 +1,6 @@
+'Nielsen.Exact.modes_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.Exact.first_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.Exact.second_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.Exact.nonreal_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.Exact.three_determinants' does not depend on any axioms
+'Nielsen.Exact.nonreal_loop' does not depend on any axioms

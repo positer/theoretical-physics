@@ -1,0 +1,4 @@
+*.olean
+*.ilean
+*.replay.log
+!evidence/module-logs/*.replay.log

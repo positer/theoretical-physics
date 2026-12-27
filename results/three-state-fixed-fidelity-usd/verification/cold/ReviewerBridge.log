@@ -1,0 +1,2 @@
+'ColdReview.genuinePhysicalInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColdReview.strictlyBetterOnEveryParent' depends on axioms: [propext, Classical.choice, Quot.sound]

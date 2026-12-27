@@ -1,0 +1,18 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+PhaseSpectrum 0
+PhaseMinimum 0
+PhasePhysical 0
+PhasePermutation 0
+PhaseOrder 0
+PhaseDomain 0
+PhaseGeneral 0
+PhaseBranches 0
+PhaseExist 0
+PhaseRealize 0
+PhaseMain 0
+PhaseExample 0
+PhaseGauge 0
+PhaseInvariants 0
+PhaseEndpoints 0
+PhaseAudit 0
+Audited 92 new authored declarations, 66 named theorems; no other axioms.

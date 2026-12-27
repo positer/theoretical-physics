@@ -1,0 +1,6 @@
+'Nielsen.LoopPaper.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.LoopPaper.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.LoopPaper.genuine_vals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.LoopPaper.genuine_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.LoopPaper.genuine_nonreal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.LoopPaper.genuine_device' depends on axioms: [propext, Classical.choice, Quot.sound]

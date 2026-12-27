@@ -1,0 +1,3 @@
+'Nielsen.GaugePhysical.no_real_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.GaugePhysical.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.GaugePhysical.invariance' depends on axioms: [propext, Classical.choice, Quot.sound]

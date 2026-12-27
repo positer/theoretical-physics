@@ -1,0 +1,32 @@
+Spatial.lean:13:4: warning: This simp argument is unused:
+  Matrix.diagonal_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeff, choi, Nielsen.ChoiDevice.control, gate, hi, hx, Prod.ext_iff, div_div, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Spatial.lean:25:33: warning: This simp argument is unused:
+  Matrix.cons_val
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fin.sum_univ_succ, g, next]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Spatial.lean:38:105: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Spatial.lean:38:105: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Spatial.lean:52:10: warning: This simp argument is unused:
+  Matrix.mul_diagonal
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mul_apply, F, rho3, weights, Fin.sum_univ_succ, g, zval, f, next, Matrix.cons_val, hc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Nielsen.Spatial.block_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.Spatial.diagonalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.Spatial.from_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.Spatial.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.Spatial.purity' depends on axioms: [propext, Classical.choice, Quot.sound]

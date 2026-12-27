@@ -1,0 +1,41 @@
+PhaseInvariants.lean:6:0: warning: automatically included section variable(s) unused in theorem `Nielsen.PhaseMain.gaugeChar`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PhaseInvariants.lean:13:41: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, Matrix.mul_diagonal, Matrix.conjTranspose_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PhaseInvariants.lean:13:58: warning: This simp argument is unused:
+  Matrix.conjTranspose_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, Matrix.mul_diagonal, Matrix.one_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PhaseInvariants.lean:14:33: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, Matrix.mul_diagonal, Matrix.conjTranspose_apply, h, Ne.symm h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PhaseInvariants.lean:14:50: warning: This simp argument is unused:
+  Matrix.conjTranspose_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, Matrix.mul_diagonal, Matrix.one_apply, h, Ne.symm h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PhaseInvariants.lean:14:79: warning: This simp argument is unused:
+  Ne.symm h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, Matrix.mul_diagonal, Matrix.one_apply, Matrix.conjTranspose_apply, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

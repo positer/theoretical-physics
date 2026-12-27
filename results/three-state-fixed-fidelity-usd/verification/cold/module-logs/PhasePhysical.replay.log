@@ -1,0 +1,46 @@
+PhasePhysical.lean:15:30: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [g, next, Matrix.cons_val, edge, hc, C]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PhasePhysical.lean:45:88: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PhasePhysical.lean:45:92: warning: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PhasePhysical.lean:47:43: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PhasePhysical.lean:47:47: warning: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PhasePhysical.lean:48:60: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PhasePhysical.lean:48:64: warning: Unused tactic linter: `exact_mod_cast hab` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PhasePhysical.lean:48:95: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PhasePhysical.lean:48:99: warning: Unused tactic linter: `exact_mod_cast hbc` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PhasePhysical.lean:50:93: warning: Unused tactic linter: `push_cast` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PhasePhysical.lean:45:92: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+PhasePhysical.lean:47:47: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+PhasePhysical.lean:48:64: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+PhasePhysical.lean:48:99: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`

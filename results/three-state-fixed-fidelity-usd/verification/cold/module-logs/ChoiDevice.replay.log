@@ -1,0 +1,43 @@
+ChoiDevice.lean:22:10: warning: This simp argument is unused:
+  Matrix.diagonal_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ChoiDevice.lean:32:10: warning: This simp argument is unused:
+  diagonal_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ChoiDevice.lean:48:61: warning: This simp argument is unused:
+  Matrix.diagonal_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e, Ne.symm e, Matrix.conjTranspose_apply, choi, gate]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ChoiDevice.lean:81:38: warning: This simp argument is unused:
+  Matrix.cons_val
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [gate, multphase, f]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ChoiDevice.lean:84:17: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [gate, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Nielsen.ChoiDevice.all_devices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.ChoiDevice.rational_devices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.ChoiDevice.gate_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.ChoiDevice.gmat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.ChoiDevice.parentdet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.ChoiDevice.unit_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.ChoiDevice.trace_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.ChoiDevice.recorded' depends on axioms: [propext, Classical.choice, Quot.sound]

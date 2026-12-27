@@ -1,0 +1,5 @@
+CyclicOperational.lean:59:4: warning: Unused tactic linter: `change ((pairs T)ᴴ * pairs T) i j = _` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Nielsen.CyclicOperational.for_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nielsen.CyclicOperational.products' depends on axioms: [propext, Classical.choice, Quot.sound]

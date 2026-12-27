@@ -21,7 +21,9 @@ results/
 
 Related or superseding versions of the same result stay in its existing partition with clear version history; independent results get separate partitions.
 
-First project technical note: [negative-overlap two-slot unambiguous discrimination](results/negative-overlap-two-slot-usd/README.md). Its full proof has passed Lean 4 kernel verification and independent AI cold replay; this is not human peer review. Licenses and source attribution will be stated in each manuscript package.
+First project technical note: [negative-overlap two-slot unambiguous discrimination](results/negative-overlap-two-slot-usd/README.md). Its full proof has passed Lean 4 kernel verification and independent AI cold replay; this is not human peer review. 
+
+Second project technical note: [fixed-fidelity ordering reversals in three-state non-repeating USD](results/three-state-fixed-fidelity-usd/README.md). Full phase diagram and operational reversal theorem; 38 compilation units and 329 inherited/new declarations independently replayed. Licenses and source attribution are stated in each manuscript package.
 
 ## 中文说明
 

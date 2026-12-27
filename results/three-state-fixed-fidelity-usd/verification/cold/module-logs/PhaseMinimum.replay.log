@@ -1,0 +1,24 @@
+PhaseMinimum.lean:39:15: warning: Unused tactic linter: `exact pA` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PhaseMinimum.lean:39:26: warning: Unused tactic linter: `exact pS` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PhaseMinimum.lean:39:37: warning: Unused tactic linter: `exact pA.trans h1` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PhaseMinimum.lean:39:57: warning: Unused tactic linter: `exact pA.trans h2` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PhaseMinimum.lean:39:77: warning: Unused tactic linter: `exact pA.trans h3` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PhaseMinimum.lean:39:97: warning: Unused tactic linter: `exact pA.trans h4` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PhaseMinimum.lean:39:189: warning: Unused tactic linter: `assumption` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PhaseMinimum.lean:39:189: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
