@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!55!black,linkcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tr}{\operatorname{Tr}}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\id}{\mathrm I}
+\newcommand{\repo}{https://github.com/positer/theoretical-physics/tree/16bc1330ddb54d0a6e053d7b30e32a483c0a6031/results/three-state-fixed-fidelity-usd}
+\title{\bfseries Four-level unitary realizations of fixed-fidelity ordering reversals in sequence discrimination}
+\author{Theoretical Physics Project\\ \small Technical note for independent review}
+\date{28 December 2026}
+\begin{document}\maketitle
+\begin{abstract}\noindent
+Can a reversal between two discrimination tasks, known for arbitrary pure states, survive the restriction that all states must be produced by gates acting on the same fixed probe? For three four-level gates applied to a maximally entangled probe, it can for independent parents with nonreal three-edge phase product, at every common pairwise fidelity strictly between zero and one quarter, and at no other fidelity. The tasks identify an ordered list of two or three distinct, uniformly chosen labels by a joint error-free measurement with an inconclusive outcome. The proof lifts neighborhoods of real positive-definite correlation matrices to exact normalized trace Grams of three four-level unitaries. We connect that lift to the attained joint measurement optima in a single Lean verification. Four is a sufficient dimension throughout the interval; a lower dimension at a given fidelity is not excluded.
+\end{abstract}
+
+\section{Experiment and statement}
+Fix $\Omega=\tfrac12\sum_{j=1}^4 e_j\otimes e_j$. A device is a triple of unitary gates on $\C^4$, with parents $v_i=(U_i\otimes\id)\Omega$ and
+$G_{ij}=\langle v_i,v_j\rangle=\tr(U_i^*U_j)/4$.
+Write $r=|G_{ij}|$ for the common edge modulus ($i\ne j$). We require $G$ positive definite and $\Im(G_{12}G_{23}G_{31})\ne0$. This last, invariant condition rules out reduction to real overlaps by rephasing the parents.
+
+The sender draws one of the six injective length-$k$ words, $k=2,3$, uniformly and outputs the ordered tensor product of the indicated parents. A receiver chooses a joint POVM $\{E_w,E_?\}$: each effect is positive, the sum is the identity on the entire product space, and wrong-label probabilities vanish. Write $P_k$ for the maximum mean success probability. The measurements may depend on the device and $k$; the probe is fixed throughout.
+
+\begin{theorem}\label{main}
+For $r\ge0$ there exist two such devices $X,Y$ at the same $r$ with
+$P_2(X)>P_2(Y)$ and $P_3(X)<P_3(Y)$ if and only if $0<r<1/2$.
+\end{theorem}
+The reversal compares two devices, not two lengths on a single device. Each $r$ can require a different pair. This is not optimal sequential discrimination of unknown channels.
+
+\newpage
+\section{What is inherited, and what needs a device construction?}
+For three independent pure parents with equal overlap moduli and ordered Gram eigenvalues $0<a\le b\le c$, earlier work gives the \emph{operational} formulas
+\begin{equation}\label{ops}
+ P_2=\min\{ab,(2a^2+bc)/3\},\qquad P_3=abc .
+\end{equation}
+The determinant formula for all distinct labels is due to Murshid, Gupta and Bandyopadhyay \cite{MGB}. The two-slot formula, the unrestricted parent phase diagram, and a 48-level fixed-probe example at $r^2=91/768$ appear in the earlier project note \cite{old}. In that note the word Gram matrices are compressed using label symmetries, and the least eigenvalues are tied to achievable measurements and to upper bounds for arbitrary measurements. The formal proof here reuses those results rather than asserting new spectrum formulas.
+
+The new constraint is that the three particular parents arise as normalized vectorizations of unitaries in \emph{one prescribed dimension}, not just as vectors with a given Gram matrix. Corollary 2.8 of Dykema and Juschenko \cite{DJ} places all order-three correlations in the convex hull of rank-one correlations. Girard et al., Proposition 13 \cite{Girard}, show that exactly $\operatorname{rank}(G)$ toroidal terms suffice with unrestricted convex weights. Using the weights as Schmidt weights would change the probe. Neither statement by itself furnishes the needed matrices with normalized trace on $M_4(\C)$ and one maximally entangled probe. We need only neighborhoods of selected real matrices, not all complex correlations.
+
+\begin{lemma}\label{local}
+Every real positive-definite $3\times3$ correlation matrix has a neighborhood, in the space of Hermitian matrices with fixed unit diagonal, whose elements have the form $(\tr(U_i^*U_j)/4)_{ij}$ with $U_i\in U(4)$.
+\end{lemma}
+\begin{proof}
+Let $\boldsymbol\sigma$ be the three Pauli matrices and set $P(v)=v\cdot\boldsymbol\sigma$ for $v\in S^2$. Then $P(v)^2=\id$, $P(v)^*=P(v)$ and $\tr(P(v)P(w))/2=v\cdot w$. Choose
+\[
+ (p_1,p_2,p_3)=(1,q,\bar q),\quad q=\sqrt{1-u^2}+iu,\quad 0<u<1/4.
+\]
+For each oriented edge put $s_{ij}=\bar p_i p_j$. Both its real and imaginary parts are nonzero. For target edge $g_{ij}$ take real unit-diagonal matrices $M^\pm$ with
+\[
+ M^\pm_{ij}=\frac{\Re g_{ij}}{\Re s_{ij}}\ \pm\ \frac{\Im g_{ij}}{\Im s_{ij}}.
+\]
+These entries are symmetric under $i\leftrightarrow j$. At the real center, pick $u$ small enough that both matrices are positive definite, since their common limit as $u\downarrow0$ is the center itself. Keep this $u$ fixed. Positive definiteness persists in a neighborhood by continuity. Realize $M^+$ and $M^-$ by real unit vectors $v_i,w_i$ respectively. Set
+\[
+ U_i=p_iP(v_i)\oplus\bar p_iP(w_i).
+\]
+Its normalized trace overlap is $(s_{ij}M^+_{ij}+\bar s_{ij}M^-_{ij})/2=g_{ij}$. These are exact gates; no approximation or choice of Schmidt weights is needed.
+\end{proof}
+
+\newpage
+\section{Proof of the sharp interval}
+Fixed edge moduli give $a+b+c=3$ and $ab+bc+ca=3(1-r^2)$. Consequently
+\[
+ ab=A(c)=c^2-3c+3(1-r^2),\qquad abc=Q(c)=cA(c).
+\]
+The largest root satisfies $1+r\le c\le1+2r$. Indeed, using the two moment identities,
+$3((c-1)^2-r^2)=(c-a)(c-b)\ge0$ and $(b-a)^2=12r^2-3(c-1)^2\ge0$; also $c\ge1$. Similarly $a\le1-r$. The competing trends are visible directly:
+\[
+ A'(c)=2c-3,\qquad Q'(c)=3((c-1)^2-r^2).
+\]
+Thus $A$ is decreasing to the left of $3/2$, whereas $Q$ is strictly increasing on $[1+r,\infty)$.
+
+\paragraph{Inside the interval.} Use the Hermitian cyclic Gram with entries $G_{12}=G_{23}=G_{31}=z$, where
+\[
+ z=s(r-t)+i\sqrt{2rt-t^2},\qquad
+ s=\begin{cases}+1,&0<r\le1/4,\\-1,&1/4<r<1/2.\end{cases}
+\]
+At $t=0$ the ordered spectra are $(1-r,1-r,1+2r)$ or $(1-2r,1+r,1+r)$ respectively; both real centers satisfy Lemma~\ref{local}. At the center the gap $(2a^2+bc)/3-ab$ is $r(1-r)$ or $r(5r-1)$, respectively, and remains positive for small $t>0$. Thus $P_2=A(c)$. We have $|z|=r$, $\Im z^3=(\Im z)[3(r-t)^2-(\Im z)^2]>0$ for small positive $t$, and the three parents remain independent.
+
+The three cyclic eigenvalues are $1+2\Re z$ and $1-\Re z\pm\sqrt3\,\Im z$. On the positive branch the largest is $c=1+2(r-t)<3/2$ for small $t>0$, including $r=1/4$. On the negative branch it is $c=1+r-t+\sqrt3\sqrt{2rt-t^2}$: larger than $1+r$ but still less than $3/2$ near the center because $r<1/2$. Both vary on any sufficiently small positive interval. Pick two distinct $c$ in such an interval. Equations \eqref{ops} and the opposite monotonicities give the strict inequalities of Theorem~\ref{main}. The local realization supplies the actual gates for both points.
+
+\paragraph{Necessity, without a cyclic gauge assumption.} At $r=0$ the three-edge invariant cannot have nonzero imaginary part. For $r\ge1/2$ we have $c\ge3/2$ and $a\le1/2$, so $c\ge3a$ and $2a^2+bc\ge3ab$. Hence $P_2=A(c)$ and $P_3=Q(c)$ are now both increasing in $c$ (strictly on intervals of nonzero length). A strict reversal is impossible. The argument uses \eqref{ops} for actual parents in arbitrary phase gauges. This proves the theorem.
+
+\paragraph{Example and scale.} At $r=1/3$ one may take
+$z_s=[-(1-s^2)+2is]/[3(1+s^2)]$, with $s=1/100$ and $1/50$. With phases $(1,q,\bar q)$, $q=(99+20i)/101$, both real Grams in Lemma~\ref{local} are positive definite for each $s$. The respective $(P_2,P_3)$ are approximately $(0.440750,0.592726)$ and $(0.437359,0.593125)$. The accompanying rational check verifies all principal-minor signs and strict success inequalities; this example is illustrative, not the proof for general $r$.
+
+\newpage
+\section{How the two-slot optimum becomes operational}
+Here is the short derivation behind \eqref{ops}, adapted from \cite{old}. By rephasing the parents, all three cyclic overlaps can be set equal to a cube root of their product. This rephasing changes each word only by a scalar phase. The ordered pair Gram $H_2$ is the compression of $G\otimes G$ to the six unequal label coordinates. Simultaneous cyclic shifts of both labels and exchange of the two slots act transitively and leave this cyclic-gauge Gram invariant.
+
+For independent word states with column matrix $T$, a vector $p$ of nonnegative conclusive success probabilities is feasible exactly when $T^*T-\operatorname{diag}(p)\succeq0$. Indeed, the inconclusive branch must supply this residual Gram. Conversely one can realize the conclusive branch by the diagonal amplitudes $\sqrt{p_w}$ and the remaining branch by factoring the residual Gram; the resulting isometry on the word span extends to a measurement on the full ambient space. Consequently $\lambda_{\min}(H_2)$ is feasible as a constant success rate. Averaging any feasible vector over the transitive symmetries gives the constant vector of its mean by convexity of the matrix inequality. No measurement can therefore have a larger mean.
+
+For completeness, let $\lambda_i$ ($i$ modulo three) be the three Fourier eigenvalues of $G$. At total Fourier index $2i$, the eigenvalues of $G\otimes G$ are $\lambda_i^2,\lambda_j\lambda_k,\lambda_j\lambda_k$ for the other two indices $j,k$. Removing repeated labels deletes the unit direction $(1,1,1)/\sqrt3$ in that block. The retained exchange-odd vector $(0,1,-1)/\sqrt2$ has eigenvalue $\lambda_j\lambda_k$; the orthogonal exchange-even vector proportional to $(2,-1,-1)$ has compressed eigenvalue $(2\lambda_i^2+\lambda_j\lambda_k)/3$. The smallest odd eigenvalue is $ab$. The two even candidates with $\lambda_i=b,c$ are each at least $ab$; this gives precisely the first formula in \eqref{ops}. The second is the full-word determinant result \cite{MGB}, for which the formal package also contains a direct three-label proof.
+\newpage
+\section{Verification, scope and attribution}
+The top-level Lean 4.36.0 theorem is
+\begin{center}\small\texttt{Nielsen.Integrate.fixedFourOperationalReversal\_iff}.\end{center}
+For every $r\ge0$ its device predicate combines exact $4\times4$ gate unitarity, the actual fixed Choi columns, the parent conditions and the joint-measurement optima. Each optimum asserts existence of equal per-word success and a bound on the mean success of \emph{every} permitted POVM. A rephasing theorem transports these assertions for the necessity implication; sufficiency identifies the Gram of the selected gates and the characteristic roots used in the cost formulas before applying the operational theorem. No physical gate assumption is discharged by existence of abstract equispectral states.
+
+The accompanying proof archive freezes 27 Lean modules, an audit of 100 named declarations, the mathlib revision and dependency cache keys. The only dependencies reported by the axiom checks are the standard \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The archive SHA-256 is\\
+{\small\ttfamily 41eaa999b629eba3b215449d0df094c0d7c6ea85dcd4bbf8f0f74c0ca638a974}.
+See its reproducibility instructions for a clean replay.
+
+The target dimension bounds the system acted on by each gate; the Choi state lives in dimension $4^2$ before the word tensor product. Nothing here rules out three-level realizations over subintervals, classifies minimum dimension at each fidelity, or gives an input-optimized, adaptive or LOCC result. A technical note and a kernel-checked proof are not a peer-review or priority determination.
+
+\paragraph{Contributions and provenance.}
+The project direction and technical integration are attributed to the project lead. AI assistance contributed to shaping the propositions, completing proofs, formalization and review. Separate computational verification should not be confused with independent human peer review. The retained historical comparison source and its original Apache-2.0 notice are documented in the accompanying provenance record. No license is assigned here to the new material by implication.
+
+\begin{thebibliography}{9}
+\bibitem{MGB} S.~Murshid, T.~Gupta, S.~Bandyopadhyay, \emph{Unambiguous discrimination of quantum sequences with non-repeating elements}, \href{https://arxiv.org/abs/2612.40653v1}{arXiv:2612.40653v1} (2026).
+\bibitem{old} Theoretical Physics Project, \emph{Fixed-fidelity ordering reversals in unambiguous discrimination of non-repeating three-state sequences} (2026), \href{\repo}{frozen manuscript and Lean sources}, commit \texttt{16bc133}.
+\bibitem{DJ} K.~Dykema, K.~Juschenko, \emph{Matrices of unitary moments}, Cor.~2.8, \href{https://arxiv.org/abs/0901.0288}{arXiv:0901.0288}.
+\bibitem{Girard} M.~Girard, D.~Leung, J.~Levick, C.-K.~Li, V.~Paulsen, Y.~T.~Poon, J.~Watrous, \emph{On the mixed-unitary rank of quantum channels}, Prop.~13, \href{https://arxiv.org/abs/2003.14405}{arXiv:2003.14405}; \href{https://doi.org/10.1007/s00220-022-04412-y}{Commun. Math. Phys.}
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,29 @@
+module	public-relative-source	byte-identical-to-public	current-sha256
+D4.lean	not in old state note	n/a	8b9bc23716499e46e59354c9c02ea03888dc85dc112abb54cba1c4770e621c19
+Lift.lean	not in old state note	n/a	0ef0baf78191d217c75fbe83d48b9e4af26466e61ce867a977db5a92e6d385dc
+OpenLift.lean	not in old state note	n/a	a424600c5a3bb7afeedab7a5dfd46915336b478cc131ebc899bde5f94e73a1d1
+ArcFour.lean	not in old state note	n/a	10daa1158c0c3b53f97f515c7156d55abbd58fda806de150ba6501fca8002337
+ReverseFour.lean	not in old state note	n/a	a31594498a9e7987adb39e47395b49960ee250a4485ddd587dd4b3c89e7e34f6
+GateCert.lean	not in old state note	n/a	4ab56b9f35a8459087d69ba3800fc82f4ff65f26c3eede0b6ee86d5670108be2
+DeviceMain.lean	not in old state note	n/a	6edf64aca9ccb76b594126785099f494f72d8ac75aa0d3ed98c702134e56edef
+Intermediate.lean	not in old state note	n/a	caaa1df6a99622ed258cb2328ca29ed6fe88805d3b3d57c252b33736c1ed403a
+Measurement.lean	results/three-state-fixed-fidelity-usd/lean/legacy/Measurement.lean	True	b9ff37d7ba5d7e164acd9813839f8ba22c62f3faa609dc07e0ddcc571b74aa3b
+Physical.lean	results/three-state-fixed-fidelity-usd/lean/legacy/Physical.lean	True	93821ea15d54e2c543349a154f392ba81ae99daec0e8b00f63f891c435972b78
+Operational.lean	results/three-state-fixed-fidelity-usd/lean/legacy/Operational.lean	False	70677eb7012fd34dc51db2f4bf2452fb249e1f7377fc4dc0bea29052539983cc
+Flat.lean	results/three-state-fixed-fidelity-usd/lean/legacy/Flat.lean	True	a861892f5fabba4377b5d08538303b6d3da8851662f590523188fe68440d4b57
+TensorInput.lean	results/three-state-fixed-fidelity-usd/lean/legacy/TensorInput.lean	True	bd3dd8e71c02a1000a816b7f2e93e6cd04d42b6372aa541fef5bafe53d210dad
+Cyclic.lean	results/three-state-fixed-fidelity-usd/lean/legacy/Cyclic.lean	True	58b4262aa71443f7a3d7d098a82346718501ba091c1e6fec9ec24b33e33a1a12
+CyclicOperational.lean	results/three-state-fixed-fidelity-usd/lean/legacy/CyclicOperational.lean	True	0d231feebfcc83a70030e034e134ce0744d38bf3c7154f2094513327a30fdf06
+LoopPaper.lean	results/three-state-fixed-fidelity-usd/lean/legacy/LoopPaper.lean	False	702b5b4af30a5805af194d41325f19d0752f1d92355bb295520ece3040bd9dee
+PhaseSpectrum.lean	results/three-state-fixed-fidelity-usd/lean/src/PhaseSpectrum.lean	False	6399c1cc57b9b7b8df025bc35c4e8e494e5cc6ea7d0063d80384386eda39566d
+PhaseMinimum.lean	results/three-state-fixed-fidelity-usd/lean/src/PhaseMinimum.lean	False	c3c22f1a16d7e436d90d69912843ead0238df8de83db5ce9ca6ab2ee40033a52
+PhasePhysical.lean	results/three-state-fixed-fidelity-usd/lean/src/PhasePhysical.lean	False	f14d23a43af11d1c87290407eec04bd41a2625f1583e093d6e1c7a11348750e4
+PhasePermutation.lean	results/three-state-fixed-fidelity-usd/lean/src/PhasePermutation.lean	False	75081caae7e2d8d462f5a50ea05112b1e673bd2520572aa060302008d47d1d1d
+Integrate.lean	not in old state note	n/a	c5679839c5048fa61bb8253ebbe5d21d652183e48105db01554cae9806c81737
+PhaseOrder.lean	results/three-state-fixed-fidelity-usd/lean/src/PhaseOrder.lean	False	f5b3c8a1d42cdbd2b09a5b91c988388f59fbb63e2a038ca9904de9e9fda4a69a
+Triangle.lean	results/three-state-fixed-fidelity-usd/lean/legacy/Triangle.lean	False	1f31515b5a9cd2d7ab969a4f4de511ffac1a61bb8a48d3e1c63e811f5833b984
+GaugePhysical.lean	results/three-state-fixed-fidelity-usd/lean/legacy/GaugePhysical.lean	True	f91874a8c6b15a8e0781e1d0894543757753679daf307f1ed5142c889e5f2ddf
+PhaseGeneral.lean	results/three-state-fixed-fidelity-usd/lean/src/PhaseGeneral.lean	False	571d48066a5aaf3d81aae69a8af5edd4e55d98f57a687940b05c26e2e9401196
+Nec.lean	not in old state note	n/a	3cf189b9b8dca4ffbac00f2db9923442e4133ec1dad958fab6c66dde38fb83b2
+FixedIff.lean	not in old state note	n/a	2cf1b69ff46b5d9082b484e4352775de1efa46f6bbd478895af7e7a201cb864a
+Audit.lean	not in old state note	n/a	3fd718a868dfc279f3fcd58edd68640e3fa9b6e344b353d0852eac475c7b4205

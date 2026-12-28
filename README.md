@@ -25,6 +25,8 @@ First project technical note: [negative-overlap two-slot unambiguous discriminat
 
 Second project technical note: [fixed-fidelity ordering reversals in three-state non-repeating USD](results/three-state-fixed-fidelity-usd/README.md). Full phase diagram and operational reversal theorem; 38 compilation units and 329 inherited/new declarations independently replayed. Licenses and source attribution are stated in each manuscript package.
 
+Third project technical note: [four-level fixed-Choi ordering reversals](results/four-level-fixed-choi-usd/README.md). Exact fixed-dimension operational theorem and all-radius classification, 28 compilation units and 100 audited named theorems independently replayed. No minimum-dimension claim.
+
 ## 中文说明
 
 本仓库仅发布经过完整独立审查与 Lean 4 核验的理论物理手稿及对应形式化代码。按独立成果分区存放，每项成果的论文、Lean4 项目和核验记录集中于同一分区；尚未完成核验的材料不公开。
