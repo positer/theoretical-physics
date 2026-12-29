@@ -1,0 +1,147 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+checking Radius
+Radius EXIT=0
+'SACQ.fiberCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQ.intervalsOverlap' does not depend on any axioms
+'SACQ.rawRadiusIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking RealAdapter
+RealAdapter EXIT=0
+'SACQ.realHasLubs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQ.realRadiusIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Quartic
+Quartic EXIT=0
+'SACQHardware.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.quarticResponse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.quarticDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.quarticCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.quarticRisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.hardwareRisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.balances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.targetChords' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Hardware
+Hardware EXIT=0
+checking Sharp
+Sharp EXIT=0
+'SACQHardware.sharpCubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.sharpSaturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.cubicAllowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.subThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.rationalSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.rationalSupportAttained' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking ZSupport
+ZSupport EXIT=0
+'SACQHardware.zFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.zContinuousHardware' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.zRawAlternates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.fourPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.zSupports' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Zero
+Zero EXIT=0
+'SACQHardware.zeroNoise' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Chord
+Chord EXIT=0
+'SACQChord.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQChord.phiDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQChord.phiAntitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQChord.chordMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQChord.actualGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQChord.actualEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Actual
+Actual EXIT=0
+'SACQActual.params' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQActual.rangeRealize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQActual.targetAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQActual.realizeChord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQActual.physicalMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Decoder
+Decoder EXIT=0
+'SACQDecoder.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQDecoder.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Gate
+Gate EXIT=0
+'SACQGate.obsStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQGate.edgeStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQGate.edgeContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQGate.singleWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Closed
+Closed EXIT=0
+'SACQClosed.twoEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQClosed.exactFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Branch
+Branch EXIT=0
+'SACQBranch.cofactorPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.branchFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.calibratedPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.seventhTransform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.monotoneY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.atMostOneRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.compareBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.trueBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Root
+Root EXIT=0
+'SACQBranch.existsUniqueSwitch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.bracketedSwitch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.existsUniqueParameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.physicalSwitch' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Signed
+Signed EXIT=0
+Signed.lean:25:34: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Signed.lean:48:63: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Signed.lean:62:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Signed.lean:48:63: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Signed.lean:62:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'SACQOuter.physicalNormalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.targetMonotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.directedFar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.signedEdgeForFar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.closedNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Dual
+Dual EXIT=0
+'SACQOuter.repr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.zvalid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.outerCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Design
+Design EXIT=0
+Design.lean:28:33: warning: Variable name `xp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _xp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'SACQOuter.widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.objectiveDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.slopeExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.mixExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.optimalDesign' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Inverse
+Inverse EXIT=0
+'SACQOuter.maximumGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.strictMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.strictInterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.continuousCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.inverseNoise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.toleranceMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.minimaxInterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Full
+Full EXIT=0
+'SACQOuter.fullPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.polynomialChoice' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,29 @@
+Fixed source closure: 19 modules; independent clean run 19/19 EXIT0.
+14 archived sources match supplied bytes; 5 new modules, 26 new theorem declarations.
+No placeholders/custom axioms in 19 sources. New declarations standard axioms only.
+physicalNormalize
+targetMonotone
+directedFar
+signedEdgeForFar
+closedNecessary
+repr
+zvalid
+mix
+dominates
+outerCertificate
+widths
+objectiveDifference
+slope
+slopeExact
+mixExists
+optimalDesign
+maximumGate
+strictMargin
+strictInterior
+endpoints
+continuousCurve
+inverseNoise
+toleranceMono
+minimaxInterior
+fullPhysical
+polynomialChoice

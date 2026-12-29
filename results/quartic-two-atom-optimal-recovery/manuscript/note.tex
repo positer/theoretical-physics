@@ -1,0 +1,138 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep}
+\hypersetup{pdftitle={One bounded quartic observation on a two-atom moment fibre},pdfauthor={Shi Pu (project maintainer and editor)}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{One bounded quartic observation on a two-atom moment fibre:\\an exact minimax recovery curve}
+\author{Shi Pu \quad \textit{(project maintainer and editor)}}
+\date{Project technical note \quad|\quad 29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How accurately can one recover the Stieltjes transform of an unknown two-atom law from a single, bounded, imperfect polynomial measurement? For laws on $[-1,1]$ with mean zero and second moment $1/4$, we give the exact answer at the transform point $2$. The probe is chosen before the observation and must have degree at most four and absolute value at most one on the \emph{entire} interval. The error is adversarial and bounded by a known $\varepsilon$. At intermediate noise the attained minimax absolute error is $t/63$, where $t$ is the unique inverse of a continuous, strictly increasing separation curve at $2\varepsilon$. A four-point supporting functional identifies an explicit, noise-dependent optimal probe; every probe loses all worst-case advantage over a constant estimate at $\varepsilon=3/4$. The fixed model, the optimization over probes and decoders, and all endpoints have matching Lean proofs.
+\end{abstract}
+
+\section{Experiment and answer}
+Write $\mathcal P$ for probability measures on $[-1,1]$ supported on at most two points, satisfying $\E_\mu X=0$ and $\E_\mu X^2=1/4$. Given a known noise bound $\varepsilon\ge0$, choose \emph{one} real polynomial $q\in\mathbb R_4[X]$ of degree at most four with $\norm{q}_{\infty,[-1,1]}\le1$. Observe $y=\E_\mu q(X)+\eta$ with $|\eta|\le\varepsilon$ and estimate $F(\mu)=\E_\mu[(2-X)^{-1}]$. The risk is
+\begin{equation}
+ R(\varepsilon)=
+ \inf_{q,\,f:\R\to\R}\ \sup_{\mu\in\mathcal P,\ |\eta|\le\varepsilon}
+ \bigl|f(\E_\mu q(X)+\eta)-F(\mu)\bigr|.                 \label{risk}
+\end{equation}
+The decoder $f$ is unrestricted. This is an exact-information model apart from the one additive error; the two prescribed moments are not sampled. In particular, it is not an estimator based on one random draw of $X$.
+
+For $0\le t\le1$ set $w=3/2$ and
+\begin{gather}
+ L(t)=\frac{21t}{2(3+4t)},\quad D(t)=\frac{9t}{2(7-4t)},\quad
+ \beta(t)=w-D(t),\\
+ m_t(B,A)=\tfrac14\min\{L(t)[B+(L(t)-w)A],\
+                         D(t)[B+\beta(t)A]\}.             \label{margin}
+\end{gather}
+Capital $D$ here denotes the \emph{shorter chord length}, not the decoder. For $v\in[0,1/3]$ put
+\begin{gather}
+ U(v)=(1+v^2)(1-3v^2),\quad W(v)=v+v^3,\quad K(v)=(1-v^2)(1-v^4)^2,\notag\\
+ B_v=\frac{4U(v)}{K(v)},\qquad A_v=\frac{8v}{K(v)},\\
+ M(t)=\max_{0\le v\le1/3}m_t(B_v,A_v).                 \label{M}
+\end{gather}
+
+\begin{theorem}\label{thm}
+The infimum in \eqref{risk} is attained. The function $M$ is continuous on $[0,1]$, strictly increasing on $(0,1)$, and satisfies $M(0)=0$, $M(1)=3/2$. The exact risk is
+\[
+ R(\varepsilon)=\begin{cases}
+ 0,&\varepsilon=0,\\
+ t/63,\quad M(t)=2\varepsilon,\quad 0<t<1,&0<\varepsilon<3/4,\\
+ 1/63,&\varepsilon\ge3/4.
+ \end{cases}
+\]
+The intermediate root is unique. No search over polynomial coefficients is required: define
+\[
+ s(t)=\frac{40[21+16t(1-t)]}{63[29-16t(1-t)]},
+ \qquad 2x=s(t)\,U(x),\quad 0<x\le 1/3 .
+\]
+There is a unique such $x$. If $W(x)\le\beta(t)$ take $v=x$; otherwise take the unique $0\le v<x$ with $W(v)=\beta(t)$. Then $M(t)=m_t(B_v,A_v)$, and the polynomial $Z_v$ in \eqref{factor} attains the corresponding recovery radius.
+\end{theorem}
+
+\section{Parameterizing the laws and the information}
+A law in $\mathcal P$ has distinct atoms $-u,z$ with $u,z>0$. The mean condition forces masses $z/(u+z)$ and $u/(u+z)$ respectively. Its second moment is $uz=1/4$. Thus $\tau=z-u$ runs bijectively over $I=[-3/4,3/4]$: $z$ ranges from $1/4$ to $1$ and $\tau=z-1/(4z)$ is strictly increasing. On this support $X^2=\tau X+1/4$. Write $q(X)=c+dX+eX^2+BX^3+AX^4$. Reduction by this identity gives
+\begin{align*}
+  g_q(\tau)=\E_\mu q(X)&=c+e/4+A/16+(B\tau+A\tau^2)/4,\\
+  F(\tau)&=(2-\tau)/(15/4-2\tau)
+       =\tfrac12+\frac{1}{16(15/8-\tau)}.
+\end{align*}
+For the second equality on the last line, multiply $(2-X)(2+X-\tau)=15/4-2\tau$ on the support. The strict increase and span $F(3/4)-F(-3/4)=2/63$ will matter. Lower polynomial coefficients cannot affect output \emph{differences}, but must not be dropped from the pointwise amplitude constraint.
+
+For any fixed probe and real $y$, define $I_y=\{\tau\in I:|g_q(\tau)-y|\le\varepsilon\}$. If this set is nonempty, the midpoint between the smallest and largest $F$ in it minimizes maximum absolute error there; off the range choose any value. Hence a radius $r\ge0$ is feasible exactly when any pair with $|g_q(b)-g_q(a)|\le2\varepsilon$ satisfies $|F(b)-F(a)|\le2r$. The factor two, in both places, comes from overlap of \emph{closed} error intervals. The midpoint argument is specific to a real scalar target.
+
+\section{The two endpoint chords}
+Fix $0<t<1$ and $r=t/63$. A target chord of length $2r$ from the left endpoint has $\tau$-length $L(t)$, while the chord ending at the right endpoint has length $D(t)$, obtained by inverting the displayed $F$. Their signed measurement separations are the two entries in \eqref{margin}, including the factor $1/4$.
+
+\paragraph{Why signed bounds are necessary even for nonmonotone probes.}
+Multiplying $q$ by $-1$ does not change its performance, so take $B\ge0$. At the full pair the signed measurement increment is $wB/4$. If $B=0$ the endpoints are already indistinguishable, so no radius $r<1/63$ is possible. Otherwise the full increment is positive. The ordered pairs in \emph{target coordinates} $(F(a),F(b))$ with $F(b)-F(a)>2r$ form a convex region containing the full pair. Every such pair must have absolute measurement increment $>2\varepsilon$. Its continuous signed increment must therefore be positive throughout this connected region. Taking limits of strictly longer chords includes the two boundary chords and yields $m_t(B,A)\ge2\varepsilon$. No sign or monotonicity assumption on $A$ or $g_q$ was made here.
+
+\paragraph{Why they suffice for our attaining probes.}
+Suppose $A\ge0$ and $B>3A/2$. Then $g_q$ increases strictly. In the coordinate $z=(15/8-\tau)^{-1}$ the target is affine. Apart from the positive factor $1/4$, the derivative of $g_q$ with respect to $z$ is
+\[
+  (B+2kA)z^{-2}-2Az^{-3},\qquad k=15/8 .
+\]
+It is positive and first increasing then decreasing (either phase may be absent), since its derivative has the sign of $6A-2(B+2kA)z$. The integral of this density over a sliding interval of fixed length has its minimum at one of the two extreme positions: before the maximum it increases, after it decreases, and while straddling the maximum its derivative, right endpoint value minus left endpoint value, can switch only from positive to negative. The least increment for a target chord of length $2r$ is therefore $m_t$. A larger chord contains a subchord of that length and has strictly greater increment. Thus $2\varepsilon\le m_t$ suffices, even at equality. This proves the closed boundary criterion needed for inversion.
+
+\section{A supporting quartic and the global design}
+Let $h=1-v^2$, $p=(W(v)-h)/2$, $j=(W(v)+h)/2$. The four nodes satisfy $-1<p<j<1$. Define the polynomial $Z_v$ by the first identity below; the second follows by expansion:
+\begin{equation}\label{factor}
+\begin{aligned}
+ K(v)(1-Z_v(X))&=(1-X)(X-p)^2[8vX+4(1+2v^3-v^4)],\\
+ K(v)(1+Z_v(X))&=(1+X)(X-j)^2[8vX+4(1-2v^3-v^4)] .
+\end{aligned}
+\end{equation}
+Both brackets are nonnegative for $-1\le X\le1$: their smaller possible value is $4(1+v^2)(1-2v-v^2)\ge0$. It follows that $\norm{Z_v}_\infty\le1$. The cubic and quartic coefficients are $B_v,A_v$; its values at the nodes are $-1,1,-1,1$. In particular $Z_0=4X^3-3X$.
+
+The third divided difference at those four nodes equals $B+W(v)A$: it annihilates degree $\le2$, gives one on $X^3$, and the sum of the nodes on $X^4$. Its signed node weights alternate $-,+,-,+$ because each is the inverse product of the three node differences. The largest value allowed by $|q|\le1$ is therefore attained at $Z_v$:
+\begin{equation}
+ B+W(v)A\ \le\ B_v+W(v)A_v .                         \label{support}
+\end{equation}
+Indeed $B+W(v)A=q^{(3)}(W(v)/4)/6$: this support optimization is the classical pointwise derivative extremal problem of V.~Markov and Gusev. The quartic parametrization and alternation nodes above are those in Shadrin \cite[Sect.~1.4, Eq.~(1.2)]{shadrin}, attributed there to V.~Markov (1892). The extremal family itself is not a novelty claim.
+
+We now explain why these supporting directions suffice to optimize the \emph{minimum} of two chords. Suppress $t$ in the notation. Write $C_l,C_r$ for the two linear chord forms in \eqref{margin} after division by four, and set $J=L(w-L)+D(w-D)>0$. Direct simplification gives
+\[
+ L-D=sJ,\qquad 4(C_l-C_r)=J(sB-A),\qquad
+ 0<s\le40/63<2/3.
+\]
+The equation $2x=sU(x)$ has a unique root in $(0,1/3]$ since $U=1-2x^2-3x^4$ decreases there, the left side increases from zero, and at $1/3$ the left side exceeds $sU(1/3)$. The coefficient ratio $A_v/B_v=2v/U(v)$ increases up to $s$ at $v=x$. Consequently for $0\le v\le x$ the candidate has $A_v\ge0$, $B_v>3A_v/2$, exactly the sufficiency hypotheses established above.
+
+If $W(x)\le\beta$, take $v=x$. The two forms agree for $Z_x$ because $A_x=sB_x$. Their normals, after normalizing the $B$-coefficient to one, have slopes $L-w<0$ and $\beta\ge W(x)$. Some convex combination of $C_l,C_r$ is therefore a positive multiple of $B+W(x)A$ (the positive $B$-coefficients are $L/4,D/4$). For any feasible $q$, its smaller chord is no bigger than this convex combination, and \eqref{support} bounds the combination by its value at $Z_x$, where both forms coincide.
+
+If $W(x)>\beta>0$, strict increase of $W$ gives the stated $v<x$. The smaller form for $Z_v$ is $C_r$ since $A_v\le sB_v$. For a competitor the smaller form is at most its $C_r$, itself proportional to $B+\beta A=B+W(v)A$; again \eqref{support} proves the bound. These two cases dominate \emph{all} signed competitors, not just alternating or monotone probes. The greatest separation is the value \eqref{M}, attained by the prescribed $Z_v$, with
+\[
+  \text{radius }t/63\text{ is feasible}\quad\Longleftrightarrow\quad
+ 2\varepsilon\le M(t).                                    \tag{*}
+\]
+
+\section{Continuity, inversion, and the endpoints}
+The expression in \eqref{M} is jointly continuous on a compact rectangle (all denominators there are positive). Its maximum over $v$ is thus continuous in $t$. At $t=0$ both chords vanish; at $t=1$ they equal $3B/8$. The support bound \eqref{support} at $v=0$ gives $B\le4$, with equality for $Z_0$, so $M(1)=3/2$.
+For $0<t_1<t_2<1$, take the optimal probe for $t_1$. It is strictly increasing, so each of its two endpoint chords increases strictly with the target width. Its smaller chord at $t_2$ is strictly larger than $M(t_1)$; the optimization at $t_2$ can only improve on this value. Thus the inverse root in the theorem exists and is unique. By (*) its radius is attained; any smaller radius would, by increasing the proposed tolerance slightly if necessary, contradict (*) at an intermediate $t'<t$.
+
+At $\varepsilon=0$, $Z_0$ measures $\tau$ exactly. At $\varepsilon\ge3/4$ every probe has $|B|\le4$ (also apply \eqref{support} to $-q$), so the full endpoint pair has measurement difference at most $3/2\le2\varepsilon$. Its target span enforces radius at least $1/63$, which is attained by the constant midrange estimate. This completes the proof of Theorem~\ref{thm}.
+
+\section*{Sources, scope and reproducibility}
+The fixed-two-leading-coefficient extremal problem is classical; see Shadrin's discussion of Zolotarev polynomials \cite{shadrin} and Gusev's functional method \cite{gusev}. For bounded additive errors in deterministic optimal recovery see \cite{ef,fl}. These works provide context rather than a priority certificate for this specific model. The calculation here couples the support of the quartic coefficient body to the two endpoint chords of the resolvent. No exhaustive novelty claim is made.
+
+The accompanying sources prove the trichotomy as \code{SACQOuter.fullPhysical} for the original physical-interval amplitude bound, arbitrary real estimators and actual two-atom laws. \code{optimalDesign} and \code{polynomialChoice} establish the branch construction; \code{inverseNoise} proves uniqueness of the interior inverse. The proof uses classical real analysis: kernel verification is not a guarantee of an efficient numerical decoder. No uniqueness of \emph{every} optimal polynomial, optimal two-observation or adaptive protocol, stochastic noise result, instrument calibration, infinite-volume Hamiltonian or general spectral-law conclusion is asserted. Explicit decimal switch locations and differentiability at the switch are not part of this note's result.
+
+\paragraph{Contributions.}
+Shi Pu directs technical integration and is credited as the project maintainer/editor. Generative AI participated in constructing and refining the propositions, completing and integrating proofs, preparing the text, building the Lean~4 formalization, and separate AI checking. A clean kernel compilation and independent AI checking are not human peer review or journal acceptance. The accompanying verification map states precisely which mathematical claims were checked.
+
+\begin{thebibliography}{9}
+\bibitem{shadrin} A. Shadrin, \emph{Twelve Proofs of the Markov Inequality}, esp.\ Sect.~1.4. \href{https://www.damtp.cam.ac.uk/user/na/people/Alexei/papers/markov.pdf}{Author's manuscript}.
+\bibitem{gusev} V. A. Gusev, Functionals of the derivatives of an algebraic polynomial and a theorem of V. A. Markov, \emph{Izv. Akad. Nauk SSSR Ser. Mat.} \textbf{25} (1961), 367--384. \href{https://www.mathnet.ru/eng/im3406}{Math-Net.Ru, im3406}.
+\bibitem{ef} M. Ettehad and S. Foucart, \emph{Instances of computational optimal recovery: dealing with observation errors}, \href{https://arxiv.org/abs/2004.00192}{arXiv:2004.00192}.
+\bibitem{fl} S. Foucart and C. Liao, \emph{Optimal recovery from inaccurate data in Hilbert spaces: regularize, but what of the parameter?} \href{https://arxiv.org/abs/2111.02601}{arXiv:2111.02601}.
+\end{thebibliography}
+\end{document}
