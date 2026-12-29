@@ -12,3 +12,5 @@ The underlying density autocorrelation and quadratic-form optical geometry are p
 - [Rights and attribution](NOTICE.md). No new license is granted by implication.
 
 Independent AI paper and publication-level semantic review accompanied the actual cloud Lean 4.36.0 build, with 20 clean modules and 100 named theorem audits. Not human peer review, institutional endorsement, or an arXiv submission. AI participated in and refined proposition construction, completed and integrated mathematical proofs, developed Lean 4 formalizations, and independently checked them. Pu Shi provided technical integration direction as project maintainer/editor.
+
+Zenodo versioned archive: [DOI 10.5281/zenodo.25756592](https://doi.org/10.5281/zenodo.25756592) (published version 1.0).
