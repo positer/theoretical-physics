@@ -1,0 +1,17 @@
+ZeroAdaptive.lean:29:71: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ZeroAdaptive.lean:29:71: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ZeroAdaptive.lean:73:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'ARM05.Cap.zero_pair' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Cap.below_pair' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Cap.all_budget_floor' depends on axioms: [propext, choice, Quot.sound]

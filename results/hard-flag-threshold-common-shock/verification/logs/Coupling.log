@@ -1,0 +1,35 @@
+Coupling.lean:25:40: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Coupling.lean:16:0: warning: automatically included section variable(s) unused in theorem `ARM05.Cap.read_reindex`:
+  [DecidableEq E]
+  [DecidableEq E']
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] [DecidableEq E'] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Coupling.lean:59:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Coupling.lean:63:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Coupling.lean:47:0: warning: automatically included section variable(s) unused in theorem `ARM05.Cap.read_projection`:
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'ARM05.Cap.read_reindex' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Cap.read_projection' depends on axioms: [propext, choice, Quot.sound]

@@ -1,0 +1,4 @@
+'ARM05.sum_add_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARM05.hits_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARM05.zeta_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARM05.identify_actual_topology' depends on axioms: [propext, Classical.choice, Quot.sound]

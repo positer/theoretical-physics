@@ -1,0 +1,5 @@
+'ARM05.Trade.trade_weight' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Trade.link_avoid' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Trade.link_total' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Trade.link_obstruction' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Trade.hard_budget_upper' depends on axioms: [propext, choice, Quot.sound]

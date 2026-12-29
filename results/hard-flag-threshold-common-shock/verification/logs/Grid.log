@@ -1,0 +1,2 @@
+'ARM05.count_grid_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARM05.unique_fit' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'ARM05.Leaves.finite_mem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARM05.Leaves.leaf_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARM05.Leaves.repeated_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARM05.Leaves.score_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARM05.Leaves.product_score_second' depends on axioms: [propext, Classical.choice, Quot.sound]

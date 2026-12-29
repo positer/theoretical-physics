@@ -1,0 +1,5 @@
+'ARM05.Leaves.score_as_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARM05.Leaves.leaf_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARM05.Leaves.repeated_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARM05.Leaves.actual_mixed_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARM05.Leaves.mixed_score_average' depends on axioms: [propext, Classical.choice, Quot.sound]

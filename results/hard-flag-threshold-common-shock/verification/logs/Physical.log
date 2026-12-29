@@ -1,0 +1,7 @@
+'ARM05.Physical.measurable_law_of_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARM05.Physical.measurable_coin_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARM05.Physical.physical_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARM05.Physical.measurable_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARM05.Physical.moment_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARM05.Physical.moment_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARM05.Physical.moment_variance' depends on axioms: [propext, Classical.choice, Quot.sound]

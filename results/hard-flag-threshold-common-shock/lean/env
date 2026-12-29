@@ -1,0 +1,5 @@
+F="${LEAN_FIXED_ENV:?Set LEAN_FIXED_ENV pointing to the pinned cloud installation}"
+M=$F/mathlib4; L=$F/lean-4.36.0-linux; export PATH="$L/bin:$PATH" LEAN_NUM_THREADS=2
+P="$PWD:"
+for k in Cli batteries Qq aesop proofwidgets importGraph LeanSearchClient plausible; do P="$P$M/.lake/packages/$k/.lake/build/lib/lean:"; done
+export LEAN_PATH="$P$M/.lake/build/lib/lean:$L/lib/lean"

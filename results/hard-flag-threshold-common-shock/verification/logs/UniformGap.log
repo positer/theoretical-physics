@@ -1,0 +1,31 @@
+UniformGap.lean:17:6: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+UniformGap.lean:21:8: warning: automatically included section variable(s) unused in theorem `_private.UniformGap.0.ARM05.Rect.box_meas`:
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+UniformGap.lean:23:0: warning: automatically included section variable(s) unused in theorem `ARM05.Rect.box_volume`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+UniformGap.lean:28:0: warning: automatically included section variable(s) unused in theorem `ARM05.Rect.exponent_upper`:
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'ARM05.Rect.cut_interval' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Rect.box_volume' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Rect.exponent_upper' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Rect.survival_box_gap' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Rect.uniform_moment_gap' depends on axioms: [propext, choice, Quot.sound]

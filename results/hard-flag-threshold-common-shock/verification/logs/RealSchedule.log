@@ -1,0 +1,17 @@
+RealSchedule.lean:14:0: warning: automatically included section variable(s) unused in theorem `ARM05.Cap.ask_depth`:
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RealSchedule.lean:19:0: warning: automatically included section variable(s) unused in theorem `ARM05.Cap.ask_result`:
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'ARM05.Cap.chosen_depth' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Cap.chosen_value' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Cap.chosen_pushforward' depends on axioms: [propext, choice, Quot.sound]

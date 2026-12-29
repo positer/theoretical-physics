@@ -1,0 +1,17 @@
+Quantile.lean:13:29: warning: Variable name `hγ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hγ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Quantile.lean:28:6: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Quantile.lean:39:21: warning: Unused tactic linter: `change cut ((Ioo (0 : ℝ) (1 / 2))ᶜ) = 0` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'ARM05.Cap.power_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARM05.Cap.actual_power_calibration' depends on axioms: [propext, Classical.choice, Quot.sound]

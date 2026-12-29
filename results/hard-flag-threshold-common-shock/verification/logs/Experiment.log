@@ -1,0 +1,4 @@
+'ARM05.boundedY_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARM05.continuous_boundedY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARM05.genuine_margin_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARM05.genuine_mixed_readout' depends on axioms: [propext, Classical.choice, Quot.sound]

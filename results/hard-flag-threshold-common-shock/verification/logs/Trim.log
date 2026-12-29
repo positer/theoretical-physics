@@ -1,0 +1,15 @@
+Trim.lean:13:0: warning: automatically included section variable(s) unused in theorem `ARM05.Cap.trim_live`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Trim.lean:17:0: warning: automatically included section variable(s) unused in theorem `ARM05.Cap.trim_map`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'ARM05.Cap.trim_live' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Cap.trim_mult' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Cap.read_trim' depends on axioms: [propext, choice, Quot.sound]

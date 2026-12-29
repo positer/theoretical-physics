@@ -1,0 +1,23 @@
+Endpoint.lean:29:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [multiplicity, g, hs] at he
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Endpoint.lean:25:63: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Endpoint.lean:25:63: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Endpoint.lean:48:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'ARM05.Cap.zero_impossible' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Cap.sharp_minimum' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Cap.sharp_power' depends on axioms: [propext, choice, Quot.sound]

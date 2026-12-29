@@ -1,0 +1,3 @@
+'ARM05.Est.countAt_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARM05.Est.card_touched_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARM05.Est.decode_correct' depends on axioms: [propext, Classical.choice, Quot.sound]

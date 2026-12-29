@@ -1,0 +1,47 @@
+Rectangles.lean:20:6: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Rectangles.lean:27:8: warning: automatically included section variable(s) unused in theorem `_private.Rectangles.0.ARM05.Rect.above_meas`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Rectangles.lean:33:8: warning: automatically included section variable(s) unused in theorem `_private.Rectangles.0.ARM05.Rect.pair_meas`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Rectangles.lean:39:0: warning: automatically included section variable(s) unused in theorem `ARM05.Rect.lower_volume`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Rectangles.lean:64:44: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Rectangles.lean:66:47: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Rectangles.lean:93:0: warning: automatically included section variable(s) unused in theorem `ARM05.Rect.cut_ae`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Rectangles.lean:97:19: warning: Unused tactic linter: `change cut ((Ioo (0 : ℝ) (1 / 2))ᶜ) = 0` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'ARM05.Rect.cut_below' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Rect.lower_volume' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Rect.layercake_moment' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Rect.surv_meas' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Rect.surv_L1' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Rect.cut_ae' depends on axioms: [propext, choice, Quot.sound]

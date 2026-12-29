@@ -1,0 +1,25 @@
+Operational.lean:19:0: warning: automatically included section variable(s) unused in theorem `ARM05.Cap.sites_le_depth`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Operational.lean:43:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Operational.lean:68:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'ARM05.Cap.sites_le_depth' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Cap.estimated_prob' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Cap.adaptive_minimax_floor' depends on axioms: [propext, choice, Quot.sound]

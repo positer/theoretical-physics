@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A Hard Per-Snapshot Readout Threshold for Identifying Finite Common-Shock Hypergraphs}
+\author{Pu Shi (project maintainer and editor)}
+\date{29 December 2026 --- project technical note, version 1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine when a finite, vertex-labeled multihypergraph of independent common shocks can be identified from calibrated binary readouts, with a hard cap on the number of flags collected before the latent variables are redrawn. The threshold is $\min\{n,\lfloor\log_2 D\rfloor+2\}$ for $n\ge2$ vertices and integer maximum-degree bound $D\ge1$. At and above the threshold a finite family of low-order moments identifies every edge-support multiplicity. Below it, a parity trade produces two indistinguishable models even under adaptive and repeated reads. The combinatorial ingredient is the classical minimum-volume trade bound; this note studies its operational interpretation for the specified readout model. No claim of priority for the underlying combinatorics is made.
+\end{abstract}
+\section{Experiment and meaning of identification}
+Fix $n\ge2$, $D\in\mathbb{N}$ with $D\ge1$, and a known real parameter $\gamma>0$. A parameter is an integer multiplicity $m_E\ge0$ for each nonempty $E\subseteq[n]$, constrained by $d_i=\sum_{E\ni i}m_E\le D$. Parallel edge instances are distinct for sampling, but the target parameter is their support multiplicity, not their unobserved names. A fresh snapshot samples mutually independent shocks $Z_{E,j}$, $1\le j\le m_E$, with common cumulative distribution $F(y)=(2y)^\gamma$ on $0\le y\le1/2$. Put $Y_i=\min_{E\ni i,j}Z_{E,j}$, taking $Y_i=1/2$ if there is no incident edge. Conditional on $Y$, each read at site $i$ produces a Bernoulli flag $X\in\{0,1\}$ with probability of one $1/2-Y_i$; all flags, including repeats and reads at different sites, are conditionally independent. A new snapshot redraws the latent shocks independently of previous snapshots. The calibration $F$ and the conditional readout rule are assumed known exactly.
+
+A protocol may choose a site based on all earlier flags, including those within the current snapshot, and independent randomization. It may revisit a site or stop early. Its hard budget $B\in\mathbb N$ means at most $B$ flags in every snapshot on every realized decision path; repeated flags count separately. The protocol and estimator must be independent of the unknown parameter. Exact identification means distinct parameters have distinct accessible observation laws under some permitted protocol. Uniform consistency means that a single sequence of such protocols and estimators has probability of wrong parameter tending to zero, uniformly over the admissible parameter set as the number of independent snapshots tends to infinity. These definitions are equivalent in the present finite setting by the explicit construction below.
+
+\begin{theorem}[Hard-cap threshold]\label{thm:main}
+For fixed $n,D,\gamma$ as above, uniform consistent estimation of all support multiplicities is possible if and only if
+\[
+B\ge B_{\min}:=\min\{n,\lfloor\log_2D\rfloor+2\}.
+\]
+If $B<B_{\min}$, there are two different admissible parameters whose transcript laws agree for every permitted adaptive protocol, irrespective of the number of snapshots. In particular the maximum error over the two is at least $1/2$. If $B\ge B_{\min}$, a nonadaptive protocol using one flag at every site of a prescribed subset per snapshot suffices; repeats are not required for identification.
+\end{theorem}
+
+\section{Observable moments determine low-order incidence}
+Write $b_A=\sum_{E:E\cap A\ne\varnothing}m_E$ for the number of edge instances meeting $A$, including $b_\varnothing=0$, and let $H(y)=-\log(1-F(y))$ for $0<y<1/2$. Independence of shocks gives the joint survival on any nonempty set $A$:
+\begin{align*}
+\Pr(Y_i>y_i,\ i\in A)
+&=\exp\left(-\sum_E m_E\max_{i\in E\cap A}H(y_i)\right)\\
+&=\exp\left(-\int_0^\infty b_{\{i\in A:H(y_i)>u\}}\,du\right),
+\end{align*}
+where the empty maximum is zero. The formulas are used only on the open cube; its boundary has zero Lebesgue measure, including when isolated sites yield atoms at $1/2$. In a snapshot with one flag $X_i$ at each $i\in A$, conditional independence and calibration yield
+\[
+M_A:=\mathbb E\prod_{i\in A}(1/2-X_i)=\mathbb E\prod_{i\in A}Y_i
+=\int_{(0,1/2)^{|A|}}\Pr(Y_i>y_i,\ i\in A)\prod_{i\in A}dy_i.
+\]
+\begin{lemma}\label{lem:mom}
+The vector $(M_A)_{1\le |A|\le b}$ determines $(b_A)_{1\le |A|\le b}$ for every integer $1\le b\le n$.
+\end{lemma}
+\begin{proof}
+Order nonempty subsets by cardinality. Suppose all proper-subset hit counts for $A$ are known. In the last survival expression, $b_A$ occurs with coefficient $\min_{i\in A}H(y_i)$, since the threshold set equals $A$ exactly for the initial interval of that length. The other coefficients are determined by the proper-subset counts. For every interior tuple, this coefficient is strictly positive and finite. Thus increasing $b_A$ strictly decreases the survival at every interior tuple and strictly decreases its integral. Distinct feasible integer values cannot have equal $M_A$. This also covers singleton subsets and degree zero. Induction recovers all the stated hit counts. The inverse can enumerate feasible vectors; no polynomial-time claim is made.
+\end{proof}
+For nonempty $T\subseteq[n]$ define $c_T=\sum_{E\supseteq T}m_E$. Inclusion--exclusion gives
+\[
+c_T=\sum_{\varnothing\ne A\subseteq T}(-1)^{|A|+1}b_A.
+\]
+Indeed, for one edge the indicated alternating sum equals one if it contains every element of $T$, and zero otherwise. Hence every observable hit count of order at most $b$ also gives the corresponding containment count.
+
+\section{A finite degree obstruction to collisions}
+\begin{lemma}\label{lem:trade}
+Let $1\le b<n$. If two distinct admissible multihypergraphs have the same nonempty containment counts through order $b$, then each has maximum degree at least $2^{b-1}$.
+\end{lemma}
+\begin{proof}
+Upper Boolean-lattice inversion on all nonempty subsets shows that distinct parameters differ in some $c_S$; this does not require the empty-set count. Choose such an $S$ of minimum cardinality $k\ge b+1$ and let $t=\Delta c_S\in\mathbb Z\setminus\{0\}$ denote the difference. Fix $i\in S$. Project every edge containing $i$ onto $S\setminus\{i\}$, retaining multiplicities, and denote by $a_V$ the difference of multiplicities with exact projected support $V\subseteq S\setminus\{i\}$. Then
+\[
+\sum_{V\supseteq U}a_V=\Delta c_{U\cup\{i\}}
+=\begin{cases}0,&U\subsetneq S\setminus\{i\},\\t,&U=S\setminus\{i\}.\end{cases}
+\]
+Boolean inversion yields $a_V=(-1)^{k-1-|V|}t$. Each sign occurs $2^{k-2}$ times. Thus the total positive and absolute negative masses are each $2^{k-2}|t|$. Each is bounded above by the incident degree at $i$ in one of the original multihypergraphs. Both degrees are at least $2^{k-2}|t|\ge2^{b-1}$. This is also a vertex-link application of the classical minimum-volume $[b-1]$-trade bound~\cite{trades}; the short inversion proof makes the multiplicity and nonempty-support assumptions explicit.
+\end{proof}
+
+\section{Proof of the threshold}
+\paragraph{Sufficiency.} For $B\ge n$, observe all subsets as needed and use Lemma~\ref{lem:mom} followed by full Boolean inversion. For $1\le B<n$ and $D<2^{B-1}$, that lemma recovers low-order counts, and Lemma~\ref{lem:trade} shows they identify a unique admissible multihypergraph. Use independent snapshots, rotating deterministically over all $A$ with $|A|\le \min(B,n)$ (the empty subset is a harmless zero-read block) and estimating $M_A$ by empirical means. Their bounded summands and the law of large numbers give convergent estimates simultaneously. More explicitly, let $v(m)$ be the vector of true moments over this finite collection. The admissible parameter set is finite, since $0\le m_E\le D$. Injectivity gives a strictly positive minimum $\ell_\infty$ distance $\delta$ between distinct moment vectors. Select a parameter with nearest vector to the empirical vector, breaking ties deterministically. Error is impossible if every coordinate error is less than $\delta/2$. A finite union bound gives uniform consistency. The verified block-median implementation uses $K=\sum_{j=0}^{\min(B,n)}\binom{n}{j}$ subsets, each with $2k+1$ independent blocks of $N$ fresh snapshots. For a graph-independent half-gap $u>0$, choose $N$ with $1/(Nu^2)\le1/8$; the graph-level failure probability is bounded by $K\exp[-9(2k+1)/32]$. For fixed identifiable $n,D,\gamma,B$, this yields $O(\log(1/\epsilon))$ snapshots for error $\epsilon\to0$, with constants depending on the model and not asserted uniform in $D$ or $n$.
+
+\paragraph{Necessity.} The cap $B=0$ gives no flags and the model class is nontrivial. For $1\le B<n$ with $D\ge2^{B-1}$, choose $W\subseteq[n]$ of size $B+1$. Model 0 has one edge for each nonempty even subset of $W$; model 1 has one edge for each odd subset. Vertices outside $W$ are isolated in both. Each $i\in W$ has degree $2^{B-1}$ in both. If $T\subsetneq W$, toggle any element of $W\setminus T$: this permutation interchanges the two parities without changing whether a subset meets $T$. The possible empty subset contributes zero to a hit count. Therefore the two models agree on $b_T$ for every proper subset of $W$, and hence on the complete joint law of $Y_i$ on every set of at most $B$ sites, by the survival formula. They nevertheless have different support multiplicities.
+
+Fix a full independent external random seed for the entire experiment. The resulting deterministic protocol can depend on earlier flags; fix any history up to a new snapshot. A realized path in its finite adaptive decision tree fixes both the requested site labels and observed flag values, including repeated labels. The probability of that path is the expectation of a product of factors $p_i$ and $1-p_i$, with $p_i=1/2-Y_i$. The product depends on at most $B$ distinct sites, so its expectation is equal under the two models. Early stopping does not change this argument. Induction over independently redrawn snapshots gives equal full transcript laws for this fixed seed; integrating once against the common external seed law gives equality also for randomized protocols. For two different parameters with identical laws, the probabilities of correctly outputting each sum to at most one, so their maximum error is at least $1/2$. Combining the cases, for $B<n$ the criterion is precisely $D<2^{B-1}$. For integer $D\ge1$, this is equivalent to $B\ge\lfloor\log_2D\rfloor+2$. This proves Theorem~\ref{thm:main}.
+
+\section{Scope, prior work, and limitations}
+The common-shock survival construction belongs to the classical Marshall--Olkin framework~\cite{mo}. Minimum-volume trades are classical~\cite{trades}. Binary OR mixtures~\cite{or} are nearby: the uncalibrated setting merges identical mixing columns, whereas known common calibration makes their integer multiplicities identifiable here. Estimation from binomially sampled parameter populations~\cite{tkv} concerns histogram error rather than named-support hard caps. Topology inference via multivariate cumulants and M\"obius inversion~\cite{mobius} concerns additive path measurements rather than the shared-minimum binary experiment. Logarithmic-order multilinear moments also determine mixture laws in the subcube setting~\cite{subcube}, without in general identifying the mixture parameters. This note does not claim a new extremal trade result nor establish originality of every statistical implication. It concerns exact support-multiplicity identification under a known calibration, not unknown shock distributions, latent-shock-instance names, general quantum readout channels, an efficient reconstruction algorithm, or a sharp finite-sample law across variable $D,n$. Outside the formalized theorem, the following elementary counterexample illustrates why the hard cap cannot be replaced by a bound on expected reads: if $0<B<n$ is only an expectation, sampling all $n$ sites on a common independent coin of probability $B/n$ and none otherwise still identifies all parameters with infinitely many snapshots. No conclusions about an M-theory anomaly or physical implementation follow from this finite model.
+
+\paragraph{Contribution and AI-use disclosure.} Pu Shi is the project maintainer and editor and provided the technical integration direction. AI participated in and refined the construction of propositions, completed and integrated mathematical proofs, developed Lean 4 formalizations, and performed independent checks. The accompanying Lean 4.36.0 development contains the calibrated observation construction, exact threshold (\texttt{Certificate.statistical\_power}), actual finite adaptive randomized lower bound (\texttt{ZeroAdaptive.all\_budget\_floor}), finite independent-block upper bound (\texttt{Boost.risk\_design}, \texttt{Transcript.actual\_logrisk}), and arbitrary finite edge type bridge (\texttt{Named.no\_parametrization}). The core theorem is kernel-checked; the separate expected-budget illustration is a paper argument. No broader rate or adjacent project claim is certified by this note. No institutional endorsement is stated or implied.
+
+\begin{thebibliography}{9}
+\bibitem{mo} A. W. Marshall and I. Olkin, A multivariate exponential distribution, \emph{J. Amer. Statist. Assoc.} 62 (1967), 30--44. \href{https://doi.org/10.1080/01621459.1967.10482885}{doi:10.1080/01621459.1967.10482885}.
+\bibitem{trades} E. Ghorbani, S. Kamali, G. B. Khosrovshahi, and D. S. Krotov, On the volumes and affine types of trades, \emph{Electron. J. Combin.} 27(1) (2020), P1.29, \href{https://arxiv.org/abs/1810.02296v2}{arXiv:1810.02296v2}, Lemma 4 (PDF p. 6); \href{https://doi.org/10.37236/8367}{doi:10.37236/8367}.
+\bibitem{or} Huy Nguyen and Rong Zheng, Binary Independent Component Analysis with OR Mixtures, \href{https://arxiv.org/abs/1007.0528v2}{arXiv:1007.0528v2}, \href{https://doi.org/10.1109/TSP.2011.2144975}{doi:10.1109/TSP.2011.2144975}.
+\bibitem{tkv} Kevin Tian, Weihao Kong, and Gregory Valiant, Learning Populations of Parameters, \href{https://arxiv.org/abs/1709.02707v2}{arXiv:1709.02707v2}.
+\bibitem{mobius} Kevin D. Smith, Saber Jafarpour, Ananthram Swami, and Francesco Bullo, Topology Inference with Multivariate Cumulants: The M\"obius Inference Algorithm, \href{https://arxiv.org/abs/2005.07880v2}{arXiv:2005.07880v2}, \href{https://doi.org/10.1109/TNET.2022.3164336}{doi:10.1109/TNET.2022.3164336}.
+\bibitem{subcube} Sitan Chen and Ankur Moitra, Beyond the Low-Degree Algorithm: Mixtures of Subcubes and Their Applications, \href{https://arxiv.org/abs/1803.06521v2}{arXiv:1803.06521v2}.
+\end{thebibliography}
+\end{document}

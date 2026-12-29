@@ -1,0 +1,2 @@
+'ARM05.Cap.relabel_mult' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Cap.model_rep' depends on axioms: [propext, choice, Quot.sound]

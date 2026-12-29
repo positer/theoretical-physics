@@ -1,0 +1,11 @@
+Median.lean:42:13: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Median.lean:50:13: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'ARM05.Physical.middle_robust' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Physical.bad_sum' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Physical.middle_risk' depends on axioms: [propext, choice, Quot.sound]

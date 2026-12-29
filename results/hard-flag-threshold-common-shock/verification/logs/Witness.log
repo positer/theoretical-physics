@@ -1,0 +1,2 @@
+'ARM05.Cap.bad_pair' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Cap.two_point_floor' depends on axioms: [propext, choice, Quot.sound]

@@ -1,0 +1,1 @@
+'ARM05.Cap.calibrated_power' depends on axioms: [propext, Classical.choice, Quot.sound]

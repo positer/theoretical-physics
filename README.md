@@ -29,6 +29,8 @@ Third project technical note: [four-level fixed-Choi ordering reversals](results
 
 Fourth project technical note: [one bounded quartic observation on a two-atom moment fibre](results/quartic-two-atom-optimal-recovery/README.md). An exact attained single-observation minimax curve for all bounded noise levels, with explicit optimal probes and 19 clean Lean compilation units. Not a claim about optimal adaptive observations or human peer review.
 
+Fifth project technical note: [a hard per-snapshot readout threshold for finite common-shock hypergraphs](results/hard-flag-threshold-common-shock/README.md). Exact calibrated binary-observation threshold, arbitrary finite adaptive randomized lower bound and confidence upper bound; 40 verified dependency modules. Not a general noisy reconstruction or M-theory measurement result.
+
 ## 中文说明
 
 本仓库仅发布经过完整独立审查与 Lean 4 核验的理论物理手稿及对应形式化代码。按独立成果分区存放，每项成果的论文、Lean4 项目和核验记录集中于同一分区；尚未完成核验的材料不公开。

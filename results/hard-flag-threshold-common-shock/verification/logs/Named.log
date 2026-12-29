@@ -1,0 +1,2 @@
+'ARM05.Cap.arbitrary_rep' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Cap.no_parametrization' depends on axioms: [propext, choice, Quot.sound]

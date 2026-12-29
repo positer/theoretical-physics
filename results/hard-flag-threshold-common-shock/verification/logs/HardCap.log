@@ -1,0 +1,3 @@
+'ARM05.Cap.parity_laws' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Cap.hard_threshold' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Cap.all_sites' depends on axioms: [propext, choice, Quot.sound]

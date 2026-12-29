@@ -1,0 +1,9 @@
+CapUpper.lean:15:0: warning: automatically included section variable(s) unused in theorem `ARM05.Cap.read_mean`:
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'ARM05.Cap.read_mean' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Cap.subset_law_identifies_hits' depends on axioms: [propext, choice, Quot.sound]
+'ARM05.Cap.cap_upper' depends on axioms: [propext, choice, Quot.sound]
