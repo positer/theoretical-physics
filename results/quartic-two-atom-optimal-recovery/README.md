@@ -10,6 +10,8 @@ The freely chosen probe can depend on ε, not on the unseen law or noise. Both e
 
 ## Files and attribution
 
+- [Zenodo version 1.0 archive](https://doi.org/10.5281/zenodo.25751163): exactly the PDF and source package from the fixed Git commit dbaeba35a31c2f69c1eecb28d8c1636d2a844389. Archival DOI is not peer review.
+
 - [Manuscript](manuscript/note.pdf) · [TeX](manuscript/note.tex).
 - [Proof map and clean rebuild](verification/README.md) · [source](lean/) · [checksum list](verification/SHA256SUMS).
 - [Rights and attribution](NOTICE.md). Existing rights are not replaced.
