@@ -1,0 +1,2 @@
+'TorusExact.witness_every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.any_three_fail' depends on axioms: [propext, Classical.choice, Quot.sound]

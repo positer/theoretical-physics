@@ -1,0 +1,7 @@
+'TorusBridge.box_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.en_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.coeff_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.raw_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.raw_zero_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.norm_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.actual_box_norm_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]

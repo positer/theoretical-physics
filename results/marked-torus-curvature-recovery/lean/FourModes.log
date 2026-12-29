@@ -1,0 +1,5 @@
+'TorusExact.probe_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.special_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.probe_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.square_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.metric_from_measured_density' depends on axioms: [propext, Classical.choice, Quot.sound]

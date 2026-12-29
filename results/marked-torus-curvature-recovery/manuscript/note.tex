@@ -1,0 +1,273 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Obs}{\mathcal H_N}
+\newcommand{\Dec}{\mathcal D_D}
+\newcommand{\bmat}[3]{\begin{pmatrix}#1&#2\\#2&#3\end{pmatrix}}
+\newtheorem{theorem}{Theorem}
+\title{Four Fourier-mode density jets on a marked flat torus:\\ exact reconstruction, deletion witnesses, and stability}
+\author{Theoretical Physics Project Group --- technical note\\
+Pu Shi (project maintainer and editor)}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For one normalized, uniformly weighted finite Fourier packet on a marked two-torus with unknown positive-semidefinite quadratic dispersion matrix $G$, four second time derivatives at zero of the moduli of spatial Fourier coefficients of its density identify $G$ exactly, independently of the packet's unknown translation. We derive the actual Haar observation formula, give an explicit linear decoder for $G^2$, and construct strictly positive-definite collision pairs for every deletion from the four-mode menu at every integer bandwidth $N\geq1$. In calibrated units the square decoder has sharp $\ell^\infty$-to-Euclidean-operator norm $3/(2(4N^2-1))$. We prove square-root stability, an interior Lipschitz bound, a PSD reconstruction for arbitrary bounded additive errors, and a sharp obstruction to improving the exponent $1/2$ at degeneracy. These are finite-dimensional results about ideal density derivatives, not finite-shot guarantees or inverse results for general Riemannian manifolds. Lean 4 source accompanies the note.
+\end{abstract}
+
+\section{Setting and prior work}
+The periodic Schr\"odinger density is naturally described by differences of pairs of frequencies. A\"issiou, Jakobson and Maci\`a \cite{ajm} use this identity for the reference torus dispersion in their analysis of spacetime Fourier coefficients (Section 2.1, equations (9)--(11)).
+An especially relevant inverse problem in Fourier optics is Budzinskiy's elliptic averaging construction \cite{bud}: the optical transfer function of a continuous pupil with quadratic aberration is studied, and approximate elliptic null-curves are used to estimate defocus and astigmatism. The resulting quadratic-form geometry is related prior art, not the finite four-jet theorem below.
+The passage from intensity autocorrelation to a matrix square is thus not a general novelty claim here. Our model has instead a finite square of integer frequencies, four specified time derivatives, arbitrary translation, and an allowed singular dispersion. For broader inverse Hamiltonian identification from time traces see \cite{zs}; for a distinct long-time semiclassical torus-packet setting see \cite{trush}.
+
+Write $\T^2=(\R/2\pi\Z)^2$ with normalized Haar measure
+$d\mu(x)=(2\pi)^{-2}dx$ and characters $\chi_k(x)=e^{ik\cdot x}$.
+Equivalently use the unit-period torus with its $e^{2\pi i k\cdot x}$ characters.
+Fix integer $N\geq1$, box $B_N=\{-N,\ldots,N\}^2$, weight $w=(2N+1)^{-1}$, and real symmetric $G\succeq0$.
+If $G$ is positive definite, it can be regarded as the inverse metric of a marked constant metric with generator $k^{\mathsf T}Gk$; the clock absorbs any conventional factors in the kinetic energy. Singular $G$ is a quadratic dispersion, not a nondegenerate Riemannian inverse metric.
+For arbitrary $y\in\T^2$ let
+\begin{equation}
+ E_G(k)=k^{\mathsf T}Gk,\qquad
+ \psi_{G,y}(x,t)=w\sum_{k\in B_N}e^{-itE_G(k)}\chi_k(x-y).
+ \label{eq:packet}
+\end{equation}
+Orthogonality and $w^2|B_N|=1$ give
+$\int_{\T^2}|\psi_{G,y}(x,t)|^2d\mu(x)=1$ for all $t$.
+Only $y$ is unknown in the packet preparation; the marking, bandwidth, weights and clock are calibrated. No wavefunction phase is read out.
+
+For $m$ in the fixed ordered menu
+\[
+ \mathcal M=\{m_x=(1,0),m_y=(0,1),m_+=(1,1),m_-=(1,-1)\}
+\]
+define
+\[
+ r_m(G,y)=
+ \left.\frac{d^2}{dt^2}
+ \left|\int_{\T^2}|\psi_{G,y}(x,t)|^2
+       \overline{\chi_m(x)}d\mu(x)\right|\right|_{t=0}.
+\]
+The outer absolute value is the modulus, \emph{not its square}.
+A density jet here means this scalar second time derivative rather than intrinsic Riemannian curvature.
+Put $d=2N$, $D=d^2-1$, $B=(d+1)^2-1$; thus $0<D<B$.
+For $m\in\mathcal M$ set $n_i=d+1-|m_i|$, $M_m=w^2n_1n_2$ and
+\begin{equation}
+ \Obs(G,y)_m=-3r_m(G,y)/M_m .
+ \label{eq:scaled}
+\end{equation}
+Here $M_x=M_y=w^2d(d+1)$ and $M_+=M_-=w^2d^2$, all known and nonzero.
+
+\section{The measured formula and exact recovery}
+\begin{theorem}[Haar data and injectivity]\label{thm:data}
+For any allowed $N,G,y$,
+\begin{equation}
+ 3r_m(G,y)=-M_m((n_1^2-1)(Gm)_1^2+
+                          (n_2^2-1)(Gm)_2^2).
+ \label{eq:moment}
+\end{equation}
+For $G=\bmat a b c$ the calibrated vector is
+\begin{equation}
+ \Obs(G,y)=\begin{pmatrix}
+ Da^2+Bb^2\\ Dc^2+Bb^2\\
+ D((a+b)^2+(b+c)^2)\\ D((a-b)^2+(b-c)^2)
+ \end{pmatrix}.
+ \label{eq:four}
+\end{equation}
+For $v=(v_x,v_y,v_+,v_-)\in\R^4$ define the linear operator
+\begin{equation}
+ \Dec(v)=\frac{1}{4D}
+ \bmat{v_++v_-+2(v_x-v_y)}{v_+-v_-}
+       {v_++v_--2(v_x-v_y)}.
+ \label{eq:decoder}
+\end{equation}
+Then $\Dec(\Obs(G,y))=G^2$.
+For any $G,H\succeq0$ and any $y,z\in\T^2$, their four raw readings agree if and only if $G=H$. Exact reconstruction is the unique PSD square root of $\Dec(\Obs(G,y))$.
+\end{theorem}
+\begin{proof}
+Orthogonality of characters gives the Fourier coefficient of the actual density as the finite overlap sum
+\[
+ \widehat{\rho}_{G,y}(m,t)=
+ w^2\overline{\chi_m(y)}
+ \sum_{\substack{k\in B_N\\k-m\in B_N}}
+      e^{-it(E_G(k)-E_G(k-m))}.
+\]
+On the overlap, $k\mapsto m-k$ is a bijection and reverses the sign of the energy increment. After removal of the unit translation phase the sum is real for all $t$, and positive near zero because its value there is $M_m>0$. Its first derivative at zero is zero. This positivity permits differentiating the modulus twice via the real finite sum:
+\[
+ r_m=-w^2\sum_{\substack{k\in B_N\\k-m\in B_N}}
+       (E_G(k)-E_G(k-m))^2.
+\]
+Symmetry of $G$ gives the increment $(2k-m)^{\mathsf T}Gm$.
+In coordinate $i$ the overlap has lower endpoint $-N+\max(m_i,0)$ and width $n_i$, so with $0\le j_i<n_i$ the increment becomes
+\[
+ (2j_1-n_1+1)(Gm)_1+(2j_2-n_2+1)(Gm)_2.
+\]
+The centered sequence has zero sum and
+$\sum_{j=0}^{n-1}(2j-n+1)^2=n(n^2-1)/3$.
+Hence the mixed product vanishes and summation gives \eqref{eq:moment}. Substitution proves \eqref{eq:four}.
+For $K=G^2$ this yields
+$v_x-v_y=D(K_{11}-K_{22})$,
+$v_++v_-=2D\,\mathrm{tr}K$ and
+$v_+-v_-=4DK_{12}$.
+Solving gives \eqref{eq:decoder}.
+The unique PSD square root follows from the spectral theorem: a PSD root commutes with its square and is uniquely fixed on each eigenspace. Independence of $y$ and the nonzero calibration factors imply the assertion for raw data.
+\end{proof}
+
+\section{Every single deletion admits strictly positive witnesses}
+\begin{theorem}[Minimality within the specified menu]\label{thm:deletion}
+For every $N\geq1$, arbitrary centers $y,z$ and every $j\in\mathcal M$, there exist distinct real symmetric positive definite matrices $G_+,G_-$ with identical raw readings on the other three modes and unequal readings on $j$.
+\end{theorem}
+\begin{proof}
+Writing $G_0=\bmat a b c$ and $V=\bmat u v q$, the four observations on $G_\pm=G_0\pm\tau V$ differ by $4\tau P_i$ where
+\[
+ \begin{aligned}
+ P_x &=Da u+Bb v,&P_y&=Dc q+Bb v,\\
+ P_+ &=D((a+b)(u+v)+(b+c)(v+q)),&
+ P_- &=D((a-b)(u-v)+(b-c)(v-q)).
+ \end{aligned}
+\]
+This equality is exact by quadratic polarization.
+Choose $s=\sqrt{3D/[2(B+D)]}$, so $0<s^2<3/4$.
+For each missing observation use these centers and directions:
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+Missing & $(a,b,c)$ & $(u,v,q)$\\
+\midrule
+$x$ & $(3/2,s,1/2)$ & $(1/2-s^2,s/2,s^2-3/2)$\\
+$y$ & $(1/2,s,3/2)$ & $(s^2-3/2,s/2,1/2-s^2)$\\
+$+$ & $(B,-D,B)$ & $(1,1,1)$\\
+$-$ & $(B,D,B)$ & $(1,-1,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each center has positive upper-left entry and determinant strictly positive:
+$3/4-s^2$ for the axial deletions and $B^2-D^2$ for the diagonal deletions. Each direction is nonzero.
+For the first row $P_y=\frac12((D+B)s^2-\frac32 D)=0$,
+$(a+c)v+b(u+q)=0$ and $a u+c q+2b v=0$, so $P_+=P_-=0$. Exchanging axes proves the second row. For the last two rows $P_x=P_y=0$ directly, and respectively $P_-=0$ or $P_+=0$.
+Positive definiteness is open since the strict inequalities on the two principal minors persist for sufficiently small $\tau$; take any such $\tau>0$. Thus $G_+$ and $G_-$ are strictly positive definite and distinct, with equality on the indicated three calibrated observations and hence raw ones. The remaining observation differs by Theorem~\ref{thm:data}.
+\end{proof}
+This proves irredundancy of the four observations in this fixed menu, not impossibility for every conceivable three-observation protocol.
+
+\section{Deterministic robustness}
+Write $\|\cdot\|_\op$ for the matrix norm induced by Euclidean $\ell^2$ and $\|\cdot\|_\infty$ for the largest absolute coordinate of a vector.
+The errors below are in calibrated values \eqref{eq:scaled};
+the raw bound $|\widetilde r_m-r_m|\le M_m\eta/3$ is exactly the condition that each scaled error is at most $\eta$. It is not a bound on noisy snapshots of an intensity at nonzero times.
+
+\begin{theorem}[Sharp square-decoder norm]\label{thm:op}
+For all $v\in\R^4$,
+\[
+ \|\Dec(v)\|_\op\leq\frac{3}{2D}\|v\|_\infty,
+\]
+with equality attainable on an unconstrained unit error vector.
+Consequently, for arbitrary $\widetilde h$ with
+$\|\widetilde h-\Obs(G,y)\|_\infty\leq\eta$,
+$\widetilde K=\Dec(\widetilde h)$ satisfies
+\begin{equation}
+ \|\widetilde K-G^2\|_\op\leq\delta,\qquad
+ \delta=\frac{3\eta}{2D}.
+ \label{eq:delta}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The eigenvalues of $4D\Dec(v)$ are
+$v_++v_-\pm\sqrt{4(v_x-v_y)^2+(v_+-v_-)^2}$.
+Its norm is therefore
+$|v_++v_-|+\sqrt{4(v_x-v_y)^2+(v_+-v_-)^2}$.
+A norm of a linear map is convex, so on a cube its value is at most the largest vertex value. On the unit cube, the vertices with $v_+=v_-$ give at most $2+4=6$; the opposite case gives at most $\sqrt{20}<6$. The vector $(1,-1,1,1)$ attains $6$. Linearity and Theorem~\ref{thm:data} imply \eqref{eq:delta}.
+\end{proof}
+
+\begin{theorem}[Pairwise bounds and a noisy estimator]\label{thm:recon}
+If the calibrated observations of $G,H\succeq0$ differ by at most $\eta$ in $\ell^\infty$, then
+\[
+ \|G-H\|_\op\leq\sqrt{\delta}.
+\]
+If both $G,H\succeq\mu I$ for $\mu>0$, then
+$\|G-H\|_\op\leq\delta/(2\mu)=3\eta/(4\mu D)$.
+For arbitrary measured $\widetilde h$ in Theorem~\ref{thm:op}:
+\begin{itemize}
+ \item If $\widetilde K\succeq0$ then
+       $\|\sqrt{\widetilde K}-G\|_\op\leq\sqrt{\delta}$.
+ \item Regardless of the sign of $\widetilde K$,
+       the estimator $\widehat G=\sqrt{\widetilde K+\delta I}$,
+       using the known nonnegative error bound $\eta$, is PSD and
+       satisfies $\|\widehat G-G\|_\op\leq\sqrt{2\delta}$.
+\end{itemize}
+These are deterministic stability bounds; no optimal nonlinear minimax constant is asserted.
+\end{theorem}
+\begin{proof}
+We first prove the root estimates without assuming that the matrices commute. For PSD real symmetric $A,C$ take a unit real eigenvector $u$ of $X=A-C$ with eigenvalue $\lambda$ such that $|\lambda|=\|X\|_\op$. Since $A^2-C^2=A X+X C$,
+\[
+ |u^{\mathsf T}(A^2-C^2)u|
+ =|\lambda|u^{\mathsf T}(A+C)u
+ \ \geq\ |\lambda|^2.
+\]
+The last bound follows because the sum of two nonnegative numbers is at least their absolute difference, which here is $|u^{\mathsf T}(A-C)u|=|\lambda|$.
+If both matrices exceed $\mu I$, the sum is also at least $2\mu$.
+Bounding the displayed quadratic form by $\|A^2-C^2\|_\op$ yields both estimates.
+Apply Theorem~\ref{thm:op} to the two actual data vectors and use Theorem~\ref{thm:data}. For the first estimator apply the same square bound to $G$ and $\sqrt{\widetilde K}$. For the second, \eqref{eq:delta} implies $\widetilde K+\delta I\succeq G^2\succeq0$ and
+$\|\widetilde K+\delta I-G^2\|_\op\le2\delta$.
+Apply the root estimate to its PSD square root and $G$.
+\end{proof}
+
+\begin{theorem}[Boundary obstruction]\label{thm:boundary}
+For $t\geq0$, let $G_t=\operatorname{diag}(1,t)$ and $G_0=\operatorname{diag}(1,0)$.
+For any centers their calibrated data distance is exactly $Dt^2$ and parameter distance $\|G_t-G_0\|_\op=t$.
+No local uniform H\"older inverse estimate of exponent $>1/2$ holds at this boundary in these norms.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:four} the data difference is $(0,Dt^2,Dt^2,Dt^2)$ and the parameter difference is $\operatorname{diag}(0,t)$.
+For any exponent $\alpha>1/2$ and any constant $L>0$, the ratio $t/[L(Dt^2)^\alpha]$ diverges as $t\downarrow0$. The violation occurs at arbitrarily small positive $t$.
+\end{proof}
+This boundary obstruction does not preclude more informative experimental observations from having improved stability.
+
+\section{Formal artifact and scope}
+The supplied Lean source uses actual normalized Haar Fourier coefficients and iterated real derivatives, not assumptions replacing them by a polynomial data vector.
+The main interfaces reside in the \texttt{TorusExact} namespace unless otherwise stated:
+\begin{itemize}
+\item \texttt{Direct.lean}: \texttt{translated\_matrix\_mass}, \texttt{measured\_psd\_iff};
+\item \texttt{Measured.lean}: \texttt{TorusBridge.measured\_centered\_rect};
+\item \texttt{CutModel.lean}: \texttt{reads\_polynomial};
+\item \texttt{CutWitness.lean}: \texttt{witness\_every}, \texttt{any\_three\_fail};
+\item \texttt{Decode.lean}: \texttt{dec\_measured};
+\item \texttt{OpBound.lean}: \texttt{dec\_op\_bound}, \texttt{dec\_op\_sharp};
+\item \texttt{Stability.lean}: \texttt{noisy\_square}, \texttt{measured\_pair},\newline \texttt{measured\_pair\_floor}, \texttt{measured\_noisy\_sqrt\_when\_psd};
+\item \texttt{SafeRead.lean}: \texttt{buffered\_reconstruction};
+\item \texttt{Boundary.lean}: \texttt{bd\_distance}, \texttt{bd\_measurement}, \texttt{no\_higher\_holder\_at\_rank\_one}.
+\end{itemize}
+The README records environment pins, checks, and the distinction between Lean statements and explanatory paper consequences. Standard Mathlib Fourier and functional-calculus results are reused. Successful compilation alone does not establish originality.
+
+The theorem requires exact normalized density derivatives and a calibrated packet family; it does not solve derivative estimation from finite noisy time samples, single-shot measurement, arbitrary unknown packets, an uncalibrated clock, or unmarked general geometry. In particular, no full Penrose equivalence, spin-holonomy inverse, general curved-manifold recovery or historical priority is claimed.
+
+\section*{Contributions and AI disclosure}
+This is a project technical note, not a peer-reviewed article.
+Pu Shi is the project maintainer and editor and provided the research direction and technical integration goals. AI participated in constructing and refining propositions, completing mathematical proofs and integrating derivations, producing Lean 4 formalizations, and independently checking them. No AI is listed as an author and the text does not attribute individual mathematical proof details to the human maintainer.
+No additional reuse license is granted by this note; existing third-party licenses remain unchanged.
+
+\begin{thebibliography}{9}
+\bibitem{ajm}
+T. A\"issiou, D. Jakobson and F. Maci\`a,
+\emph{Uniform estimates for the solutions of the Schr\"odinger equation on the torus and regularity of semiclassical measures},
+Math. Res. Lett. \textbf{19} (2012), 589--599.
+\href{https://arxiv.org/abs/1110.6521}{arXiv:1110.6521}.
+
+\bibitem{bud}
+S. Budzinskiy, \emph{Elliptic averaging of optical transfer functions for estimating astigmatism and defocus},
+Opt. Commun. \textbf{461} (2020), 125213.
+\href{https://doi.org/10.1016/j.optcom.2019.125213}{doi:10.1016/j.optcom.2019.125213}.
+
+\bibitem{zs}
+J. Zhang and M. Sarovar, \emph{Quantum Hamiltonian identification from measurement time traces},
+Phys. Rev. Lett. \textbf{113} (2014), 080401.
+\href{https://doi.org/10.1103/PhysRevLett.113.080401}{doi:10.1103/PhysRevLett.113.080401}.
+
+\bibitem{trush}
+A. S. Trushechkin, \emph{Semiclassical evolution of quantum wave packets on the torus beyond the Ehrenfest time in terms of Husimi distributions},
+\href{https://arxiv.org/abs/1607.07572}{arXiv:1607.07572} (2016).
+\end{thebibliography}
+\end{document}

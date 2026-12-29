@@ -1,0 +1,12 @@
+Tue Dec 29 05:40:16 UTC 2026
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  lean.tar.zst
+plausible 054b228ce0ac61d767c6e71ba73a24728f191b72 MATCH
+LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9 MATCH
+importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0 MATCH
+proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203 MATCH
+aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a MATCH
+Qq ff055a2fcc835935e0ae607339b455a5f5896b4b MATCH
+batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458 MATCH
+Cli 50810f72af7618bee62fe9800dc26e806c188703 MATCH

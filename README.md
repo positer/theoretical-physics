@@ -31,6 +31,8 @@ Fourth project technical note: [one bounded quartic observation on a two-atom mo
 
 Fifth project technical note: [a hard per-snapshot readout threshold for finite common-shock hypergraphs](results/hard-flag-threshold-common-shock/README.md). Exact calibrated binary-observation threshold, arbitrary finite adaptive randomized lower bound and confidence upper bound; 40 verified dependency modules. Not a general noisy reconstruction or M-theory measurement result.
 
+Sixth project technical note: [four Fourier-mode density jets on a marked flat torus](results/marked-torus-curvature-recovery/README.md). Exact finite-packet reconstruction, all-menu deletion witnesses, sharp calibrated linear inverse and square-root stability; 20 clean Lean modules, 100 theorem audits. Not general inverse geometry or finite-shot estimation.
+
 ## 中文说明
 
 本仓库仅发布经过完整独立审查与 Lean 4 核验的理论物理手稿及对应形式化代码。按独立成果分区存放，每项成果的论文、Lean4 项目和核验记录集中于同一分区；尚未完成核验的材料不公开。

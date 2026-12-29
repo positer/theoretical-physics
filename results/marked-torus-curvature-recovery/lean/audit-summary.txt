@@ -1,0 +1,25 @@
+Packet            10 compiler audits matched; SHA256=d871f4cfa755da8d21d6c853738087009593c5b2ac5a212af5b16d6ab515788d
+TorusBridge        9 compiler audits matched; SHA256=073f5c07e6ce80560cdbb0d40facd912538e32c08a1e3a338778716539cd88d0
+RealMetric         1 compiler audits matched; SHA256=7351b4c61dc4067fe34bb9018716e0add9081f3b96e4a62d3258a0fda652b9c2
+BoxReadout         7 compiler audits matched; SHA256=ca14e9cd1185ebea2d392d80799744f77a3e259c9fd26500163091f8eb028d5b
+BoxIndex           5 compiler audits matched; SHA256=a7963164d8d5d8ac605df4af0b93c9058ae9b52946333f3ebb48307ca9b97d94
+Rectangle          4 compiler audits matched; SHA256=99d1f7dced33d26f8ed791f7e73deb5739acfbf9b9bc4ccf0e8f4e42be2fced5
+Translated         6 compiler audits matched; SHA256=374bbaab4eea9ffc14d4e22e3347772b4e9077a237fb2a259805058705078b83
+Measured           2 compiler audits matched; SHA256=18e64a45474c7ff558f86f10c0baf34a1f134533e52a9600e310a2533525d039
+ExactMoment        6 compiler audits matched; SHA256=35562baf1ba691c30024566d3f59c916f388ec63b03a72fc2d52f047b4b39ae2
+FourModes          5 compiler audits matched; SHA256=e1c985879f5e2c77dcd1e513bf83ee47d8e843234f8551d79642793d7195f222
+Direct             3 compiler audits matched; SHA256=4e6d1d07c6dd44bd1a9c29638ae4b086962a88aae0f35a0b489a0777ebeab2c8
+Witness            4 compiler audits matched; SHA256=a14fff6e66d7502fbba7427d85106da9dbf935611dfcf5bd199f35502ffaca87
+CutModel           5 compiler audits matched; SHA256=27a44c51e780ff0e7059d8d326d496b416fd8ea4513746106e18a40328fe7e9f
+CutWitness         2 compiler audits matched; SHA256=7e1ee0c3380ba9416239e903b37056eca4ee3de78a93150dd28f8c9905f93f45
+Decode             6 compiler audits matched; SHA256=53da9f2eced66f152bd72a4964c93e5c4df5e96062445c3953d2660b55de42a6
+OpBound            6 compiler audits matched; SHA256=a2ce4b20d0108277addd7b0f7e7462396668c34a598da61a596c6ec8bb11b280
+Sqrt               4 compiler audits matched; SHA256=adc968afea61938d8542498e66ee259148e4b2e8dce92e58a758f2a491ff878e
+Stability          6 compiler audits matched; SHA256=8f4cdf13f0a4259fc2b2ceb26b7dc3c8c1f30662c6db395cd0eebf1b89bb773b
+Boundary           6 compiler audits matched; SHA256=4a463ce2e67f425e12c1f15958d25d912c6a55010908d74155732fc0d8c7d9ad
+SafeRead           3 compiler audits matched; SHA256=4024d93a87bf87d866ee72b41f9564a903fe5665b133e08e1a56b3f72527bded
+CLEAN PASS: 20 distinct modules, 100 source theorems and 100 compiler axiom audits; only standard dependencies.
+
+All 12 legacy source files are byte-identical to the validated baseline.
+Only the environment-local manifest path in the build header is normalized for portability.
+SHA256 unmodified build transcript (all remaining bytes unchanged): 950dc91901e435f72252da41f1db48fb9a245ca0d0f85ef4da4af188a1bba850

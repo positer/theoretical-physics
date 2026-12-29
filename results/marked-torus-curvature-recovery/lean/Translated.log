@@ -1,0 +1,6 @@
+'TorusBridge.monomial_at_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.monomial_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.density_at_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.translated_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.translated_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.physical_translated_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]

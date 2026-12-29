@@ -1,0 +1,3 @@
+'TorusExact.dec_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.buffered_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.buffered_reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'TorusBridge.centered_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.measured_centered_rect' depends on axioms: [propext, Classical.choice, Quot.sound]

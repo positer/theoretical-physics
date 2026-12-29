@@ -1,0 +1,6 @@
+'TorusExact.coeff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.scaled_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.dec_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.dec_measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.dec_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.dec_sub' depends on axioms: [propext, Classical.choice, Quot.sound]

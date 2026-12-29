@@ -1,0 +1,6 @@
+'TorusExact.bd_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.bd_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.bd_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.bd_measurement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.no_local_lipschitz_at_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.no_higher_holder_at_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]

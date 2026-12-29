@@ -1,0 +1,4 @@
+'TorusExact.sym_pd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.sym_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.sym_reads_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.three_not_injective' depends on axioms: [propext, Classical.choice, Quot.sound]

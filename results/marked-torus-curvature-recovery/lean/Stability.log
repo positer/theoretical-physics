@@ -1,0 +1,6 @@
+'TorusExact.calibrate_measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.calibrate_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.noisy_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.measured_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.measured_pair_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.measured_noisy_sqrt_when_psd' depends on axioms: [propext, Classical.choice, Quot.sound]

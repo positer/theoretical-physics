@@ -1,0 +1,5 @@
+'TorusBridge.pair_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.curvature_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.overlap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.raw_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.mode_in_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]

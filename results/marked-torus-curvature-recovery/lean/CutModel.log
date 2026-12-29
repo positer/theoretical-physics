@@ -1,0 +1,5 @@
+'TorusExact.parameter_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.mkM_pd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.reads_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.polarization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.open_pair' depends on axioms: [propext, Classical.choice, Quot.sound]

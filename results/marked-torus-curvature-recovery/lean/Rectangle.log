@@ -1,0 +1,4 @@
+'TorusBridge.mem_overlap_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.sum_overlap_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.energy_gap_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.centered_offset' depends on axioms: [propext, Quot.sound]

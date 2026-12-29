@@ -1,0 +1,145 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+clock: 2026-12-29T13:42:46Z
+mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+lake manifest, source check:
+11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5  lake-manifest.json
+lean -DwarningAsError=true -o Packet.olean Packet.lean
+'MarkedPacket.row_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPacket.grid_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPacket.centered_packet_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPacket.energy_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPacket.metric_packet_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPacket.recover11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPacket.recover22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPacket.recover12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPacket.overlap_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedPacket.centered_index' depends on axioms: [propext, Quot.sound]
+EXIT0:Packet
+lean -DwarningAsError=true -o TorusBridge.olean TorusBridge.lean
+'TorusBridge.mode_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.density_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.density_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.phase_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.amp_pair_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.real_observable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.observable_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.slope_deriv_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.observable_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT0:TorusBridge
+lean -DwarningAsError=true -o RealMetric.olean RealMetric.lean
+'TorusBridge.metric_square_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT0:RealMetric
+lean -DwarningAsError=true -o BoxReadout.olean BoxReadout.lean
+'TorusBridge.box_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.en_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.coeff_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.raw_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.raw_zero_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.norm_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.actual_box_norm_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT0:BoxReadout
+lean -DwarningAsError=true -o BoxIndex.olean BoxIndex.lean
+'TorusBridge.pair_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.curvature_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.overlap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.raw_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.mode_in_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT0:BoxIndex
+lean -DwarningAsError=true -o Rectangle.olean Rectangle.lean
+'TorusBridge.mem_overlap_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.sum_overlap_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.energy_gap_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.centered_offset' depends on axioms: [propext, Quot.sound]
+EXIT0:Rectangle
+lean -DwarningAsError=true -o Translated.olean Translated.lean
+'TorusBridge.monomial_at_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.monomial_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.density_at_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.translated_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.translated_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.physical_translated_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT0:Translated
+lean -DwarningAsError=true -o Measured.olean Measured.lean
+'TorusBridge.centered_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusBridge.measured_centered_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT0:Measured
+lean -DwarningAsError=true -o ExactMoment.olean ExactMoment.lean
+'TorusExact.real_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.grid_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.centered_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.obs_eq_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.obs_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT0:ExactMoment
+lean -DwarningAsError=true -o FourModes.olean FourModes.lean
+'TorusExact.probe_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.special_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.probe_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.square_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.metric_from_measured_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT0:FourModes
+lean -DwarningAsError=true -o Direct.olean Direct.lean
+'TorusExact.matEnergy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.measured_psd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.translated_matrix_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT0:Direct
+lean -DwarningAsError=true -o Witness.olean Witness.lean
+'TorusExact.sym_pd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.sym_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.sym_reads_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.three_not_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT0:Witness
+lean -DwarningAsError=true -o CutModel.olean CutModel.lean
+'TorusExact.parameter_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.mkM_pd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.reads_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.polarization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.open_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT0:CutModel
+lean -DwarningAsError=true -o CutWitness.olean CutWitness.lean
+'TorusExact.witness_every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.any_three_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT0:CutWitness
+lean -DwarningAsError=true -o Decode.olean Decode.lean
+'TorusExact.coeff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.scaled_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.dec_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.dec_measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.dec_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.dec_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT0:Decode
+lean -DwarningAsError=true -o OpBound.olean OpBound.lean
+'TorusExact.pauliX_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.pauliZ_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.dec_pauli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.abs_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.dec_op_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.dec_op_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT0:OpBound
+lean -DwarningAsError=true -o Sqrt.olean Sqrt.lean
+'TorusExact.diag_l2_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.unitary_conj_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.unitary_conj_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.psd_spectral_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT0:Sqrt
+lean -DwarningAsError=true -o Stability.olean Stability.lean
+'TorusExact.calibrate_measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.calibrate_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.noisy_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.measured_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.measured_pair_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.measured_noisy_sqrt_when_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT0:Stability
+lean -DwarningAsError=true -o Boundary.olean Boundary.lean
+'TorusExact.bd_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.bd_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.bd_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.bd_measurement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.no_local_lipschitz_at_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.no_higher_holder_at_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT0:Boundary
+lean -DwarningAsError=true -o SafeRead.olean SafeRead.lean
+'TorusExact.dec_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.buffered_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.buffered_reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT0:SafeRead

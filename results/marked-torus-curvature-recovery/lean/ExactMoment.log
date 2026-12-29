@@ -1,0 +1,6 @@
+'TorusExact.real_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.grid_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.centered_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.obs_eq_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusExact.obs_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
