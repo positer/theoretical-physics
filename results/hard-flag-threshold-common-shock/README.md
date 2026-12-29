@@ -12,3 +12,5 @@ The classical minimum-volume trade bound is prior art; see Ghorbani et al., arXi
 - [Rights and attribution](NOTICE.md). No new license is granted by implication.
 
 Independent AI paper and publication-level semantic review, true cloud Lean 4.36.0/Mathlib fixed build. Not human peer review, institutional endorsement, or an arXiv submission. AI participated in and refined proposition construction, completed and integrated mathematical proofs, developed Lean 4 formalizations, and performed independent checks. Pu Shi provided technical integration direction as project maintainer/editor.
+
+Zenodo versioned archive: [DOI 10.5281/zenodo.25755594](https://doi.org/10.5281/zenodo.25755594) (published version 1.0).
