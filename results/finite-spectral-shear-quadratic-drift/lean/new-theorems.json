@@ -1,0 +1,70 @@
+{
+  "QuadRaw": [
+    "origin_polynomial",
+    "physical_factor",
+    "unit_mul",
+    "unit_div",
+    "unit_cis",
+    "unit_pos",
+    "device_phase",
+    "cube_cis",
+    "stencil_angles",
+    "response",
+    "stencil_local",
+    "actual_pair"
+  ],
+  "QuadNoise": [
+    "pert_phase",
+    "shared_lifts",
+    "stencil_mul",
+    "joint_weights",
+    "readY_eq",
+    "measured_scalar"
+  ],
+  "QuadAlias": [
+    "period_cis",
+    "cis_same",
+    "interp_head",
+    "interp_tail",
+    "fits_criterion",
+    "code_delta",
+    "grid_alias",
+    "four_code",
+    "four_alias",
+    "all_signs_period",
+    "chosen_alias",
+    "nearest_unique"
+  ],
+  "QuadGauge": [
+    "mult_angle",
+    "origin_record",
+    "move_char",
+    "proper_move",
+    "raw_modular_gauge",
+    "equal_det"
+  ],
+  "QuadMatrix": [
+    "mag_pos",
+    "mag_sq",
+    "mag_zero_iff",
+    "mag_inner",
+    "mag_add",
+    "mag_neg",
+    "mat_difference",
+    "coercive_mag",
+    "lower_estimate",
+    "nonsingular",
+    "right_inverse",
+    "xy_error",
+    "actual_matrix_inverse"
+  ],
+  "QuadEndpoint": [
+    "geometry",
+    "affine_h",
+    "five_frame_h"
+  ],
+  "QuadNearest": [
+    "arg_cis_unbounded",
+    "data_nearest"
+  ]
+}

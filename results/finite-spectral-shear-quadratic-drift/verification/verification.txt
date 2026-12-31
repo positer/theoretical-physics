@@ -1,0 +1,12 @@
+total compilation units (including audit): 27
+new substantive modules: 7
+new named kernel-checked theorems: 54
+union of axioms: ['Classical.choice', 'Quot.sound', 'propext']
+QuadRaw 12
+QuadNoise 6
+QuadAlias 12
+QuadGauge 6
+QuadMatrix 13
+QuadEndpoint 3
+QuadNearest 2
+all source/exit/axiom checks passed

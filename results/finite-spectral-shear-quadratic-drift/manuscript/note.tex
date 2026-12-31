@@ -1,0 +1,245 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=25mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}\lhead{\small Finite spectral shear}\rhead{\small Technical note \textbullet\ v1.0}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\cis}[1]{\exp(\mathrm{i}#1)}
+\newcommand{\argp}{\operatorname{Arg}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left|#1\right|}
+\title{\bf Five-frame recovery of a marked finite spectral shear\\under quadratic receiver drift}
+\author{Pu, Shi (project maintainer and editor)}
+\date{31 December 2026 \quad Version 1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+A finite complex Fourier measurement of a marked quadratic spectral law can carry both a symmetric metric matrix and a shear vector. We give a five-frame recovery protocol with integer boosts and unknown quadratic receiver origins. Two overlapping phase contrasts eliminate the nuisance exactly, and reuse of the same observations improves a sufficient deterministic branch-selection bound. We establish explicit error control up to the inverse of the recovered matrix, an exact scalar alias class on the stated time grid, and a genuine finite-state ambiguity at fewer zero-start frames. An affine three-frame protocol is also included. The mathematical endpoints are covered by companion Lean~4 modules. The result is a conditional finite-model technical note, not a continuum connection-Laplacian theorem, new drift-filter method, laboratory demonstration, or priority claim.
+\end{abstract}
+
+\section{Finite spectral device and observations}
+Let \(A\) be a label set, \(S\subset A\times\Z^2\) a finite nonempty support, and \(x=(a,q)\in S\). Let \(n:A\to\Z\), \(r:A\to\R\) assign an angular label and a real spectral offset. The common state is a Hermitian positive semidefinite matrix \(\rho\) on \(S\) with trace one. One fixed finite angular matrix \(W:A\times A\to\C\) is used throughout; its entries are not assumed to be those of a pointwise optical mask. For a real symmetric matrix \(G\), a marked vector \(h\in\R^2\), a fixed real \(\sigma\), and integer boost \(c\in\Z^2\), assume the diagonal energy law
+\begin{equation}
+ E_c(x)=r(a)+[q+c+(\sigma-n(a))h]^TG[q+c+(\sigma-n(a))h].
+ \label{eq:law}
+\end{equation}
+This is a specified finite spectral model. Write \(u=Gh\). The vector \(h\) is a coordinate in a fixed marked chart, not a globally unwrapped geometric holonomy. No continuum boundary, radial wavefunction, or differential operator is used.
+
+The device is interrogated at \(t_j=jT\), \(T>0\), with hardware labels \(i=0,1,2\), \(e_0=0\) and the two Euclidean basis vectors \(e_1,e_2\). A known integer boost strength \(b>0\) and a sign schedule \(p_j\in\{-1,1\}\) prescribe \(c_{ij}=bp_je_i\). The actual same state \(\rho\) and same matrix \(W\) are used for every hardware channel, frame and angular sample. For each frame the spatial origin \(d_i(j)\in\R^2\) and angular origin \(\gamma_i(j)\in\R\) remain fixed throughout the \(J\) angular samples. They may differ by hardware; switching does not switch the receiver.
+
+\newpage
+For spatial frequency \(m\in\Z^2\), let \(s=0,\ldots,J-1\), \(J\ge1\), and \(\beta_s=2\pi s/J\). The post-evolution finite complex read before angular DFT and gain is the sum
+\begin{align}
+ F_{ij}(m,s)=
+ \sum_{\substack{x=(a,q),\,z=(a',q')\in S\\q-q'=m}}
+ &\rho_{xz} W_{a'a}
+ \exp\{-\mathrm{i}t_j(E_{c_{ij}}(x)-E_{c_{ij}}(z))\}\\[-3pt]
+ &{}\cdot\exp\{\mathrm{i}m\cdot d_i(j)
+ +\mathrm{i}(n(a')-n(a))(\beta_s+\gamma_i(j))\}.\notag
+\end{align}
+The rotation changes the analysis matrix by diagonal unitary conjugation; it does not filter the source before its evolution. For signed angular sideband \(\ell\in\Z\), the true post-DFT observed coefficient is
+\begin{equation}
+ Z_{ij}(m,\ell)=g_{ij}(m,\ell)\,\frac1J
+ \sum_{s=0}^{J-1} e^{\mathrm{i}\ell\beta_s}F_{ij}(m,s).
+ \label{eq:measurement}
+\end{equation}
+Here \(g_{ij}\in\C\) is a nonzero scalar electronic gain per coefficient; for recovery we impose the relative gain laws below. All results refer to \emph{complex} coefficients, not intensities.
+
+\textbf{Exact selection and factorization.}
+For each requested \(\ell\), assume
+\begin{equation}
+  \abs{\ell+n(a')-n(a)}<J
+    \qquad \text{for every }(a,q),(a',q')\in S .
+ \label{eq:narrow}
+\end{equation}
+The finite cyclic character sum is one if \(J\) divides \(\ell+n(a')-n(a)\) and zero otherwise. Thus \eqref{eq:narrow} selects \(n(a)-n(a')=\ell\) exactly. Define
+\[
+ X_{i,m,\ell}=e_i^T(Gm-\ell u).
+\]
+For every selected pair, expanding \eqref{eq:law} gives
+\[
+ (E_c(x)-E_c(z))-(E_0(x)-E_0(z))
+      =2c^T(Gm-\ell u).
+\]
+The additive quadratic boost term cancels in the difference. Write \(B_j(m,\ell)\) for the complex unboosted, zero-origin, unit-gain selected sum. It is the same across all three receivers within frame \(j\), and may vary with the known evolution time even though the underlying \(\rho,W\) are fixed. Consequently
+\begin{equation}
+ Z_{ij}=B_j\,g_{ij}\,
+  \exp\{\mathrm{i}[m\cdot d_i(j)-\ell\gamma_i(j)-2jTb p_jX_{i,m,\ell}]\}.
+ \label{eq:factor}
+\end{equation}
+When \(\ell=\pm k\), \(k\in\Z_{>0}\), and \(m=e_1,e_2\), all four signed Fourier baselines must be nonzero at all used times. With both boosted receivers these give eight scalar quantities \(X\). Reference and rotation acquisitions may be shared if the complete spatial coefficients and both signed sidebands are extracted from the same images. This needs \(3J\) angle/channel settings per frame (15\(J\) settings for five frames), not five single raw readings. The theorems use the coefficients \eqref{eq:measurement} and impose noise there; arbitrary independently varying gain over the angle samples is not the stated model.
+
+\section{Three frames: affine drift}
+Set \(p=(1,-1,1)\) on frames \(0,1,2\). Suppose each origin and angle has an affine real lift in \(j\) (reducing angles modulo the periods where appropriate), and the relative complex gain is \(g_{ij}/g_{0j}=g\,w^j\) with \(g,w\ne0\), for each chosen \(m,\ell,i\). This constraint is stronger than merely a linear relative gain \emph{phase}; it is the assumption of the affine certificate. In the quotient \(r_j=Z_{ij}/Z_{0j}\), \eqref{eq:factor} eliminates \(B_j\). Thus
+\[
+ C=\frac{r_0r_2}{r_1^2}=\exp(-8\mathrm{i}TbX),\qquad X=X_{i,m,\ell}.
+\]
+For \(-8TbX\in(-\pi,\pi]\) the exact decoder is \(-\argp(C)/(8Tb)\).
+
+\newpage
+\section{Five frames: quadratic drift and a shared noise bound}
+Now take \(j=0,\ldots,4\) and \(p=(1,1,-1,-1,-1)\). Suppose each receiver's \(d_i(j)\) and \(\gamma_i(j)\) has a real quadratic lift in \(j\); for every target sideband and receiver the \emph{phase} of the relative gain is quadratic:
+\[
+  \frac{g_{ij}/g_{0j}}{|g_{ij}/g_{0j}|}
+       =\exp(\mathrm{i}(a_0+a_1j+a_2j^2)).
+\]
+Relative magnitudes may change arbitrarily but remain nonzero. Let \(x=2TbX,\ y=2x=4TbX\). The normalized simultaneously referenced complex reading is
+\[
+ R_j=\frac{r_j}{|r_j|}=\exp\{\mathrm{i}[P_2(j)-jp_j x]\},
+ \qquad \deg P_2\le2 .
+\]
+For complex unit readings \(z=(z_0,\ldots,z_4)\), define
+\[
+ Q_h(z)=\frac{z_{h+1}^{\,3}z_{h+3}}{z_hz_{h+2}^{\,3}},\quad h=0,1.
+\]
+The third difference weights are \((-1,3,-3,1)\). Their products with \(jp_j=(0,1,-2,-3,-4)\) are \(6,-2\); all quadratic terms vanish. In particular the exact two contrasts satisfy
+\begin{equation}
+ Q_0(R)=e^{-3\mathrm{i}y},\qquad Q_1(R)=e^{\mathrm{i}y}.
+ \label{eq:contrasts}
+\end{equation}
+The smaller-frequency contrast sets the branch of the larger-frequency contrast.
+
+\textbf{Noise model.} Let \(Y_{ij}\) be measured complex post-DFT coefficients. For every requested shot \((i,j,m,\ell)\), including \(i=0\), assume
+\[
+  0\le\eta<v,\qquad |Z_{ij}|\ge v,\quad |Y_{ij}-Z_{ij}|\le\eta,
+  \qquad \alpha=\arcsin(\eta/v).
+\]
+Every \(Y_{ij}\) is nonzero. The error disk for \(Y/Z\) is centered at \(1\) with radius \(\le\eta/v<1\); its tangent half-angle is at most \(\alpha\). This gives a positive magnitude multiplier and a phase error in \([-\alpha,\alpha]\) for each coefficient, without an independent noise assumption. The observed normalized ratios \(\widehat R_j\) are therefore \(R_j e^{\mathrm{i}e_j}\), with real lifts \(|e_j|\le2\alpha\).
+
+Let \(f=-e_0+3e_1-3e_2+e_3\) and \(c=-e_1+3e_2-3e_3+e_4\). These symbols are scalar error contrasts, not boost variables. Both obey \(|f|,|c|\le16\alpha\). The same ratios occur in both windows, and
+\[
+ f+3c=-e_0+0e_1+6e_2-8e_3+3e_4,\qquad |f+3c|\le36\alpha .
+\]
+The final constant uses the overlap of the two windows, rather than treating their errors as separately acquired. The observed contrasts are \(\widehat Q_0=e^{\mathrm{i}(-3y+f)}\) and \(\widehat Q_1=e^{\mathrm{i}(y+c)}\).
+If
+\begin{equation}
+ |y|\le\pi-\kappa,\qquad 16\alpha<\kappa,\qquad 36\alpha<\pi,
+ \label{eq:margin}
+\end{equation}
+the explicit real-valued estimator
+\begin{equation}
+  \widehat y=\argp(\widehat Q_1)
+      -\tfrac13\argp(\widehat Q_0\widehat Q_1^3)
+       =y-f/3
+ \label{eq:estimator}
+\end{equation}
+uses the principal arguments of the coarse contrast and the residual, both protected by \eqref{eq:margin}. Moreover \(3\widehat y\) is an integer \(2\pi\)-lift of \(-\argp(\widehat Q_0)\) and is the unique closest such lift to \(3\argp(\widehat Q_1)\), since the absolute discrepancy is \(<\pi\) and all other lifts differ by a nonzero integer multiple of \(2\pi\). In particular, from \(\widehat X=\widehat y/(4Tb)\),
+\begin{equation}
+        |\widehat X-X|\le\delta_5=\frac{4\alpha}{3Tb}.
+ \label{eq:scalarbound}
+\end{equation}
+These are sufficient deterministic bounds. No statistical efficiency or minimax optimality is asserted.
+
+\newpage
+\section{From noisy coefficients to an invertible matrix and shear}
+Assume \(G=G^T\) and \(w^TGw\ge\lambda\norm{w}_2^2\) for all \(w\in\R^2\), with \(\lambda>0\). Let \(\widehat X_{im}^{\,\pm}\) denote the eight scalar estimates at angular indices \(\pm k\) and spatial indices \(m=e_1,e_2\). Use the decoder of Section 3 for quadratic drift. For the affine experiment in Section 2 use the same additive error hypothesis on its six complex entries per scalar. If \(|8TbX|\le\pi-\kappa\) and \(8\alpha<\kappa\), each numerator and denominator phase error is at most \(\alpha\), and the total absolute weight of the contrast is eight. Its resulting phase error is at most \(8\alpha\), on the protected principal branch. Hence the affine scalar estimates satisfy \(|\widehat X-X|\le\delta_3=\alpha/(Tb)\).
+
+In either case let \(\delta\) be the appropriate common bound over all eight scalar estimates. For matrix columns put
+\[
+ \widetilde G_{ij}=
+   \tfrac12(\widehat X_{i,e_j}^{+}+\widehat X_{i,e_j}^{-}),
+ \qquad
+ \widehat G=\tfrac12(\widetilde G+\widetilde G^T).
+\]
+Use only the first spatial direction for the shear image,
+\[
+ \widehat u_i=
+   (\widehat X_{i,e_1}^{-}-\widehat X_{i,e_1}^{+})/(2k).
+\]
+Without noise these formulas reproduce \(G\) and \(u=Gh\) exactly. The triangle inequality gives \(|\widehat G_{ij}-G_{ij}|\le\delta\), \(|\widehat u_i-u_i|\le\delta/k\). In particular
+\begin{equation}
+ \norm{\widehat G-G}_{\mathrm{op}}\le 2\delta,\qquad
+ \norm{\widehat u-u}_2\le\sqrt2\,\delta/k.
+ \label{eq:matrixbounds}
+\end{equation}
+The matrix bound follows from the Frobenius norm or the direct quadratic sum of component errors.
+
+\textbf{The finite recovery endpoint.} If \(2\delta<\lambda\), then for every \(w\),
+\[
+ \norm{\widehat G w}_2
+   \ge\norm{Gw}_2-\norm{(\widehat G-G)w}_2
+   \ge(\lambda-2\delta)\norm{w}_2.
+\]
+Thus \(\widehat G\) is invertible. Write it as
+\(\bigl(\begin{smallmatrix}\widehat a&\widehat b\\
+ \widehat b&\widehat d\end{smallmatrix}\bigr)\);
+ define the concrete estimator
+\[
+ \widehat h=\frac{1}{\widehat a\widehat d-\widehat b^2}
+      \begin{pmatrix}\widehat d&-\widehat b\\-\widehat b&\widehat a\end{pmatrix}
+      \widehat u .
+\]
+Because \(\widehat G(\widehat h-h)=(\widehat u-u)-(\widehat G-G)h\), \eqref{eq:matrixbounds} proves
+\begin{equation}
+  \boxed{\displaystyle
+   \norm{\widehat h-h}_2\le
+     \frac{\sqrt2\,\delta/k+2\delta\norm{h}_2}{\lambda-2\delta}.}
+ \label{eq:h}
+\end{equation}
+Here and below \(\norm{h}_2\) is the ordinary Euclidean norm. The estimates are conditional on true visibility, branch margins and the stated calibration laws, with one fixed finite device. With \(\eta=0\) they recover both parameters exactly on the selected branch. In the noisy case neither assumed entries of a pre-reconstructed matrix nor independent noise for the two contrast windows replace the actual observations. The three-frame and five-frame Lean endpoints explicitly take the shared finite-device state, angular DFT and post-DFT complex errors as input.
+
+\newpage
+\section{Scalar aliases and a full-record ambiguity}
+Consider real changes \(x\mapsto x+d_x\) in the quadratic receiver model \(R_j=e^{\mathrm{i}(P_2(j)-jp_jx)}\). On a prefix \(j=0,\ldots,N\), \(N\le4\), an alias is possible exactly when the sequence \(g(j)=jp_jd_x\) agrees modulo \(2\pi\) with some real quadratic \(q(j)\). Let \(\Delta^3\) denote the forward third difference. This is equivalent to
+\begin{equation}
+  \Delta^3(jp_j)(s)\,d_x\in2\pi\Z
+       \quad(0\le s,\ s+3\le N).
+ \label{eq:alias}
+\end{equation}
+Necessity follows by applying the stencil. For sufficiency the quadratic interpolating \(g(0),g(1),g(2)\) has residuals \(\Delta^3g(0)\) at \(3\) and \(3\Delta^3g(0)+\Delta^3g(1)\) at \(4\). Only applicable indices are required, so there is no constraint for at most three frames. All binary \(jp_j\) are congruent to \(j\) modulo \(2\); in fact \(d_x\in\pi\Z\) fits the affine lift \(q(j)=jd_x\) for any length and binary code. The five-frame code of Section~3 has coefficients \(6,-2\), so its alias class is precisely
+\[
+             d_x\in\pi\Z.
+\]
+On just the four \emph{zero-start} frames \(0,1,2,3\), every code has \(\Delta^3(jp_j)(0)=3(p_1-2p_2+p_3)\in\{0,\pm6,\pm12\}\); the smaller shift \(d_x=\pi/3\) is always an alias. This comparison does not extend to shifted clocks: the last four frames \(1,2,3,4\) of our code have coefficient \(-2\), which already attains the above scalar alias class. They do not provide both simultaneous contrasts.
+
+\textbf{Realization by finite full records.} A scalar nuisance fit alone need not imply a full-device ambiguity. To realize it, put \(h=0\) and let the momentum support lie in \(\{0,e_1,e_2\}\). Compare
+\[
+ G_\pm=\begin{pmatrix}a&\pm d/2\\\pm d/2&a\end{pmatrix},
+ \quad a>|d|/2,\quad d\ne0,\qquad D=G_+-G_-.
+\]
+Both are positive definite and have equal determinant. For all supported \(q\), \(q^TDq=0\). Thus the energy change at boost \(c\) is \(2q^TDc+c^TDc\); the second term cancels in every raw coherence difference. For \(G_+\), change spatial origins from \(O_i\) to \(O_i+2jT D(bp_je_i)\); keep the angular origins and mask unchanged. The phases cancel exactly for every \(m\) and every actual angular sample. If \(2Tbd=d_x\) satisfies \eqref{eq:alias}, replace \(jp_jd_x\) in these shifts by the one real quadratic \(q(j)\) provided above, multiplied by the swapped components of \(e_i\). Integer spatial characters see the same shift modulo \(2\pi\); the reference receiver need not move. This is a single hardware-origin correction simultaneously for all recorded modes and angles, not one correction per observation. Unit gains may be used. The theorem holds for arbitrary common finite \(\rho,W\) on this momentum support, including the bright example below; neither changing the source nor assuming dark sidebands is necessary.
+
+For that example take the six-mode support \(\{0,1\}\times\{0,e_1,e_2\}\), angular labels \(0,1\), all entries \(\psi_x=1/\sqrt6\), \(\rho=\psi\psi^\ast\), and the all-ones \(2\times2\) angular matrix \(W\). Then \(\rho\) is a normalized PSD state. At \(k=1,J=3\), each \(m=e_1,e_2\) and \(\ell=\pm1\) selects one nonzero coherence and hence the baseline is nonzero at every time, for any real spectral offsets and metric parameters. This assertion is nonzero visibility, not a guarantee for an arbitrary prescribed floor \(v\), physical detector contraction or continuum mask. The construction proves possible full-record ambiguity of \(G\) (not of \(h\) alone). An example within the noiseless five-frame branch: \(T=b=k=1,\ a=\pi/6,\ d=\pi/6,\ h=0\); eigenvalues are \(\pi/12,\pi/4\), \(|4X|\le2\pi/3\), and \(d_x=\pi/3\). Take \(\lambda\le\pi/12,\ 0<\kappa\le\pi/3\) and a compatible visibility floor. These last parameter choices are explicit paper arithmetic from the stated general results, not a separately enumerated Lean theorem.
+
+\newpage
+\section{Verified scope and relationship to preceding work}
+The companion source contains the finite sums and PSD state type, together with the complete algebraic and analytic inversions just used. The source bundle is pinned to Lean~4.36.0 and Mathlib commit \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. The recorded build contains 27 compilation units including the audit, seven new substantive modules and 54 new kernel-checked named theorems; their queried transitive axioms are among \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. The separate proof map identifies the declarations for each claim, including the inherited dependency chain. The note's mathematical proofs specify their scope independently of the compiler. Compilation is not a physical experiment or a result of peer review.
+
+Classical polynomial-drift cancellation in switching measurements is treated by Swanson and Schlamminger~\cite{swanson}; polynomial phase identifiability and aliasing by McKilliam and Clarkson~\cite{mc}; and coarse-to-fine temporal phase unwrapping has longstanding predecessors~\cite{phase}. The specific contribution examined here is the combination of a signed finite spectral read with specified receiver drifts, a deterministic overlapping-contrast branch bound and a full finite-device ambiguity, all under explicit hypotheses. It is not a claim to invent switching, finite differences, phase unwrapping, or an original general recovery theorem. Related torus spectral geometry is discussed in~\cite{lin}, but its operator setting is not inferred here.
+
+The earlier project technical note~\cite{prior} concerns a different four-mode calibrated modulus-readout question for a marked torus. The present note instead assumes complex Fourier phases and addresses a quadratic receiver nuisance, its alias class, and an actual finite-state inverse stability guarantee (also closing the affine case). It is not a revision of that earlier result and does not replace any larger continuum manuscript.
+
+\textbf{Boundaries.} No infinite-dimensional operator-domain or connection theorem, general Penrose correspondence, continuum radial normalization, variable-source theorem, or other analytic extrapolation result is claimed. The exact scalar alias comparison requires fixed integer boosts on the stated zero-start grid. Alternative controls with extra phase references or simultaneous different boosts may alter identifiability. A model that returns intensities only is outside scope. The result gives sufficient deterministic noise bounds, not sharp minimax performance.
+
+\textbf{Contributions and AI disclosure.} Pu, Shi is the project maintainer/editor, contributing the direction of technical integration. AI-assisted work participated in and refined the construction of propositions, completed mathematical proof details and integrated the derivations, constructed the Lean~4 formalization, and performed separate checks. This record is a technical note, not peer-reviewed publication. No additional reuse license is granted in this note; existing rights are unchanged.
+
+\begin{thebibliography}{9}
+\bibitem{swanson} H. E. Swanson and S. Schlamminger,
+\emph{Removal of zero-point drift from AB data and the statistical cost},
+Measurement Science and Technology 21 (2010), 115104.
+\href{https://doi.org/10.1088/0957-0233/21/11/115104}{doi:10.1088/0957-0233/21/11/115104}.
+\bibitem{mc} R. McKilliam and V. Clarkson,
+\emph{Identifiability and aliasing in polynomial-phase signals},
+IEEE Transactions on Signal Processing (2009).
+\href{https://doi.org/10.1109/TSP.2009.2026511}{doi:10.1109/TSP.2009.2026511}.
+\bibitem{phase} \emph{Shape measurement by temporal phase unwrapping: comparison of unwrapping algorithms},
+Measurement Science and Technology 8 (1997), 986.
+\href{https://doi.org/10.1088/0957-0233/8/9/005}{doi:10.1088/0957-0233/8/9/005}.
+\bibitem{lin} Y. Lin, S. Wan, H. Zhang,
+\emph{Connection Laplacian on discrete tori with converging property},
+\href{https://arxiv.org/abs/2403.06105}{arXiv:2403.06105}.
+\bibitem{prior} Earlier marked-torus project technical note,
+\href{https://doi.org/10.5281/zenodo.25756592}{doi:10.5281/zenodo.25756592}.
+\end{thebibliography}
+\end{document}

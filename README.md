@@ -37,6 +37,8 @@ Seventh project technical note: [when one bounded quartic observation is as info
 
 Eighth project technical note: [when two endpoints certify minimax regret](results/negative-calibration-endpoint-threshold/README.md). Exact finite negative-control endpoint criterion with complete Lean verification; no claim of general minimax novelty.
 
+Ninth project technical note: [five-frame recovery under quadratic receiver drift](results/finite-spectral-shear-quadratic-drift/README.md). Conditional finite spectral shear reconstruction from actual complex coefficients, shared deterministic noise bound and zero-start alias/complete-record counterexample; 27 independently replayed units, 54 new named theorems. Not a continuum or experimental claim.
+
 ## 中文说明
 
 本仓库仅发布经过完整独立审查与 Lean 4 核验的理论物理手稿及对应形式化代码。按独立成果分区存放，每项成果的论文、Lean4 项目和核验记录集中于同一分区；尚未完成核验的材料不公开。
