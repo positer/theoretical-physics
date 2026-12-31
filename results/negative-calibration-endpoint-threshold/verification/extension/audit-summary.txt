@@ -1,0 +1,5 @@
+Audited 264 New 87 New theorems 67 New modules 8 Total math modules 19
+actual_all_m ['Classical.choice', 'Quot.sound', 'propext']
+actual_gate ['Classical.choice', 'Quot.sound', 'propext']
+first_formula ['Classical.choice', 'Quot.sound', 'propext']
+balance_unique ['Classical.choice', 'Quot.sound', 'propext']

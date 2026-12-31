@@ -1,0 +1,3 @@
+AllUnique.lean:40:2: warning: Unused tactic linter: `change ramp s (cnt m c) < ramp t (cnt m c)` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

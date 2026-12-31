@@ -1,0 +1,2586 @@
+{
+  "M0031.mean": {
+    "module": "Product",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.mean_add": {
+    "module": "Product",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.mean_scale": {
+    "module": "Product",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.mean_const": {
+    "module": "Product",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.Word": {
+    "module": "Product",
+    "kind": "def",
+    "new": false,
+    "axioms": []
+  },
+  "M0031.E": {
+    "module": "Product",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.E_add": {
+    "module": "Product",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.E_scale": {
+    "module": "Product",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.E_const": {
+    "module": "Product",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.LR": {
+    "module": "Product",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.score": {
+    "module": "Product",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.sep": {
+    "module": "Product",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.firstMoments": {
+    "module": "Product",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.secondMoments": {
+    "module": "Product",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.remn": {
+    "module": "Product",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.remainder_squared": {
+    "module": "Product",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.rem_orthogonal": {
+    "module": "Product",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.Cell": {
+    "module": "Actual",
+    "kind": "abbrev",
+    "new": false,
+    "axioms": []
+  },
+  "M0031.Obs": {
+    "module": "Actual",
+    "kind": "abbrev",
+    "new": false,
+    "axioms": []
+  },
+  "M0031.P": {
+    "module": "Actual",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.Q": {
+    "module": "Actual",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.flag": {
+    "module": "Actual",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.joint": {
+    "module": "Actual",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.p": {
+    "module": "Actual",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.q": {
+    "module": "Actual",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.delta": {
+    "module": "Actual",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.tv": {
+    "module": "Actual",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.zfun": {
+    "module": "Actual",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.var": {
+    "module": "Actual",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.sum_p": {
+    "module": "Actual",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.sum_q": {
+    "module": "Actual",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.diff": {
+    "module": "Actual",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.abs_delta": {
+    "module": "Actual",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.delta_const": {
+    "module": "Actual",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.flag_nonneg": {
+    "module": "Actual",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.density_valid": {
+    "module": "Actual",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.denom_pos": {
+    "module": "Actual",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.one_tv": {
+    "module": "Actual",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.zratio": {
+    "module": "Actual",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.centered": {
+    "module": "Actual",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.chi_exact": {
+    "module": "Actual",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.actual_remainder": {
+    "module": "Actual",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "M0031.actual_orthogonality": {
+    "module": "Actual",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.W": {
+    "module": "Words",
+    "kind": "abbrev",
+    "new": false,
+    "axioms": []
+  },
+  "UniformTag.sumW": {
+    "module": "Words",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.sum_succ": {
+    "module": "Words",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.sum_mono": {
+    "module": "Words",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.weight": {
+    "module": "Words",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.sum_zero": {
+    "module": "Words",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.sum_scale": {
+    "module": "Words",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.sum_add": {
+    "module": "Words",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.weighted_sum": {
+    "module": "Words",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.weight_sum": {
+    "module": "Words",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.marks": {
+    "module": "Words",
+    "kind": "def",
+    "new": false,
+    "axioms": []
+  },
+  "UniformTag.marks_le": {
+    "module": "Words",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.weight_marks": {
+    "module": "Words",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.markNumber": {
+    "module": "Words",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.num_nil": {
+    "module": "Words",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.num_succ_cons": {
+    "module": "Words",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.num_eq": {
+    "module": "Words",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.x": {
+    "module": "Triple",
+    "kind": "abbrev",
+    "new": false,
+    "axioms": []
+  },
+  "UniformTag.y": {
+    "module": "Triple",
+    "kind": "abbrev",
+    "new": false,
+    "axioms": []
+  },
+  "UniformTag.z": {
+    "module": "Triple",
+    "kind": "abbrev",
+    "new": false,
+    "axioms": []
+  },
+  "UniformTag.patterns": {
+    "module": "Triple",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.patterns_card": {
+    "module": "Triple",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.patterns_length": {
+    "module": "Triple",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.hit": {
+    "module": "Triple",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.sum_interchange": {
+    "module": "Triple",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.event_count": {
+    "module": "Triple",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.law": {
+    "module": "Triple",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.back": {
+    "module": "Triple",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.law_entry": {
+    "module": "Triple",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.atom": {
+    "module": "Triple",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.atom_general": {
+    "module": "Triple",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.atomP": {
+    "module": "Triple",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.atomQ": {
+    "module": "Triple",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.cfac": {
+    "module": "Triple",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.atom_diff": {
+    "module": "Triple",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.cfac_pos": {
+    "module": "Triple",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.gap": {
+    "module": "Oracle",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.TV": {
+    "module": "Oracle",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.contrast": {
+    "module": "Oracle",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.regret": {
+    "module": "Oracle",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.loss": {
+    "module": "Oracle",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.valid": {
+    "module": "Oracle",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.sum_sub": {
+    "module": "Oracle",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.gap_zero": {
+    "module": "Oracle",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.contrast_sum": {
+    "module": "Oracle",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.regret_eq": {
+    "module": "Oracle",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.loss_nonneg": {
+    "module": "Oracle",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.full_atom": {
+    "module": "Oracle",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.Esize": {
+    "module": "Oracle",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.B": {
+    "module": "Oracle",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.size_pos": {
+    "module": "Oracle",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.size_cfac": {
+    "module": "Oracle",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.event_delta": {
+    "module": "Oracle",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.endpoint_pair": {
+    "module": "Oracle",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.lower_bound": {
+    "module": "Oracle",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.bound_positive": {
+    "module": "Oracle",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.raw": {
+    "module": "Small",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.rawGap": {
+    "module": "Small",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.product_factor": {
+    "module": "Small",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.scale": {
+    "module": "Small",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.gap_factors": {
+    "module": "Small",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.scale_pos": {
+    "module": "Small",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.sign_small": {
+    "module": "Small",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.policy": {
+    "module": "Exact",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.policy_valid": {
+    "module": "Exact",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.off_event": {
+    "module": "Exact",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.poly_range": {
+    "module": "Exact",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.exact_upper": {
+    "module": "Exact",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.exact_lower": {
+    "module": "Exact",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.exact_minimax": {
+    "module": "Exact",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.risk": {
+    "module": "Exact",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.optimalRisk": {
+    "module": "Exact",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.risk_regret": {
+    "module": "Exact",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.oracle_attained": {
+    "module": "Exact",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.regret_nonneg": {
+    "module": "Exact",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.full_support_marked": {
+    "module": "Exact",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.small_mark_no_flip": {
+    "module": "Coverage",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.risk_exact": {
+    "module": "Coverage",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.event_occurs": {
+    "module": "Coverage",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.inside": {
+    "module": "Det",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.det": {
+    "module": "Det",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.det_valid": {
+    "module": "Det",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.count_integer": {
+    "module": "Det",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.spec_cfac": {
+    "module": "Det",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.nom": {
+    "module": "Det",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.adverse": {
+    "module": "Det",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.present": {
+    "module": "Det",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.size3": {
+    "module": "Det",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.end0": {
+    "module": "Det",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.end1": {
+    "module": "Det",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.det_lower": {
+    "module": "Det",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.nine": {
+    "module": "Det",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.nine_count": {
+    "module": "Det",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.nine_sub": {
+    "module": "Det",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.take9": {
+    "module": "Det",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.accept_size": {
+    "module": "Det",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.policy9": {
+    "module": "Det",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.deterministic9": {
+    "module": "Det",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.poly": {
+    "module": "Det",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.regret9": {
+    "module": "Det",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.det_upper": {
+    "module": "Det",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.det_minimax": {
+    "module": "Det",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "UniformTag.det_optimizer_count": {
+    "module": "Det",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.C": {
+    "module": "CalLaw",
+    "kind": "abbrev",
+    "new": false,
+    "axioms": []
+  },
+  "CalLaw.F": {
+    "module": "CalLaw",
+    "kind": "abbrev",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.admissible": {
+    "module": "CalLaw",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.calE": {
+    "module": "CalLaw",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.jointP": {
+    "module": "CalLaw",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.jointQ": {
+    "module": "CalLaw",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.jreg": {
+    "module": "CalLaw",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.zeroW": {
+    "module": "CalLaw",
+    "kind": "def",
+    "new": false,
+    "axioms": []
+  },
+  "CalLaw.u": {
+    "module": "CalLaw",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.q0": {
+    "module": "CalLaw",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.K": {
+    "module": "CalLaw",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.factor": {
+    "module": "CalLaw",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.base": {
+    "module": "CalLaw",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.numbers": {
+    "module": "CalLaw",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.balance": {
+    "module": "CalLaw",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.pos": {
+    "module": "CalLaw",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.oracle": {
+    "module": "CalLaw",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.end_zero": {
+    "module": "CalLaw",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.end_third": {
+    "module": "CalLaw",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.lower": {
+    "module": "CalLaw",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.onE": {
+    "module": "CalRule",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.zeroBit": {
+    "module": "CalRule",
+    "kind": "def",
+    "new": false,
+    "axioms": []
+  },
+  "CalLaw.rule": {
+    "module": "CalRule",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.onE_valid": {
+    "module": "CalRule",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.rule_valid": {
+    "module": "CalRule",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.const_reg": {
+    "module": "CalRule",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.mixture": {
+    "module": "CalRule",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.gap_c": {
+    "module": "CalRule",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.conditional_reg": {
+    "module": "CalRule",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.rate": {
+    "module": "CalRule",
+    "kind": "def",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "CalLaw.actual_reg": {
+    "module": "CalRule",
+    "kind": "theorem",
+    "new": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.B": {
+    "module": "AllNP",
+    "kind": "abbrev",
+    "new": true,
+    "axioms": []
+  },
+  "AllCal.av": {
+    "module": "AllNP",
+    "kind": "def",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.rec_av": {
+    "module": "AllNP",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.const_av": {
+    "module": "AllNP",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.scale_av": {
+    "module": "AllNP",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.sub_av": {
+    "module": "AllNP",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.mono_av": {
+    "module": "AllNP",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.cnt": {
+    "module": "AllNP",
+    "kind": "def",
+    "new": true,
+    "axioms": []
+  },
+  "AllCal.cnt_le": {
+    "module": "AllNP",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.ramp": {
+    "module": "AllNP",
+    "kind": "def",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.ramp01": {
+    "module": "AllNP",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.ramp_low": {
+    "module": "AllNP",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.ramp_high": {
+    "module": "AllNP",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.tilt": {
+    "module": "AllNP",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.ramp_ineq": {
+    "module": "AllNP",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.np": {
+    "module": "AllNP",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.g": {
+    "module": "AllBridge",
+    "kind": "def",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.g_eval": {
+    "module": "AllBridge",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.a": {
+    "module": "AllBridge",
+    "kind": "def",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.b": {
+    "module": "AllBridge",
+    "kind": "def",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.L": {
+    "module": "AllBridge",
+    "kind": "def",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.R": {
+    "module": "AllBridge",
+    "kind": "def",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.risk": {
+    "module": "AllBridge",
+    "kind": "def",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.test": {
+    "module": "AllBridge",
+    "kind": "def",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.lowProb": {
+    "module": "AllBridge",
+    "kind": "def",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.lowRule": {
+    "module": "AllBridge",
+    "kind": "def",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.admiss_test": {
+    "module": "AllBridge",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.low01": {
+    "module": "AllBridge",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.av01": {
+    "module": "AllBridge",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.cond_dom": {
+    "module": "AllBridge",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.jdom": {
+    "module": "AllBridge",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.exact_reg": {
+    "module": "AllBridge",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.universal_dom": {
+    "module": "AllBridge",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.I": {
+    "module": "AllCross",
+    "kind": "abbrev",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.Ine": {
+    "module": "AllCross",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.qfun": {
+    "module": "AllCross",
+    "kind": "def",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.left": {
+    "module": "AllCross",
+    "kind": "def",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.right": {
+    "module": "AllCross",
+    "kind": "def",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.lm": {
+    "module": "AllCross",
+    "kind": "def",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.rm": {
+    "module": "AllCross",
+    "kind": "def",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.cont_av": {
+    "module": "AllCross",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.cont_g": {
+    "module": "AllCross",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.cont_aux": {
+    "module": "AllCross",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.cont_left": {
+    "module": "AllCross",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.cont_right": {
+    "module": "AllCross",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.cont_lm": {
+    "module": "AllCross",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.cont_rm": {
+    "module": "AllCross",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.left_max": {
+    "module": "AllCross",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.right_max": {
+    "module": "AllCross",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.zero_av": {
+    "module": "AllCross",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.top_av": {
+    "module": "AllCross",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.crossing": {
+    "module": "AllCross",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.sides": {
+    "module": "AllCross",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.active_compare": {
+    "module": "AllCross",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.balanced_minimax": {
+    "module": "AllMinimax",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.actual_all_m": {
+    "module": "AllMinimax",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.ramp_mono": {
+    "module": "AllGatesBase",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.av_mono_t": {
+    "module": "AllGatesBase",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.lm_anti": {
+    "module": "AllGatesBase",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.rm_mono": {
+    "module": "AllGatesBase",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.ramp1succ": {
+    "module": "AllGatesBase",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.ramp2succ": {
+    "module": "AllGatesBase",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.av1": {
+    "module": "AllGatesBase",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.av2": {
+    "module": "AllGatesBase",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.amono": {
+    "module": "AllGatesBase",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.lbox": {
+    "module": "AllGatesBase",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.rbox": {
+    "module": "AllGatesBase",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.m_directions": {
+    "module": "AllGatesBase",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.count_surj": {
+    "module": "AllUnique",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.av_strict": {
+    "module": "AllUnique",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.strict_t": {
+    "module": "AllUnique",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.balance_unique_order": {
+    "module": "AllUnique",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.balance_unique": {
+    "module": "AllUnique",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.left14_upper": {
+    "module": "AllGates",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.right15_upper": {
+    "module": "AllGates",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.gate14": {
+    "module": "AllGates",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.gate15": {
+    "module": "AllGates",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.gate15upper": {
+    "module": "AllGates",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.signs_all_m": {
+    "module": "AllGates",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.actual_gate": {
+    "module": "AllGates",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.ramp_split": {
+    "module": "AllFirst",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.interior": {
+    "module": "AllFirst",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.av_first_cell": {
+    "module": "AllFirst",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.r_first": {
+    "module": "AllFirst",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.quotient": {
+    "module": "AllFirst",
+    "kind": "def",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.Bpos": {
+    "module": "AllFirst",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "AllCal.first_formula": {
+    "module": "AllFirst",
+    "kind": "theorem",
+    "new": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

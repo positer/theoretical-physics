@@ -1,0 +1,7 @@
+AllNP.lean:13:22: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [flag]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -1,0 +1,18 @@
+AllCross.lean:25:9: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+AllCross.lean:83:37: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [a, max_eq_right (by linarith : -g x ≤ 0)] at hu
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+AllCross.lean:84:37: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [b, max_eq_right h] at hv
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`

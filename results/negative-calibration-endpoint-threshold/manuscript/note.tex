@@ -17,7 +17,7 @@
 \title{\Large\bfseries When Two Endpoints Certify Minimax Regret:\\[3pt]
 A Three-Observation Experiment with Negative Controls}
 \author{Pu, Shi\\[-1pt]\small Project maintainer/editor}
-\date{\small Project technical note, version 1.0 \quad 31 December 2026}
+\date{\small Project technical note, version 1.1 \quad 31 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -31,11 +31,23 @@ decision based on the controls. We prove that the endpoint lower bound
 equals the full-interval minimax TV-contrast regret exactly for \(m=0,\ldots,7\).
 For every integer \(m\ge8\), a second explicitly specified two-point
 certificate gives a strictly larger, rule-independent lower bound.
-The sharpness transition is a property of this particular experiment, not a
-general minimax principle. The calculation and both finite-sample guarantees
-are supported by Lean~4 kernel-checked proofs on the complete ordered
-observation space.
+We additionally characterize the exact minimax value for \emph{every}
+finite \(m\): uniquely balance two polynomial loss envelopes of a randomized
+calibration-count threshold. The balanced rule attains its maximum at two
+parameter values, giving a certificate against every full-record rule.
+The first change of calibration-count boundary occurs at fifteen
+controls, distinct from the endpoint-certificate transition at eight.
+For up to fourteen controls, the first-cell threshold has an additional
+explicit scalar-maximum formula. These finite-sample guarantees are supported by Lean~4 kernel-checked
+proofs on the complete ordered observation space. The results concern
+this particular experiment, not a novel general minimax principle.
 \end{abstract}
+
+\paragraph{Version history.} Version 1.0 established the seven-versus-eight
+endpoint-certificate transition and an explicit strict lower bound for
+all \(m\ge8\) \cite{Previous}. Version 1.1 preserves these statements
+and adds the exact finite-\(m\) minimax characterization and the
+fourteen-versus-fifteen count-boundary transition.
 
 \section{Experiment and loss}
 Let \(i\in\{1,2,3,4\}\). The conditional signal category laws under the
@@ -320,22 +332,292 @@ an infimum over rules cannot remove this strict inequality.
 \end{proof}
 
 Theorems~\ref{thm:endpoint}--\ref{thm:strict} establish exactly when the
-original two endpoints certify the minimax value. They do not compute the
-minimax value or the optimal rule for \(m\ge8\). The improvement is a
+original two endpoints certify the minimax value. These two theorems alone do not compute the
+minimax value or the optimal rule for \(m\ge8\); the next theorem does so
+by a scalar balance of explicit envelopes. The improvement is a
 positive certificate gap at each fixed \(m\), not a claim of a positive
 gap bounded away from zero as \(m\) varies. In fact both explicit bounds
 tend to zero. There is no assertion here of an asymptotic minimax rate.
 
+\section{Exact minimax characterization for every finite calibration size}
+The two explicit bounds above are not the full answer for \(m\ge8\).
+The following characterization supplies a finite-sample optimum for
+every \(m\), without prespecifying the active nuisance values.
+
+For \(t\in[0,m+1]\), let
+\begin{align}
+ \varphi_t(k)&=\max(0,\min(1,t-k)),\quad 0\le k\le m,\\
+ A_t(p)&=\mathbb E_{h_p}\varphi_t(|C|)\\
+ &=\sum_{k=0}^{m}\binom{m}{k}
+           p^k(1-p)^{m-k}\varphi_t(k). \label{eq:count}
+\end{align}
+Here \(\varphi_t\) is the probability of deciding \(Q\) on \(E\).
+It is one below the threshold, zero above it, and permits randomization
+at the single boundary count. Thus the full rule \(f_t\) chooses \(P\)
+with probability \(1-\varphi_t(|c|)\) on \(E\) and uses the common
+likelihood-sign rule off \(E\). Define the two continuous envelopes
+\begin{align}
+ \mathcal N_m(t)&=\max_{0\le p\le1/6}
+          [-g(p)]_+(1-A_t(p)),\\
+ \mathcal P_m(t)&=\max_{0\le p\le1/6}
+          [g(p)]_+A_t(p),\label{eq:envelopes}
+\end{align}
+where \([v]_+=\max(v,0)\). These are measured in units of \(1/D\)
+of TV regret, not of total probability of error.
+
+\begin{lemma}\label{lem:NP}
+Fix \(0\le x<y<1\), and let \(\psi(c)\in[0,1]\) be any
+conditional probability of deciding \(Q\) based on the full
+calibration word. For each \(0\le t\le m+1\),
+\[
+ \mathbb E_{h_y}\psi\le A_t(y)
+ \quad\Longrightarrow\quad
+ \mathbb E_{h_x}\psi\le A_t(x).
+\]
+\end{lemma}
+\begin{proof}
+Put \(s=(1-x)/(1-y)>0\), \(\rho=x/(ys)\in[0,1]\)
+and \(j=\lfloor t\rfloor\). The control-word likelihoods obey
+\(h_x(c)=s^m\rho^{|c|}h_y(c)\), with \(\rho^0=1\),
+including \(x=0\).
+For \(k=|c|<j\) the difference
+\(\psi(c)-\varphi_t(k)\) is nonpositive, hence multiplying by
+\(\rho^k\ge\rho^j\) can only make the product smaller than
+multiplication by \(\rho^j\). For \(k>j\) the difference is
+nonnegative and \(\rho^k\le\rho^j\), which gives the same
+inequality. At \(k=j\) it is an equality. Consequently
+\[
+ \mathbb E_{h_x}(\psi-\varphi_t)
+ \le s^m\rho^j\,\mathbb E_{h_y}(\psi-\varphi_t).
+\]
+This also treats the all-zero and all-one threshold endpoints.
+The desired implication follows. No assumption of symmetry of
+\(\psi\) is used.
+\end{proof}
+
+\begin{theorem}\label{thm:full}
+For every integer \(m\ge0\) there exists a unique
+\(t\in[0,m+1]\) satisfying
+\(\mathcal N_m(t)=\mathcal P_m(t)=V>0\); moreover \(0<t<m+1\).
+This balanced threshold gives
+\[
+ R_m=\frac{V}{D},
+ \qquad
+ f_t(c,w)=1-\varphi_t(|c|)\quad (w\in E).
+\]
+There are \(x,y\in[0,1/6]\) with
+\(x<y\), \(g(x)<0<g(y)\) such that
+\[
+ r_x(f_t)=r_y(f_t)=V/D,\qquad
+ r_p(f_t)\le V/D\quad(0\le p\le1/6),
+\]
+and for \emph{every} admissible full-record randomized rule \(f\),
+\[
+ \max\{r_x(f),\,r_y(f)\}\ \ge\ V/D.
+\]
+In particular, the balanced envelopes certify the optimum of the
+original experiment, not merely that of the threshold subclass.
+\end{theorem}
+
+\begin{proof}
+The integrands in \eqref{eq:envelopes} are jointly continuous on
+the compact parameter rectangle, so the envelopes are continuous
+and their maxima are attained.
+At \(t=0\) the envelopes take values \(13,0\), respectively; at
+\(t=m+1\) they take values \(0,31\).
+The intermediate-value theorem gives a crossing; its two endpoint
+signs exclude the endpoints, so the crossing is interior.
+On \(E\) the proposed rule has \(\mathbb E_{h_p}f_t=1-A_t(p)\).
+Substitution in \eqref{eq:eventloss} yields
+\[
+ D\,r_p(f_t)=[-g(p)]_+(1-A_t(p))+[g(p)]_+A_t(p).
+\]
+At each \(p\) only one summand can be nonzero, so a balanced \(t\)
+makes this at most \(V\) everywhere. Theorem~\ref{thm:endpoint}
+implies \(V\ge D B_m>0\). Let \(x\) and \(y\) be respective
+maximizers of the two envelopes. Positivity gives
+\(g(x)<0<g(y)\); since \(g\) is strictly increasing on
+\([0,1/6]\), this implies \(x<y\).
+The rule \(f_t\) attains \(V/D\) at both points.
+
+For a competing rule \(f\) take its average probability of deciding
+\(Q\) on \(E\), \(\psi(c)=1-12^{-1}\sum_{w\in E}f(c,w)\).
+By \eqref{eq:decomp}, if both its regrets at \(x,y\)
+were strictly less than \(V/D\), we would have
+\[
+ (-g(x))(1-\mathbb E_{h_x}\psi)<V
+   =(-g(x))(1-A_t(x)),
+ \qquad
+ g(y)\mathbb E_{h_y}\psi<V=g(y)A_t(y).
+\]
+The latter inequality implies
+\(\mathbb E_{h_x}\psi\le A_t(x)\) by Lemma~\ref{lem:NP},
+contradicting the former. This lower bound is independent of
+the off-event decisions and of any further dependence on record
+order. It proves the minimax equality and attainability.
+
+For uniqueness within the balanced-threshold family, suppose
+\(0\le t_1<t_2\le m+1\) were two balanced values.
+The threshold probability grows pointwise with \(t\), and it grows
+strictly at the count \(\lfloor t_1\rfloor\le m\).
+The positive-side active value \(y_1\) at \(t_1\) satisfies
+\(0<y_1<1\); every count then has positive probability.
+It follows that \(A_{t_2}(y_1)>A_{t_1}(y_1)\), so
+\(\mathcal P_m(t_2)\ge g(y_1)A_{t_2}(y_1)
+>\mathcal P_m(t_1)\).
+But \(\mathcal N_m\) is nonincreasing in \(t\), contradicting
+balance at both values. Thus \(t\) is unique, without requiring
+uniqueness of the original full-record optimizer.
+\end{proof}
+
+For computing the value at a fixed \(m\), equations
+\eqref{eq:count}--\eqref{eq:envelopes} constitute a scalar
+balance of polynomial maxima. On each threshold interval
+\(j\le t\le j+1\), the count probabilities are either \(0\),
+\(1\), or \(t-j\). On each of the two sign intervals of \(g\),
+maximization therefore reduces to the endpoints and the real
+stationary points of a polynomial in \(p\).
+One may solve the balance or isolate its value by enclosing
+these extrema; choosing a threshold on the low or high side
+bounds the optimum by the smaller and larger of the two
+envelopes, respectively by the monotonicity of the envelopes
+in opposite directions. This procedure specifies the exact
+value implicitly; it does not assert a closed elementary formula
+for every \(m\), uniqueness of the original full-record rule,
+or numerical error guarantees for a particular implementation.
+
+\section{When the optimal count boundary first changes}
+The sharpness threshold of the endpoint certificate (seven versus
+eight controls) is distinct from a change in the form of the
+calibration-count decision. The next result determines the first
+count-boundary change for the exact balance.
+
+\begin{theorem}\label{thm:gate}
+For every \(m\ge0\), every balanced threshold \(t\in[0,m+1]\)
+from Theorem~\ref{thm:full} satisfies
+\[
+ \begin{array}{ll}
+  0<t<1,&m\le14,\\
+  1<t,&m\ge15,
+ \end{array}
+ \qquad
+ 1<t<2\quad\text{if }m=15.
+\]
+Thus for \(m\le14\) a balanced rule on \(E\) decides \(P\) on any
+positive calibration count and randomizes at zero; at \(m=15\)
+it decides \(Q\) at zero, randomizes at count one, and decides \(P\)
+at larger counts. For \(m\ge15\) no balanced threshold returns
+to the initial count cell. This makes no uniqueness claim about the
+set of optimal full-record rules.
+\end{theorem}
+
+\begin{proof}
+Write \(a(p)=[-g(p)]_+\) and \(b(p)=[g(p)]_+\).
+The first is nonincreasing and the second nondecreasing for
+\(0\le p\le1/6\). At \(t=1\), \(A_1(p)=(1-p)^m\).
+Consequently if \(0\le l\le p\le h\le1/6\), the two risk numerators
+are bounded above throughout the interval by
+\[
+ a(l)\{1-(1-h)^m\}
+ \quad\text{and}\quad b(h)(1-l)^m,
+ \tag{*}
+\]
+respectively. Each bound is rational for rational endpoints.
+The following exact interval certificates give opposite strict
+signs at the two consecutive calibration counts:
+\[
+ \begin{array}{rl}
+ \mathcal N_{14}(1)\le 527/200
+   &< b(2/15)(1-2/15)^{14}\le\mathcal P_{14}(1),\\
+ \mathcal P_{15}(1)\le 13/5
+   &< a(3/100)\{1-(1-3/100)^{15}\}\le\mathcal N_{15}(1).
+ \end{array}
+\]
+For the first upper bound, apply (*) successively to adjacent
+endpoints from the following list divided by \(1536\):
+\[
+ 0,16,24,32,36,38,40,41,\ldots,52,
+ 54,56,60,64,72,80,96,128,256.
+\]
+For the second upper bound use the following list divided by \(192\):
+\[
+ 0,8,12,16,18,20,21,22,23,24,25,26,27,28,30,32.
+\]
+Each individual interval inequality is a rational comparison,
+and the last endpoint is \(1/6\) in both lists. These are bounds
+on the whole continuum, not sampled maxima. The comparisons,
+including the witness lower bounds, are checked exactly by the
+accompanying Lean certificates.
+
+At the same \(t=1\), increasing \(m\) decreases \((1-p)^m\), so
+\(\mathcal N_m(1)\) is nondecreasing in \(m\) and
+\(\mathcal P_m(1)\) is nonincreasing. Thus the strict signs extend
+to all \(m\le14\) and \(m\ge15\), respectively.
+For every fixed \(m\), increasing \(t\) increases \(\varphi_t\)
+pointwise, so \(\mathcal N_m\) is nonincreasing and
+\(\mathcal P_m\) is nondecreasing. The locations of balanced
+thresholds follow, except for the upper bound at \(m=15\).
+Positivity of the balance excludes \(t=0\).
+Finally \(A_2(p)=(1-p)^{14}(1+14p)\) for \(m=15\)
+and \(A_2\ge A_1\). Using (*) with the two adjacent intervals
+\([0,1/25]\) and \([1/25,1/6]\) gives
+\[
+ \mathcal N_{15}(2)\le\mathcal N_{15}(1)\le7
+   <31(5/6)^{14}(1+14/6)\le\mathcal P_{15}(2).
+\]
+Thus every balanced threshold at \(m=15\) is strictly below \(2\),
+as required.
+\end{proof}
+
+\begin{theorem}\label{thm:first}
+For \(0\le m\le14\), the unique balancing threshold and the
+minimax value can be obtained from the following two scalar maxima:
+\begin{align}
+ C_m&=\mathcal P_m(1)=
+         \max_{p\in[0,1/6]}[g(p)]_+(1-p)^m>0,\\
+ t&=\max_{p\in[0,1/6]}
+     \frac{[-g(p)]_+}{C_m+[-g(p)]_+(1-p)^m},
+ \qquad R_m=\frac{t C_m}{D}. \label{eq:first}
+\end{align}
+Here \(C_m\) is an unscaled positive-side envelope, distinct
+from the original endpoint lower bound \(B_m\).
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:gate}, \(0<t<1\); therefore
+\(A_t(p)=t(1-p)^m\) and
+\(\mathcal P_m(t)=t C_m\). The value \(C_m\) is strictly positive,
+as witnessed by \(p=1/6\).
+At balance, every negative-side loss satisfies
+\[
+ [-g(p)]_+\{1-t(1-p)^m\}\le t C_m.
+\]
+The denominator in \eqref{eq:first} is strictly positive,
+so this inequality is equivalent to saying that the ratio
+at \(p\) is at most \(t\). By compact attainment for
+\(\mathcal N_m(t)\) equality holds at an active \(p\).
+This proves the maximum formula and, by Theorem~\ref{thm:full},
+the minimax value.
+\end{proof}
+
 \section{Verification and scope}
 The accompanying Lean sources use the full ordered target and calibration
 word types, with ordinary finite sums and products over real-valued mass
-functions. They independently establish the two main theorems without
-discretizing the nuisance interval or limiting the class of rules. The
+functions. They independently establish the endpoint and strict-bound theorems as
+well as the all-\(m\) balanced-threshold theorem without discretizing
+the nuisance interval or limiting the class of rules. The
 analytic proof of attainment uses derivatives; the formal proof instead
 uses exact polynomial identities with nonnegative coefficients in the
 Bernstein basis for each \(m=0,\ldots,7\). The strict bound is obtained via
 induction on the number of controls and exact rational comparison at
-\(m=8\). No floating-point computation is needed for either theorem.
+\(m=8\). The all-\(m\) proof acts on the original ordered data types. It proves
+the likelihood tilt by induction on the calibration word, an exact
+pointwise reduction of the full observed-data regret, the continuous
+envelope crossing and attainment, and the lower bound on the same
+two active parameters for every admissible rule.
+The count-boundary transition is certified by rational interval
+upper bounds valid across the entire nuisance interval, rational witness
+lower bounds, and monotonicity of the two envelopes at the fixed count
+boundary. No floating-point computation is needed for these theorems.
 
 \begin{center}\small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.40\linewidth}>{\raggedright\arraybackslash}p{.53\linewidth}@{}}
@@ -355,6 +637,23 @@ Finite exact value and excess error&
 \texttt{CalLaw.minimax}, \texttt{CalLaw.exact\_error}\\
 All-rule stronger lower bound and strictness&
 \texttt{CalLaw.all\_lower}, \texttt{CalLaw.strict\_after\_seven}\\
+Likelihood tilt and two-point comparison&
+\texttt{AllCal.tilt}, \texttt{AllCal.ramp\_ineq}, \texttt{AllCal.np}\\
+Full-data reduction&
+\texttt{AllCal.cond\_dom}, \texttt{AllCal.exact\_reg},
+\texttt{AllCal.universal\_dom}\\
+Crossing and active-pair optimality&
+\texttt{AllCal.crossing}, \texttt{AllCal.active\_compare},
+\texttt{AllCal.balanced\_minimax}, \texttt{AllCal.actual\_all\_m}\\
+Uniqueness within the balanced family&
+\texttt{AllCal.strict\_t}, \texttt{AllCal.balance\_unique}\\
+First count-boundary transition&
+\texttt{AllCal.gate14}, \texttt{AllCal.gate15},
+\texttt{AllCal.gate15upper}, \texttt{AllCal.signs\_all\_m},
+\texttt{AllCal.actual\_gate}\\
+Interior balance and first-cell maximum formula&
+\texttt{AllCal.ramp\_split}, \texttt{AllCal.interior},
+\texttt{AllCal.av\_first\_cell}, \texttt{AllCal.first\_formula}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -363,15 +662,26 @@ The source replay used Lean~4.36.0 and Mathlib commit
 \texttt{fc4f59e5} (full hash in the pinned manifest).
 The matching manifest
 and proof map give verification details and instructions for replay.
-The source contains no admitted results or project-specific axioms; the
-audit of its 214 named declarations reports only the standard Lean
-axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-The declarations include supporting infrastructure, not 214 independent
-scientific results.
+The version 1.0 replay comprised 22 source units, including its
+audit, and covered 214 named declarations.
+The version 1.1 extension replay comprised 20 units (19 mathematical
+source units and its audit), reusing 11 prior mathematical units
+and adding eight new ones. All 20 completed successfully;
+the extension audit covered 264 named declarations and reported
+only the standard Lean axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+The eight new units contain 87 named declarations, including 67
+theorems. The counts overlap across versions and include supporting
+infrastructure, not independent scientific results. The original
+source and its original audit remain part of the versioned archive.
 
 \paragraph{Relation to prior work.}
 The use of randomization, weighted regret, and worst-case comparisons
 between two parameter values is classical.
+Karlin and Rubin~\cite[Theorem~1 and \S6, Theorem~9]{KarlinRubin} give a general
+decision-theoretic treatment of monotone likelihood ratios and a
+two-point least-favorable construction. Our direct proof on ordered
+control words specializes that idea to the specified regret problem.
 Stoye~\cite[Prop.~1]{Stoye} derives finite-sample minimax decision rules
 for treatment choice; Tetenov~\cite[\S4.1]{Tetenov} studies the binomial
 experiment and balancing worst-case type-I and type-II regret.
@@ -380,7 +690,8 @@ asymptotic decision-theoretic context.
 The technical increment studied here is the concrete full
 three-target-word experiment with a separate negative-control
 calibration law, its polynomial loss, the exact 7/8 endpoint-sharpness
-threshold, and the explicit rule-independent certificate.
+threshold, the explicit rule-independent certificate, and the
+all-finite-\(m\) exact envelope characterization.
 A related project note concerns calibrated binary readout budgets in a
 different finite model~\cite{HardFlags}; the present theorem neither uses
 nor generalizes its identification threshold. No novelty or priority
@@ -403,6 +714,14 @@ endorsement. Existing source rights and licenses are retained; no new
 reuse license is granted by implication.
 
 \begin{thebibliography}{9}
+\bibitem{KarlinRubin} S.~Karlin and H.~Rubin, The theory of decision
+procedures for distributions with monotone likelihood ratio,
+\emph{Annals of Mathematical Statistics} \textbf{27} (1956), 272--299.
+\href{https://doi.org/10.1214/aoms/1177728259}{doi:10.1214/aoms/1177728259}.
+\bibitem{Previous} Theoretical Physics project (Pu, Shi, maintainer/editor),
+\emph{When Two Endpoints Certify Minimax Regret: A Three-Observation
+Experiment with Negative Controls}, technical note, v1.0 (2026).
+\href{https://doi.org/10.5281/zenodo.25827825}{doi:10.5281/zenodo.25827825}.
 \bibitem{Stoye} J.~Stoye, Minimax regret treatment choice with finite
 samples, \emph{Journal of Econometrics} \textbf{151} (2009), 70--81.
 \href{https://doi.org/10.1016/j.jeconom.2009.02.013}{doi:10.1016/j.jeconom.2009.02.013}.
@@ -420,4 +739,5 @@ common-shock hypergraphs}, technical note, v1.0 (2026).
 \href{https://doi.org/10.5281/zenodo.25755594}{doi:10.5281/zenodo.25755594}.
 \end{thebibliography}
 \end{document}
+
 
