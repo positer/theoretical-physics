@@ -2,6 +2,8 @@
 
 **Version 1.0 — project technical note.** Maintainer/editor: Pu, Shi.
 
+**Zenodo archive (version 1.0):** [DOI 10.5281/zenodo.25827825](https://doi.org/10.5281/zenodo.25827825). The archived source is the [fixed publication commit](https://github.com/positer/theoretical-physics/tree/b95ff65c3aed383921253ecee74cd1ae6690efae/results/negative-calibration-endpoint-threshold).
+
 For the specified four-category signal laws P=(27,9,9,3)/48 and Q=(28,8,8,4)/48, three independent ordered target observations with signal probability 1/3, unit signal-flag sensitivity, and a common unknown background flag probability p=λ/2∈[0,1/6], add m independent known-negative control flags of the same probability p. For **every** randomized rule on the full target and calibration words, the maximum TV-contrast regret over the two nuisance endpoints is at least B_m = 13·31(5/6)^m/[248832(13+31(5/6)^m)]. This is exactly the full-continuum minimax regret when 0≤m≤7 (oracle-relative equal-prior excess error is B_m/2).
 
 For each integer m≥8, a stronger rule-independent lower bound L_m>B_m is given by A=-g(1/1000)/248832, H=31/248832, z=(5/6)/(999/1000), g(p)=576p²+168p−13, L_m=A H z^m/(A+H z^m). It uses p=1/1000 and p=1/6, i.e. λ=1/500 and λ=1/3. This establishes failure of the original two-endpoint *certificate*, not an exact minimax value or optimized decision rule for m≥8. It asserts no uniform positive gap in m, asymptotic minimax rate, novel general minimax principle, physical detector implementation, or M-theory result.
