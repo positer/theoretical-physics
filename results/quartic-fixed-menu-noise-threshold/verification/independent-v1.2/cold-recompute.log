@@ -1,0 +1,8 @@
+Bernstein signs [1, 1, 1, 1, 1]
+Bernstein signs [1, 1, 1, 1, 1]
+Bernstein signs [1, 1, 1, 1, 0]
+closed bounded intersection, signed case -1 -1 empty
+closed bounded intersection, signed case -1 1 empty
+closed bounded intersection, signed case 1 -1 empty
+closed bounded intersection, signed case 1 1 empty
+PASS 87914694500000000/133165157503793247 1230805723/84809006028

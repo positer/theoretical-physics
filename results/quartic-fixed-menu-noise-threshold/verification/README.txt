@@ -1,1 +1,2 @@
-Historical v1.0 replay evidence: closure.tsv, clean-receipt.tsv, replay.log and main-axioms.txt record the original 34-module independent run. The v1.1 replay covers all 40 modules; see README.md, v1.1-review-receipt.tsv and logs/TwoNearAudit.log. No compiled object is bundled.
+Historical v1.0 replay evidence: closure.tsv, clean-receipt.tsv, replay.log and main-axioms.txt record the original 34-module independent run. The historical v1.1 replay covered all 40 modules; see README.md, v1.1-review-receipt.tsv and logs/TwoNearAudit.log. No compiled object is bundled.
+Version 1.2 adds four mathematical source modules and one audit (45 replay targets); see README.md and manuscript-proof-map.md for what the one-point theorem does and does not prove.

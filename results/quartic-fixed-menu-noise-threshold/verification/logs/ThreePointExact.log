@@ -1,0 +1,1 @@
+'FiniteMenuPhase.ThreePoint.exact_minimum_three' depends on axioms: [propext, Classical.choice, Quot.sound]

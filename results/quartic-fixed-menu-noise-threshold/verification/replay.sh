@@ -1,40 +1,42 @@
 #!/usr/bin/env bash
 set -euo pipefail
-here=$(cd "$(dirname "$0")" && pwd)
-src=$(cd "$here/../lean" && pwd)
-mathlib=$(cd "${1:?provide absolute path to pinned Mathlib checkout}" && pwd)
-test "$(git -C "$mathlib" rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
-cmp "$src/lake-manifest.json" "$mathlib/lake-manifest.json"
-cmp "$src/lean-toolchain" "$mathlib/lean-toolchain"
-work=$(mktemp -d "${TMPDIR:-/tmp}/quartic-switch-v11-lean.XXXXXXXX")
-cp "$src"/*.lean "$work/"
-cp "$here/order.txt" "$work/"
-cd "$mathlib"
-lake env bash -euc '
-  exe=$(command -v lean)
-  "$exe" --version | grep -F "version 4.36.0"
-  cd "$1"
-  export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"
-  while IFS= read -r m; do
-    "$exe" -o "$m.olean" "$m.lean" > "$m.log" 2>&1 || { cat "$m.log"; exit 1; }
-    echo "$m EXIT=0"
-  done < order.txt
+root=$(cd "$(dirname "$0")/.." && pwd)
+m=$(cd "${1:?fixed mathlib checkout required}" && pwd)
+test "$(git -C "$m" rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+cmp "$root/lean/lake-manifest.json" "$m/lake-manifest.json"
+cmp "$root/lean/lean-toolchain" "$m/lean-toolchain"
+work=$(mktemp -d "${TMPDIR:-/tmp}/quartic-three-XXXXXXXX")
+mkdir -p "$work/logs"
+cp "$root"/lean/*.lean "$work"
+cp "$root/verification/order.txt" "$work"
+cd "$m"
+lake env bash -ec '
+ exe=$(command -v lean)
+ "$exe" --version | grep "4.36.0"
+ cd "$1"; export LEAN_PATH="$PWD:$LEAN_PATH" LEAN_NUM_THREADS=3
+ while IFS= read -r name; do
+  "$exe" -o "$name.olean" "$name.lean" >"logs/$name.log" 2>&1 || { cat "logs/$name.log"; exit 1; }
+  printf "%s\t0\n" "$name" | tee -a receipt.tsv
+ done < order.txt
 ' _ "$work"
 python3 - "$work" <<'PY'
-import pathlib,re,sys
-w=pathlib.Path(sys.argv[1]); allowed={'propext','Classical.choice','Quot.sound'}
-for name in ('belowCut','sharpLow','exactPhaseDiagram'):
- text=(w/'ThresholdExact.log').read_text()
- hit=re.search(r"'SACQTwoRead\.FiniteNoise\.Lower\."+name+r"' depends on axioms: \[([^\]]*)\]",text)
- assert hit and set(x.strip() for x in hit[1].split(',') if x.strip())<=allowed, name
-audit=(w/'TwoNearAudit.log').read_text()
-entries=re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",audit)
-assert len(entries)==36, len(entries)
-for name,axioms in entries:
- assert set(x.strip() for x in axioms.split(',') if x.strip())<=allowed, name
-for n in ('exactPhysical','noiseIndexed','exactNewWindow','endpointBrackets'):
- assert any(name.endswith('.'+n) for name,_ in entries),n
-print("Final old theorem and all 36 new declaration audits match permitted standard axioms.")
+from pathlib import Path
+import sys,re
+w=Path(sys.argv[1]); allowed={'propext','Classical.choice','Quot.sound'}
+audit=list(w.glob('*Audit.lean'))
+for f in audit:
+ text=f.read_text(); journal=(w/'logs'/(f.stem+'.log')).read_text()
+ for n in re.findall(r'^#print axioms ([\w.]+)',text,re.M):
+  if '.' not in n: continue  # old baseline audit uses a namespace opening
+  a=re.search(r"'"+re.escape(n)+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",journal)
+  assert a,n
+  used=set(x.strip() for x in (a[1] or '').split(',') if x.strip())
+  assert used<=allowed,(n,used)
+for f in w.glob('*.lean'):
+ text=re.sub(r'/\-.*?\-/|--[^\n]*','',f.read_text(),flags=re.S)
+ assert not re.search(r'\b(sorry|admit|sorryAx|axiom|unsafe)\b',text),f
+for f in (w/'logs').glob('*.log'):
+ t=f.read_text();assert 'sorryAx' not in t and 'error:' not in t, f
+print('Kernel checks, source guard and new declaration audit PASS.')
 PY
-printf 'Clean replay complete. Logs: %s\n' "$work"
-
+echo "CLEAN_WORK=$work"

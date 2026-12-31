@@ -1,0 +1,19 @@
+theorem FiniteMenuPhase.ThreePoint.exact_minimum_three : SACQTwoRead.FiniteNoise.minimax id
+      FiniteMenuPhase.ThreePoint.e =
+    FiniteMenuPhase.ThreePoint.r ∧
+  SACQTwoRead.FiniteNoise.minimax FiniteMenuPhase.ThreePoint.menu FiniteMenuPhase.ThreePoint.e =
+      FiniteMenuPhase.ThreePoint.r ∧
+    ∀ n < 3,
+      ∀ (P : Fin n → SACQTwoRead.Probe),
+        FiniteMenuPhase.ThreePoint.r < SACQTwoRead.FiniteNoise.minimax P FiniteMenuPhase.ThreePoint.e :=
+⟨FiniteMenuPhase.ThreePoint.exact_all,
+  ⟨FiniteMenuPhase.ThreePoint.exact_three_menu, fun x h x_1 =>
+    FiniteMenuPhase.ThreePoint.fewer_than_three
+      (Decidable.byContradiction fun a => FiniteMenuPhase.ThreePoint.exact_minimum_three._proof_1_1 x h a) x_1⟩⟩
+FiniteMenuPhase.ThreePoint.fewer_than_three {n : ℕ} (hn : n ≤ 2) (P : Fin n → SACQTwoRead.Probe) :
+  FiniteMenuPhase.ThreePoint.r < SACQTwoRead.FiniteNoise.minimax P FiniteMenuPhase.ThreePoint.e
+FiniteMenuPhase.ThreePoint.exact_three_menu :
+  SACQTwoRead.FiniteNoise.minimax FiniteMenuPhase.ThreePoint.menu FiniteMenuPhase.ThreePoint.e =
+    FiniteMenuPhase.ThreePoint.r
+FiniteMenuPhase.ThreePoint.exact_all :
+  SACQTwoRead.FiniteNoise.minimax id FiniteMenuPhase.ThreePoint.e = FiniteMenuPhase.ThreePoint.r

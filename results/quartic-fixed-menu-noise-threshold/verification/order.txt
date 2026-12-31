@@ -38,3 +38,8 @@ TwoNearDesign
 TwoNearExact
 TwoNearPhase
 TwoNearAudit
+ThreePointBridge
+ThreePoint
+ThreePointNecessity
+ThreePointExact
+ThreePointAudit

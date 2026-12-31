@@ -1,0 +1,52 @@
+import ThreePointBridge
+import ThreePoint
+import ThreePointNecessity
+import ThreePointExact
+#print axioms FiniteMenuPhase.ThreePointBridge.lo
+#print axioms FiniteMenuPhase.ThreePointBridge.hi
+#print axioms FiniteMenuPhase.ThreePointBridge.x
+#print axioms FiniteMenuPhase.ThreePointBridge.h
+#print axioms FiniteMenuPhase.ThreePointBridge.j
+#print axioms FiniteMenuPhase.ThreePointBridge.eps
+#print axioms FiniteMenuPhase.ThreePointBridge.rad
+#print axioms FiniteMenuPhase.ThreePointBridge.baseBounds
+#print axioms FiniteMenuPhase.ThreePointBridge.edge_lower
+#print axioms FiniteMenuPhase.ThreePointBridge.tDeriv
+#print axioms FiniteMenuPhase.ThreePointBridge.dDeriv
+#print axioms FiniteMenuPhase.ThreePointBridge.contactSlope
+#print axioms FiniteMenuPhase.ThreePointBridge.true_witness
+#print axioms FiniteMenuPhase.ThreePoint.v
+#print axioms FiniteMenuPhase.ThreePoint.e
+#print axioms FiniteMenuPhase.ThreePoint.r
+#print axioms FiniteMenuPhase.ThreePoint.bv
+#print axioms FiniteMenuPhase.ThreePoint.a
+#print axioms FiniteMenuPhase.ThreePoint.L
+#print axioms FiniteMenuPhase.ThreePoint.M
+#print axioms FiniteMenuPhase.ThreePoint.N
+#print axioms FiniteMenuPhase.ThreePoint.T₀
+#print axioms FiniteMenuPhase.ThreePoint.line
+#print axioms FiniteMenuPhase.ThreePoint.probe0
+#print axioms FiniteMenuPhase.ThreePoint.probe1
+#print axioms FiniteMenuPhase.ThreePoint.probe2
+#print axioms FiniteMenuPhase.ThreePoint.menu
+#print axioms FiniteMenuPhase.ThreePoint.gate
+#print axioms FiniteMenuPhase.ThreePoint.constants
+#print axioms FiniteMenuPhase.ThreePoint.slopeLine
+#print axioms FiniteMenuPhase.ThreePoint.radius_gate
+#print axioms FiniteMenuPhase.ThreePoint.radius_geom
+#print axioms FiniteMenuPhase.ThreePoint.region0
+#print axioms FiniteMenuPhase.ThreePoint.region1
+#print axioms FiniteMenuPhase.ThreePoint.region2
+#print axioms FiniteMenuPhase.ThreePoint.exact_three_menu
+#print axioms FiniteMenuPhase.ThreePoint.exact_all
+#print axioms FiniteMenuPhase.ThreePoint.t₀
+#print axioms FiniteMenuPhase.ThreePoint.tb
+#print axioms FiniteMenuPhase.ThreePoint.w
+#print axioms FiniteMenuPhase.ThreePoint.yw
+#print axioms FiniteMenuPhase.ThreePoint.y₀
+#print axioms FiniteMenuPhase.ThreePoint.yb
+#print axioms FiniteMenuPhase.ThreePoint.must_touch
+#print axioms FiniteMenuPhase.ThreePoint.abs_active
+#print axioms FiniteMenuPhase.ThreePoint.two_impossible
+#print axioms FiniteMenuPhase.ThreePoint.fewer_than_three
+#print axioms FiniteMenuPhase.ThreePoint.exact_minimum_three
