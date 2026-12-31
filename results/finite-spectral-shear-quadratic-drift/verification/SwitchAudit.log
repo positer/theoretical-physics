@@ -1,0 +1,97 @@
+'SwitchLC.Obs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.code' does not depend on any axioms
+'SwitchLC.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.obs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.Good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.Near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.Can' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.aa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.bb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.pr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.principal_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.principal_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.pr_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.raw_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.newD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.oldD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.new_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.old_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.balls_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.lattice_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.amp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.qa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.qb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.qd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.silent_obs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.silent_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.local_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.exact_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.driftFlag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.pair_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.jump_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.Full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.gcd_two_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.nonfull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.first_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.second_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.Lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.liftValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.selected_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.any_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.true_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.unwrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.physical_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.detail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.geometry_details' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.physical_details' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.res' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.cheb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.full_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+SwitchLC.minimax (n : Bool) (ρ : ℝ) (h : 0 ≤ ρ) (s : (if n = true then 30 else 18) * ρ < Real.pi) :
+  IsLeast {r | SwitchLC.Can n ρ r} (SwitchLC.amp n ρ)
+SwitchLC.jump_lower {ρ r : ℝ} (hρ : Real.pi / 30 ≤ ρ) (h : SwitchLC.Can true ρ r) : Real.pi / 5 ≤ r
+SwitchLC.classify (p : ℕ → ℤ) (hp : QuadLC.binary p) (h1 : p 1 = 1) : SwitchLC.Full p ↔ p 3 = -1 ∧ p 4 = -1
+SwitchLC.full_choice (p : ℕ → ℤ) (hp : QuadLC.binary p) (h1 : p 1 = 1) (full : SwitchLC.Full p) :
+  ∃ n, ∀ j ≤ 4, ∀ (x : ℝ), QuadLC.enc p x j = QuadLC.enc (SwitchLC.code n) x j
+SwitchLC.first_switch {ρ : ℝ} (h : 0 < ρ) (gate : ρ < Real.pi / 30) :
+  SwitchLC.Can true ρ (3 * ρ / 4) ∧ ¬SwitchLC.Can false ρ (3 * ρ / 4)
+SwitchLC.second_switch {ρ : ℝ} (h : Real.pi / 30 ≤ ρ) (gate : ρ < Real.pi / 18) :
+  SwitchLC.Can false ρ (9 * ρ / 8) ∧ ¬SwitchLC.Can true ρ (9 * ρ / 8)
+SwitchLC.physical_details.{u_1} {A : Type u_1} (n : Bool) (P : PulseLC.Device A) (D : QuadLC.Drift) (T : ℝ) (ht : 0 < T)
+  (k p : ℤ) (hk : 0 < k) (hp : 0 < p) (hj : 0 < P.J) (v η κ ρ : ℝ) (he : 0 ≤ η) (hlt : η < v)
+  (hrho : ρ = 2 * Real.arcsin (η / v)) (Y : PulseLC.Measured) (safe : (if n = true then 30 else 18) * ρ < Real.pi)
+  (hκ : SwitchLC.cost n ρ < κ)
+  (cal :
+    QuadLC.axesSide k fun m l c =>
+      PulseLC.narrow P l ∧
+        (∀ j ≤ 4, PulseLC.bg P T j m l ≠ 0) ∧
+          (∃ a b d, QuadLC.relLaw D m l c a b d) ∧
+            QuadLC.bright (SwitchLC.actual n P D T p) m l c v ∧
+              QuadLC.noise (SwitchLC.actual n P D T p) Y m l c η ∧ |2 * T * ↑p * PulseLC.H P m l c| ≤ Real.pi / 2 - κ) :
+  SwitchLC.detail P (SwitchLC.read n Y T p) k (SwitchLC.cost n ρ / (2 * T * ↑p))
+SwitchLC.physical_inverse.{u_1} {A : Type u_1} (n : Bool) (P : PulseLC.Device A) (D : QuadLC.Drift) (T : ℝ) (ht : 0 < T)
+  (k p : ℤ) (hk : 0 < k) (hp : 0 < p) (hj : 0 < P.J) (v η κ lam ρ : ℝ) (he : 0 ≤ η) (hlt : η < v)
+  (hrho : ρ = 2 * Real.arcsin (η / v)) (Y : PulseLC.Measured) (safe : (if n = true then 30 else 18) * ρ < Real.pi)
+  (hκ : SwitchLC.cost n ρ < κ) (prior : QuadLC.lower P.a P.b P.d lam)
+  (gate : 2 * (SwitchLC.cost n ρ / (2 * T * ↑p)) < lam)
+  (cal :
+    QuadLC.axesSide k fun m l c =>
+      PulseLC.narrow P l ∧
+        (∀ j ≤ 4, PulseLC.bg P T j m l ≠ 0) ∧
+          (∃ a b d, QuadLC.relLaw D m l c a b d) ∧
+            QuadLC.bright (SwitchLC.actual n P D T p) m l c v ∧
+              QuadLC.noise (SwitchLC.actual n P D T p) Y m l c η ∧ |2 * T * ↑p * PulseLC.H P m l c| ≤ Real.pi / 2 - κ) :
+  QuadLC.closedBound P (SwitchLC.read n Y T p) k lam (SwitchLC.cost n ρ / (2 * T * ↑p))
+EXIT=0
