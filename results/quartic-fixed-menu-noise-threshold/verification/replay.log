@@ -1,0 +1,274 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+checking Radius
+Radius EXIT=0
+'SACQ.fiberCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQ.intervalsOverlap' does not depend on any axioms
+'SACQ.rawRadiusIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking RealAdapter
+RealAdapter EXIT=0
+'SACQ.realHasLubs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQ.realRadiusIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Quartic
+Quartic EXIT=0
+'SACQHardware.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.quarticResponse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.quarticDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.quarticCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.quarticRisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.hardwareRisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.balances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.targetChords' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Hardware
+Hardware EXIT=0
+checking Sharp
+Sharp EXIT=0
+'SACQHardware.sharpCubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.sharpSaturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.cubicAllowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.subThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.rationalSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.rationalSupportAttained' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Double
+Double EXIT=0
+'SACQTwoRead.boundedHardware' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.trueReadouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.radiusPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.radiusChords' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking ExactPair
+ExactPair EXIT=0
+'SACQTwoRead.denPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.lowUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.tailUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.lowWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.middleWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.saturatedWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.exactLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.exactMiddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.exactSaturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.R34Exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Adaptive
+Adaptive EXIT=0
+'SACQTwoRead.readoutCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.exactSecant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.allRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.commonTranscript' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.adaptiveLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.allEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.universalSaturationLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.constantRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.adaptiveSaturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.allSaturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking TwoStage
+TwoStage EXIT=0
+'SACQTwoRead.twoStageModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.adaptiveTwoCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.cellBadChord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.twoReadExactBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Cells
+Cells EXIT=0
+'SACQTwoRead.readCenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.absBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.firstCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.adaptiveExactCells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.firstWindowError' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking ZLocal
+ZLocal EXIT=0
+checking MenuActual
+MenuActual EXIT=0
+'SACQTwoRead.ZLocal.Menu.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.ZLocal.Menu.beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.ZLocal.Menu.envelope_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.ZLocal.Menu.signed_le_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.ZLocal.Menu.actual_line_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.ZLocal.Menu.replace_equal_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.ZLocal.Menu.interior_slope_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.ZLocal.Menu.actual_bdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.ZLocal.Menu.signed_le_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking FiniteNoiseChord
+FiniteNoiseChord EXIT=0
+'SACQTwoRead.FiniteNoise.feasibleFor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.closeFor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.menuPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.slopeSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.menuD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.slopeSet_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.slopeSet_bdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.menuD_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.slope_le_menuD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.allD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.close_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.edge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.reach_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.chordPosDen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.chordMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.chordCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.minimax_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.all_minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Branch
+Branch EXIT=0
+'SACQBranch.cofactorPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.branchFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.calibratedPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.seventhTransform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.monotoneY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.atMostOneRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.compareBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.trueBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Chord
+Chord EXIT=0
+'SACQChord.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQChord.phiDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQChord.phiAntitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQChord.chordMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQChord.actualGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQChord.actualEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Actual
+Actual EXIT=0
+'SACQActual.params' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQActual.rangeRealize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQActual.targetAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQActual.realizeChord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQActual.physicalMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Decoder
+Decoder EXIT=0
+'SACQDecoder.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQDecoder.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Gate
+Gate EXIT=0
+'SACQGate.obsStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQGate.edgeStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQGate.edgeContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQGate.singleWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Closed
+Closed EXIT=0
+'SACQClosed.twoEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQClosed.exactFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking ZSupport
+ZSupport EXIT=0
+'SACQHardware.zFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.zContinuousHardware' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.zRawAlternates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.fourPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.zSupports' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Signed
+Signed EXIT=0
+Signed.lean:25:34: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Signed.lean:48:63: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Signed.lean:62:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Signed.lean:48:63: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Signed.lean:62:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'SACQOuter.physicalNormalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.targetMonotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.directedFar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.signedEdgeForFar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.closedNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Root
+Root EXIT=0
+'SACQBranch.existsUniqueSwitch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.bracketedSwitch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.existsUniqueParameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.physicalSwitch' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Dual
+Dual EXIT=0
+'SACQOuter.repr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.zvalid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.outerCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Design
+Design EXIT=0
+Design.lean:28:33: warning: Variable name `xp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _xp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'SACQOuter.widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.objectiveDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.slopeExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.mixExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.optimalDesign' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Inverse
+Inverse EXIT=0
+'SACQOuter.maximumGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.strictMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.strictInterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.continuousCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.inverseNoise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.toleranceMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.minimaxInterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Zero
+Zero EXIT=0
+'SACQHardware.zeroNoise' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Full
+Full EXIT=0
+'SACQOuter.fullPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.polynomialChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking NearSaturation
+NearSaturation EXIT=0
+'SACQTwoRead.FiniteNoise.Near.tBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Near.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Near.noisePos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Near.radialSlopeBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Near.leftChord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Near.rightChord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Near.singleAttains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Near.universalWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Near.universalLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Near.exactFixedAndAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking TrueUpperBranch
+TrueUpperBranch EXIT=0
+'SACQTwoRead.FiniteNoise.Switch.rightContrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Switch.supportScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Switch.branchOptimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Switch.edgeInvisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Switch.trueZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Switch.upperBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking SwitchNoise
+SwitchNoise EXIT=0
+'SACQTwoRead.FiniteNoise.Switch.wholeUpperInterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Switch.existsFixedSaturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Switch.thresholdToInfinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Neighborhood
+Neighborhood EXIT=0
+'SACQTwoRead.FiniteNoise.Lower.bothNear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Lower.strictInteriorChord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Lower.betaStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Lower.evSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Lower.gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking ThreePositions
+ThreePositions EXIT=0
+'SACQTwoRead.FiniteNoise.Lower.fourStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking PhysicalPair
+PhysicalPair EXIT=0
+'SACQTwoRead.FiniteNoise.Lower.widthAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Lower.slightlyShorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Lower.twoGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Lower.physicalStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking ThresholdExact
+ThresholdExact EXIT=0
+'SACQTwoRead.FiniteNoise.Lower.belowCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Lower.sharpLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Lower.exactPhaseDiagram' depends on axioms: [propext, Classical.choice, Quot.sound]

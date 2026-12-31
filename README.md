@@ -33,6 +33,8 @@ Fifth project technical note: [a hard per-snapshot readout threshold for finite 
 
 Sixth project technical note: [four Fourier-mode density jets on a marked flat torus](results/marked-torus-curvature-recovery/README.md). Exact finite-packet reconstruction, all-menu deletion witnesses, sharp calibrated linear inverse and square-root stability; 20 clean Lean modules, 100 theorem audits. Not general inverse geometry or finite-shot estimation.
 
+Seventh project technical note: [when one bounded quartic observation is as informative as all of them](results/quartic-fixed-menu-noise-threshold/README.md). Exact fixed-menu noise threshold and strict two-observation advantage below it; 34 clean independently replayed Lean modules. Not an exact low-noise two-observation risk or adaptive/stochastic result.
+
 ## 中文说明
 
 本仓库仅发布经过完整独立审查与 Lean 4 核验的理论物理手稿及对应形式化代码。按独立成果分区存放，每项成果的论文、Lean4 项目和核验记录集中于同一分区；尚未完成核验的材料不公开。

@@ -1,0 +1,5 @@
+'SACQTwoRead.boundedHardware' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.trueReadouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.radiusPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.radiusChords' depends on axioms: [propext, Classical.choice, Quot.sound]

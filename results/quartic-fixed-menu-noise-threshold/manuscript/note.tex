@@ -1,0 +1,309 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{254960}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+  pdftitle={When one bounded quartic observation is as informative as all of them: an exact fixed-menu noise threshold},
+  pdfauthor={Shi Pu},pdfsubject={Project technical note: bounded polynomial minimax recovery}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Q}{\mathcal Q}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\title{\Large\bfseries When one bounded quartic observation\\ is as informative as all of them:\\ an exact fixed-menu noise threshold}
+\author{Shi Pu \quad {\small (project maintainer and editor)}}
+\date{\small Project technical note \enspace|\enspace 31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an unknown two-atom law on $[-1,1]$ of mean zero and second moment $1/4$, consider estimation of its Stieltjes transform at $2$. Each observation is the expectation of a freely chosen real polynomial of degree at most four, bounded by one on the full interval, plus arbitrary error in $[-\eps,\eps]$. We show that there is a sharp change in the value of additional information, at $\eps_c\simeq 0.6674170820$. For $0<\eps<\eps_c$, two fixed observations strictly improve on the best single observation; for $\eps\ge\eps_c$, a single observation attains the same minimax error as the collection of all admissible observations. The threshold is expressed algebraically using the established single-observation separation curve. The comparison, including threshold equality, has a Lean~4 formalization. No optimum for the two-observation risk on the lower branch is claimed.
+\end{abstract}
+
+\section{Experiment, risks and main result}
+Let $\mu$ range over probability measures on $[-1,1]$ supported on at most two points, with $\mathbb E_\mu X=0$ and $\mathbb E_\mu X^2=1/4$. Such a law has precisely two atoms, $-u$ and $z$, with $u,z>0$ and $uz=1/4$. Its masses are determined by the mean. Writing $\tau=z-u$, the laws correspond bijectively to $\tau\in\I=[-3/4,3/4]$; the atom relation is $X^2=\tau X+1/4$.
+
+The set $\Q$ of admissible probes consists of
+\[
+ q(X)=c+dX+eX^2+BX^3+AX^4,\qquad
+ |q(X)|\le1\quad(-1\le X\le1).
+\]
+The target is $F(\tau)=\mathbb E_\mu[(2-X)^{-1}]$. The measured mean and target, by the atom relation, are
+\begin{equation}
+ g_q(\tau)=c+e/4+A/16+(B\tau+A\tau^2)/4,\qquad
+ F(\tau)=\tfrac12+\frac{1}{16(b-\tau)},\quad b=\tfrac{15}{8}.
+ \label{eq:model}
+\end{equation}
+For a fixed labeled menu $\mathcal M=(q_i)_{i\in J}$ the data are $y_i=g_{q_i}(\tau)+\eta_i$, with each $\eta_i\in[-\eps,\eps]$ chosen freely. In particular, repeated measurements need not have equal errors. Define its minimax radius
+\[
+ R(\mathcal M,\eps)=\inf_{f:\R^J\to\R}
+   \sup_{\tau\in\I,\;\eta\in[-\eps,\eps]^J}
+   |f((g_{q_i}(\tau)+\eta_i)_{i\in J})-F(\tau)|.
+\]
+Let $R_1$ and $R_2$ be the infima of $R(\mathcal M,\eps)$ over one- and two-element labeled menus, respectively, and let $R_{\mathrm{all}}$ denote the radius of the menu indexed by $\Q$ itself. The choices may depend on the known $\eps$, not on the data. Since repetitions are permitted, $R_{\mathrm{all}}\le R_2\le R_1$.
+
+The single-observation risk and its separation curve $M(t)$, $0\le t\le1$, were established in the earlier project note~\cite{prior}. Section~\ref{sec:baseline} recalls their exact definitions. The main result is a comparison of menus, not a new derivation of that single-observation risk.
+
+\begin{theorem}[Noise threshold]\label{thm:main}
+Define $t_c$ as the unique root on $[0,1]$ of
+\begin{align*}
+ P(t)={}&132489728t^7+42571648t^6-1189426656t^5\\
+       &+185413000t^4+3421116740t^3-1584701094t^2\\
+       &-3220032879t+2193495633,
+\end{align*}
+and set $\eps_c=M(t_c)/2$. Then
+\[
+ 0.92609680840303<t_c<0.92609680840304,
+ \qquad \eps_c\simeq0.667417082034169.
+\]
+For every $\eps\ge0$,
+\[
+ R_2(\eps)<R_1(\eps)\quad\Longleftrightarrow\quad 0<\eps<\eps_c.
+\]
+If $\eps=0$ or $\eps\ge\eps_c$, one fixed admissible probe attains
+$R_1(\eps)=R_2(\eps)=R_{\mathrm{all}}(\eps)$. For $\eps_c\le\eps<3/4$ the common radius is $t/63$ where $M(t)=2\eps$; for $\eps\ge3/4$ it is $1/63$.
+\end{theorem}
+
+\noindent
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Noise range & What additional fixed reads can achieve\\
+\midrule
+$\eps=0$ & All radii zero\\
+$0<\eps<\eps_c$ & $R_{\mathrm{all}}\le R_2<R_1$\\
+$\eps_c\le\eps<3/4$ & $R_1=R_2=R_{\mathrm{all}}>0$\\
+$\eps\ge3/4$ & $R_1=R_2=R_{\mathrm{all}}=1/63$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Equality refers to a scalar worst-case estimation error, not to equality of the data sets, statistical sufficiency, or invertibility of the physical information map.
+
+\section{Pair test and the established one-read curve}\label{sec:baseline}
+
+\begin{lemma}[Common data criterion]\label{lem:pairs}
+A radius $r\ge0$ is achievable with the fixed menu $\mathcal M$ if and only if
+\begin{equation}
+ |g_{q_i}(s)-g_{q_i}(s')|\le 2\eps\ \ (\forall i\in J)
+ \quad\Longrightarrow\quad |F(s)-F(s')|\le2r
+ \qquad(s,s'\in\I).
+ \label{eq:pairtest}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The hypothesis says the two closed intervals of possible readings overlap at each index. The coordinatewise mean of the two exact readings is one record compatible with both parameters, even when $J$ is infinite. Every decoder on this record makes error at least half the target difference on one of them.
+
+Conversely, for a possible record the compatible set in $\I$ is an intersection of closed sets and is compact. The midpoint between the largest and smallest compatible target values achieves half their difference. Condition \eqref{eq:pairtest} bounds that difference by $2r$. The decoder may be assigned arbitrarily on impossible records.
+\end{proof}
+
+For the formulas used below write $w=3/2$. The endpoint target span is $2/63$. Fix a normalized span $t\in(0,1)$, so the target difference of interest is $2t/63$. The two ordered chords with exactly this span that touch the respective endpoints of $\I$ have parameter lengths
+\begin{equation}
+ \ell=\frac{21t}{2(3+4t)},\qquad
+ d_r=\frac{9t}{2(7-4t)},\qquad \beta=w-d_r.
+ \label{eq:lengths}
+\end{equation}
+Direct use of (\ref{eq:model}) gives the signed observation differences
+\[
+ C_l(B,A)=\frac{\ell}{4}\big[B+(\ell-w)A\big],
+ \qquad
+ C_r(B,A)=\frac{d_r}{4}\big[B+\beta A\big].
+\]
+
+For $v\in[0,1/3]$ put
+\begin{align}
+ W(v)&=v+v^3, & U(v)&=(1+v^2)(1-3v^2),\nonumber\\
+ K(v)&=(1-v^2)(1-v^4)^2, &
+ B_v&=4U(v)/K(v),\qquad A_v=8v/K(v).\label{eq:family}
+\end{align}
+The classical alternating quartic $Z_v$ is given explicitly by
+\begin{align}
+ K(v)(1-Z_v(X))&=(1-X)(X-p)^2[8vX+4(1+2v^3-v^4)],\nonumber\\
+ p&=\big(W(v)-1+v^2\big)/2. \label{eq:z}
+\end{align}
+Indeed, for $j=(W(v)+1-v^2)/2$ expansion gives
+\[
+ K(v)(1+Z_v(X))=(1+X)(X-j)^2[8vX+4(1-2v^3-v^4)].
+\]
+Both right-hand sides are nonnegative on $[-1,1]$. The leading coefficients are $A_v,B_v$, and $Z_v$ alternates $-1,1,-1,1$ at $-1,p,j,1$. Here we use the quartic family from the classical Markov extremal problem, as presented by Shadrin~\cite{shadrin}; see also Gusev~\cite{gusev}. Taking the third divided difference at the four displayed nodes shows that, for every admissible coefficient pair $(B,A)$,
+\begin{equation}
+ |B+W(v)A|\le B_v+W(v)A_v. \label{eq:support}
+\end{equation}
+The functional has alternating signed node weights, annihilates degree at most two, and maps $X^3$ to one and $X^4$ to the sum of the nodes $W(v)$. Thus both bounds are attained by $Z_v$ and its negative, respectively.
+
+The following explicit curve is inherited from~\cite{prior}, with the same boundedness condition on the entire physical interval:
+\begin{equation}
+ M(t)=\max_{0\le v\le1/3}\min\{C_l(B_v,A_v),C_r(B_v,A_v)\}. \label{eq:M}
+\end{equation}
+For convenience set
+\[
+ \sigma(t)=\frac{40[21+16t(1-t)]}{63[29-16t(1-t)]}.
+\]
+There is a unique $x=x(t)\in(0,1/3)$ satisfying $2x=\sigma(t)U(x)$. The maximizing probe in (\ref{eq:M}) is
+\begin{equation}
+ v=\begin{cases}
+ x,&W(x)\le\beta,\\[2pt]
+ W^{-1}(\beta),&W(x)>\beta .
+ \end{cases} \label{eq:optimizer}
+\end{equation}
+It satisfies $B_v>3A_v/2$ and $A_v\ge0$. In both branches the minimum in (\ref{eq:M}) is $C_r(B_v,A_v)$, with equality to the left chord on the first branch. The function $M$ is continuous and strictly increasing, with $M(0)=0$ and $M(1)=3/2$. The established single-read result is
+\begin{equation}
+ R_1(\eps)=t/63,\quad M(t)=2\eps,\quad 0<\eps<3/4. \label{eq:prior}
+\end{equation}
+We give a short explanation of the ingredients of this earlier result to specify precisely what is reused. In the coordinate $\xi=(b-\tau)^{-1}$ the target is affine and its endpoint interval is $[\alpha,\omega]=[8/21,8/9]$. For each $A\ge0$, $B>3A/2$,
+\begin{equation}
+ \frac{d}{d\xi}g_q(b-1/\xi)=
+ \frac{(B+2bA)\xi^{-2}-2A\xi^{-3}}4>0. \label{eq:density}
+\end{equation}
+Its derivative has the sign of $6A-2(B+2bA)\xi$, so the density is either strictly monotone or increases and then decreases. The corresponding sliding integral over an interval of fixed length has its minimum on any closed interval of starting positions at an endpoint. In fact, it strictly exceeds the smaller endpoint value at interior positions: the derivative of the sliding integral is positive when both endpoints lie on the increasing side, negative when both are on the decreasing side, and strictly decreasing while they straddle the peak. A longer target chord has strictly larger observation difference than any of its subchords.
+
+For an arbitrary signed competitor, a necessary condition for a single-read radius $t/63$ is $\min(C_l,C_r)\ge 2\eps$ after an overall change of sign if needed. To see why this is valid even for nonmonotone $g_q$, use the connected region of ordered pairs in target coordinates whose target difference exceeds $2t/63$. The signed observation difference cannot cross zero there and is made positive by its sign at the full endpoint pair. Limits then include the two endpoint chords of length $2t/63$. For the attaining monotone probes, the same condition is sufficient by (\ref{eq:density}) and Lemma~\ref{lem:pairs}.
+
+With $J_0=\ell(w-\ell)+d_r(w-d_r)>0$, one has
+\[
+ 4(C_l-C_r)=J_0[\sigma(t)B-A].
+\]
+The ratio $A_v/B_v=2v/U(v)$ increases on $[0,1/3]$. At $v=x$ both chords consequently tie. If $\beta\ge W(x)$, a nonnegative convex combination of the two chord functionals is proportional to the supporting direction $B+W(x)A$; its maximum bounds the smaller chord and is attained at $Z_x$ (at $\beta=W(x)$ the right chord alone suffices). If $\beta<W(x)$, the right chord itself is proportional to the supporting direction indexed by $v=W^{-1}(\beta)<x$ and is the smaller chord. This gives (\ref{eq:optimizer}); $0<\sigma\le40/63<2/3$ ensures monotonicity of the attaining probe. Compact maximization gives continuity of $M$, and strict increase follows by using one optimal monotone probe for a smaller span on a larger span, since both its endpoint chord differences then strictly increase. The endpoint values follow from $Z_0(X)=4X^3-3X$ and (\ref{eq:support}) at $v=0$. These are the single-read ingredients of~\cite{prior}, not the increment claimed here.
+
+\section{Why the branch changes precisely once}
+
+The branch comparison in (\ref{eq:optimizer}) is equivalent to the sign of the seventh-degree polynomial in Theorem~\ref{thm:main}:
+\begin{equation}
+ \operatorname{sign}P(t)=\operatorname{sign}\big(\beta(t)-W(x(t))\big).
+ \label{eq:sign}
+\end{equation}
+For example, one way to verify this without numerical optimization is to use
+\[
+ \beta=\frac{B_n}{B_e},\quad
+ C=\frac{K_n}{K_e}=\frac{2}{\sigma}+3\beta,\qquad
+ \begin{array}{ll}
+ B_n=21(1-t),& B_e=2(7-4t),\\
+ K_n=63(59-6t-24t^2),& K_e=20(7-4t)(4t+3).
+ \end{array}
+\]
+The polynomial identity
+\[
+ B_nK_n^3B_e-(K_nB_e+B_nK_e)^2K_e
+   =882(7-4t)P(t)
+\]
+is obtained by expansion. Using $Cx=U(x)+3\beta x$, the left-hand comparison reduces, by positive rescaling, to
+\[
+ x^3[\beta C^3-(C+\beta)^2]=(\beta-W(x))\,T(\beta,x),
+\]
+where
+\begin{align*}
+ T(B,x)={}&27B^3x^3+27B^2x^2(1+x^2)(1-2x^2)\\
+   &+Bx(1-3x^2)[9(1-x^6)+2x^2(1-6x^2)]\\
+   &+(1+x^2)(1-3x^2)^2>0
+\end{align*}
+for $B\ge0$ and $0<x\le1/3$. This proves (\ref{eq:sign}).
+
+Setting $y=(1-t)/t$ gives $P(t)=t^7Y(y)$ with
+\begin{align*}
+ Y(y)={}&-19073880+15190983y+1809416952y^2
+          +10394558595y^3\\
+        &+23969465240y^4+25158509925y^5
+          +12134436552y^6+2193495633y^7.
+\end{align*}
+The polynomial $Y$ is strictly increasing for $y\ge0$. Thus $P$ changes sign only once for $0<t\le1$; $P(0)>0$, and $P(1)<0$. Evaluation at the stated rational brackets certifies the root interval. Since $M$ is strictly increasing, the two branches are equivalent to the corresponding intervals of $\eps$. The decimal approximation for $\eps_c$ uses rational bisection, as documented with the source bundle.
+
+\section{One read is sufficient on the upper branch}\label{sec:upper}
+
+Assume $\eps_c\le\eps<3/4$ and let $M(t)=2\eps$. Here $\beta\le W(x)$, including equality, so (\ref{eq:optimizer}) furnishes $v$ with $W(v)=\beta$. The right endpoint chord is
+\[
+  s=3/4-d_r,\qquad s'=3/4.
+\]
+Its target difference is $2t/63$ by construction. For \emph{every} admissible $q$, not just the optimizing family, (\ref{eq:support}) gives
+\[
+ |g_q(s')-g_q(s)|=\frac{d_r}{4}|B+\beta A|
+ \ \le\ C_r(B_v,A_v)=M(t)=2\eps.
+\]
+Thus Lemma~\ref{lem:pairs} supplies an all-probe lower bound $R_{\mathrm{all}}\ge t/63$. But $Z_v$ is a single admissible probe attaining $R_1=t/63$ by (\ref{eq:prior}). This proves equality, and the same lower bound applies to any fixed menu. The endpoint equality $\eps=\eps_c$ has not been excluded.
+
+At $\eps=0$, the probe $Z_0$ reads $\tau$ exactly. If $\eps\ge3/4$, the entire endpoint pair of $\I$ has observation difference $w|B|/4\le 3/2\le2\eps$ for all probes, by (\ref{eq:support}) with $v=0$. Its target span is $2/63$. The constant midpoint decoder attains the resulting lower bound $1/63$, even without data.
+
+\section{Two fixed reads strictly improve the lower branch}\label{sec:lower}
+
+Assume $0<\eps<\eps_c$, so $0<t<t_c$ and $W(x)<\beta$. The one-read optimizer $Z_x$ ties both endpoint chord differences at $2\eps$. We show that two nearby true quartics separate a strictly shorter family of chords. In the $\xi$ coordinate let
+\[
+ k_0=\frac{32t}{63},\qquad m(k)=\frac{\alpha+\omega-k}{2},\qquad
+ H_v(k,a)=g_{Z_v}(b-1/(a+k))-g_{Z_v}(b-1/a).
+\]
+The allowable starting interval for length $k_0$ is
+$[\alpha,\omega-k_0]$. In particular
+\begin{equation}
+ H_x(k_0,\alpha)=H_x(k_0,\omega-k_0)=2\eps,
+ \qquad H_x(k_0,m(k_0))>2\eps.
+ \label{eq:threepositions}
+\end{equation}
+The strict interior inequality follows from (\ref{eq:density}) and $k_0<\omega-\alpha$.
+
+To move both endpoint observations above $2\eps$, use the supporting family itself. The derivative $A'_v=8(K-vK')/K^2$ is positive for $0\le v\le1/3$. At fixed $v\in(0,1/3)$, the smooth function of $u$ given by $B_u+W(v)A_u$ is maximized at $u=v$ by (\ref{eq:support}). Hence $B'_v=-W(v)A'_v$. The derivatives of the two endpoint differences at $x$ are therefore
+\[
+ \frac{\ell A'_x}{4}\big(\ell-w-W(x)\big)<0,\qquad
+ \frac{d_r A'_x}{4}\big(\beta-W(x)\big)>0.
+\]
+Choose $v_-<x<v_+$ sufficiently close to $x$; equivalently, one can use the strictly ordered slopes of the supporting lines to prove these two improvements without derivatives. Keep $v_\pm$ in $(0,1/3)$ and $B_{v_\pm}>3A_{v_\pm}/2$. Continuity in $v$ preserves the strict inequality at the midpoint in \eqref{eq:threepositions}. We obtain four strict inequalities:
+\begin{align*}
+ H_{v_-}(k_0,\alpha)&>2\eps,&
+ H_{v_-}(k_0,m(k_0))&>2\eps,\\
+ H_{v_+}(k_0,m(k_0))&>2\eps,&
+ H_{v_+}(k_0,\omega-k_0)&>2\eps.
+\end{align*}
+By continuity in the width and starting positions there exists $0<k<k_0$ such that all four inequalities still hold with $k$ in place of $k_0$.
+
+Apply the endpoint-minimum property of (\ref{eq:density}) on each half of the interval of starting positions. Every chord of length $k$ beginning in $[\alpha,m(k)]$ has difference greater than $2\eps$ under $Z_{v_-}$. Every such chord beginning in $[m(k),\omega-k]$ has difference greater than $2\eps$ under $Z_{v_+}$. Any longer chord contains an initial subchord of length $k$, and both measured means increase strictly. Consequently the entire menu of two probes separates every parameter pair with target difference greater than $k/16$. Lemma~\ref{lem:pairs} gives
+\[
+ R_2(\eps)\le R((Z_{v_-},Z_{v_+}),\eps)
+ \le \frac{k}{32}<\frac{k_0}{32}=\frac{t}{63}=R_1(\eps).
+\]
+The pair depends on the prescribed noise and can be chosen before either observation. This proof does not rely on a decoder that adapts the next probe to a first reading. Combined with the upper branch and the two saturation endpoints, this proves Theorem~\ref{thm:main}.
+
+\section{Scope, formalization and attribution}
+The new result is the exact information threshold between one and all bounded quartic readings, together with strict improvement by two preset readings below the threshold. The quartic support family, bounded-error common-data argument and the one-read curve are not claimed as new. For context, general bounded-error optimal recovery and nonlinear information with deterministic errors are studied in~\cite{ettehad,krieg}. The argument here uses the particular moment relation, target and probe amplitude bound; it does not establish a corresponding threshold for other degrees, supports, spectral measures, or noise models. In particular it neither computes $R_2$ on the lower branch nor asserts that two nonadaptive probes attain $R_{\mathrm{all}}$ there. It says nothing about finite-sample statistical estimation or a Hamiltonian or material measurement.
+
+\paragraph{Formal verification.} The corresponding Lean 4 theorem is
+\begin{center}
+\small\texttt{SACQTwoRead.FiniteNoise.Lower.exactPhaseDiagram}.
+\end{center}
+The proof uses the actual five-coefficient admissible probe type and unrestricted scalar decoders. The verification map in the accompanying sources identifies the single-read dependency, the universal common-record lower bound, the construction and strict inequality for two genuine probes, and the algebraic switch. The accompanying clean source replay used Lean 4.36.0 and a pinned Mathlib revision. All 34 modules in the supplied minimal dependency closure were independently replayed from source and compiled successfully, and a final theorem axiom audit reported only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The extra branch results are recorded in the source verification map; not every reused module constitutes a new claim of this note. The polynomial root bracket is kernel checked; the extra decimal digits for $\eps_c$ are obtained by a separate rational-arithmetic script. No numerical optimization is used in the statement. See the source verification record for exact toolchain revisions and axiom checks.
+
+\paragraph{Contributions and AI disclosure.} Shi Pu provided the technical integration direction and serves as project maintainer and editor. Generative AI participated in constructing and refining the propositions, completing and integrating mathematical proofs, preparing the manuscript, building the Lean 4 formalization and conducting separate checks. Independent AI checking and kernel verification are not independent human peer review or journal acceptance.
+
+\paragraph{Rights.} This is an independent project technical note linked to~\cite{prior}. Existing rights and per-file licenses of the reused sources are retained; this note does not confer an additional blanket reuse license. Lean and Mathlib are external dependencies under their own licenses. No third-party papers or binary distributions are included.
+
+\begin{thebibliography}{9}
+\bibitem{prior}
+Shi Pu (project maintainer and editor), \emph{One bounded quartic observation on a two-atom moment fibre: an exact minimax recovery curve}, project technical note, 29 December 2026.
+\href{https://doi.org/10.5281/zenodo.25751163}{doi:10.5281/zenodo.25751163}.
+\href{https://github.com/positer/theoretical-physics/tree/dbaeba35a31c2f69c1eecb28d8c1636d2a844389/results/quartic-two-atom-optimal-recovery}{Fixed source revision}, including the single-read proof and attribution.
+
+\bibitem{shadrin}
+A.~Shadrin, \emph{Twelve Proofs of the Markov Inequality}, author's manuscript,
+Sec.~1.4, Eq.~(1.2).
+\href{https://www.damtp.cam.ac.uk/user/na/people/Alexei/papers/markov.pdf}{Author's copy}.
+
+\bibitem{gusev}
+V.~A.~Gusev, Functionals of the derivatives of an algebraic polynomial and a theorem of V.~A.~Markov,
+\emph{Izv. Akad. Nauk SSSR Ser. Mat.} \textbf{25} (1961), 367--384.
+\href{https://www.mathnet.ru/eng/im3406}{Math-Net.Ru im3406}.
+
+\bibitem{ettehad}
+M.~Ettehad and S.~Foucart, Instances of computational optimal recovery: dealing with observation errors (2020).
+\href{https://arxiv.org/abs/2004.00192}{arXiv:2004.00192}.
+
+\bibitem{krieg}
+D.~Krieg, E.~Novak, L.~Plaskota, and M.~Ullrich,
+Noisy nonlinear information and entropy numbers (2025).
+\href{https://arxiv.org/abs/2510.23213}{arXiv:2510.23213}.
+\end{thebibliography}
+\noindent\small These sources give methodological context and the directly reused single-read baseline; no exhaustive novelty or priority claim is made.
+\end{document}

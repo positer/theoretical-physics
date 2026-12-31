@@ -1,0 +1,8 @@
+'SACQOuter.maximumGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.strictMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.strictInterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.continuousCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.inverseNoise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.toleranceMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.minimaxInterior' depends on axioms: [propext, Classical.choice, Quot.sound]

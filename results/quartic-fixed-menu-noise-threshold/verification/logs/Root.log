@@ -1,0 +1,4 @@
+'SACQBranch.existsUniqueSwitch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.bracketedSwitch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.existsUniqueParameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQBranch.physicalSwitch' depends on axioms: [propext, Classical.choice, Quot.sound]

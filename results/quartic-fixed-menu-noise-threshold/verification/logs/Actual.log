@@ -1,0 +1,5 @@
+'SACQActual.params' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQActual.rangeRealize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQActual.targetAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQActual.realizeChord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQActual.physicalMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]

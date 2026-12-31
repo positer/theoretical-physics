@@ -1,0 +1,23 @@
+Signed.lean:25:34: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Signed.lean:48:63: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Signed.lean:62:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Signed.lean:48:63: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Signed.lean:62:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'SACQOuter.physicalNormalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.targetMonotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.directedFar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.signedEdgeForFar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.closedNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]

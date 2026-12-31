@@ -1,0 +1,6 @@
+'SACQHardware.sharpCubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.sharpSaturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.cubicAllowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.subThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.rationalSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.rationalSupportAttained' depends on axioms: [propext, Classical.choice, Quot.sound]

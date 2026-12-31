@@ -1,0 +1,3 @@
+'SACQTwoRead.FiniteNoise.Lower.belowCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Lower.sharpLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Lower.exactPhaseDiagram' depends on axioms: [propext, Classical.choice, Quot.sound]

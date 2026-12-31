@@ -1,0 +1,4 @@
+'SACQGate.obsStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQGate.edgeStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQGate.edgeContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQGate.singleWidth' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'SACQ.fiberCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQ.intervalsOverlap' does not depend on any axioms
+'SACQ.rawRadiusIff' depends on axioms: [propext, Classical.choice, Quot.sound]
