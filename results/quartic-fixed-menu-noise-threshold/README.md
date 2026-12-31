@@ -2,6 +2,8 @@
 
 Project technical note, version 1.0. Shi Pu (蒲实), project maintainer and editor.
 
+**Zenodo archive (version 1.0):** [DOI 10.5281/zenodo.25824767](https://doi.org/10.5281/zenodo.25824767). The archived source is the [fixed publication commit](https://github.com/positer/theoretical-physics/tree/9326f3168ec15346ba182fb98f5bb78b75c7497f/results/quartic-fixed-menu-noise-threshold).
+
 ## Result
 
 For real two-atom laws on [-1,1] with mean zero and second moment 1/4, we estimate E[1/(2−X)] through expectations of real polynomials of degree at most four, bounded by one on the entire interval. Every observation has an independent deterministic error in the closed interval [-ε,ε]; the menu is fixed before observations, and the decoder is arbitrary.
