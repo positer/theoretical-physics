@@ -1,0 +1,1286 @@
+[
+  {
+    "module": "Product",
+    "kind": "def",
+    "name": "M0031.mean",
+    "prior": true
+  },
+  {
+    "module": "Product",
+    "kind": "theorem",
+    "name": "M0031.mean_add",
+    "prior": true
+  },
+  {
+    "module": "Product",
+    "kind": "theorem",
+    "name": "M0031.mean_scale",
+    "prior": true
+  },
+  {
+    "module": "Product",
+    "kind": "theorem",
+    "name": "M0031.mean_const",
+    "prior": true
+  },
+  {
+    "module": "Product",
+    "kind": "def",
+    "name": "M0031.Word",
+    "prior": true
+  },
+  {
+    "module": "Product",
+    "kind": "def",
+    "name": "M0031.E",
+    "prior": true
+  },
+  {
+    "module": "Product",
+    "kind": "theorem",
+    "name": "M0031.E_add",
+    "prior": true
+  },
+  {
+    "module": "Product",
+    "kind": "theorem",
+    "name": "M0031.E_scale",
+    "prior": true
+  },
+  {
+    "module": "Product",
+    "kind": "theorem",
+    "name": "M0031.E_const",
+    "prior": true
+  },
+  {
+    "module": "Product",
+    "kind": "def",
+    "name": "M0031.LR",
+    "prior": true
+  },
+  {
+    "module": "Product",
+    "kind": "def",
+    "name": "M0031.score",
+    "prior": true
+  },
+  {
+    "module": "Product",
+    "kind": "theorem",
+    "name": "M0031.sep",
+    "prior": true
+  },
+  {
+    "module": "Product",
+    "kind": "theorem",
+    "name": "M0031.firstMoments",
+    "prior": true
+  },
+  {
+    "module": "Product",
+    "kind": "theorem",
+    "name": "M0031.secondMoments",
+    "prior": true
+  },
+  {
+    "module": "Product",
+    "kind": "def",
+    "name": "M0031.remn",
+    "prior": true
+  },
+  {
+    "module": "Product",
+    "kind": "theorem",
+    "name": "M0031.remainder_squared",
+    "prior": true
+  },
+  {
+    "module": "Product",
+    "kind": "theorem",
+    "name": "M0031.rem_orthogonal",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "abbrev",
+    "name": "M0031.Cell",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "abbrev",
+    "name": "M0031.Obs",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "def",
+    "name": "M0031.P",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "def",
+    "name": "M0031.Q",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "def",
+    "name": "M0031.flag",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "def",
+    "name": "M0031.joint",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "def",
+    "name": "M0031.p",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "def",
+    "name": "M0031.q",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "def",
+    "name": "M0031.delta",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "def",
+    "name": "M0031.tv",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "def",
+    "name": "M0031.zfun",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "def",
+    "name": "M0031.var",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "theorem",
+    "name": "M0031.sum_p",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "theorem",
+    "name": "M0031.sum_q",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "theorem",
+    "name": "M0031.diff",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "theorem",
+    "name": "M0031.abs_delta",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "theorem",
+    "name": "M0031.delta_const",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "theorem",
+    "name": "M0031.flag_nonneg",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "theorem",
+    "name": "M0031.density_valid",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "theorem",
+    "name": "M0031.denom_pos",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "theorem",
+    "name": "M0031.one_tv",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "theorem",
+    "name": "M0031.zratio",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "theorem",
+    "name": "M0031.centered",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "theorem",
+    "name": "M0031.chi_exact",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "theorem",
+    "name": "M0031.actual_remainder",
+    "prior": true
+  },
+  {
+    "module": "Actual",
+    "kind": "theorem",
+    "name": "M0031.actual_orthogonality",
+    "prior": true
+  },
+  {
+    "module": "Words",
+    "kind": "abbrev",
+    "name": "UniformTag.W",
+    "prior": true
+  },
+  {
+    "module": "Words",
+    "kind": "def",
+    "name": "UniformTag.sumW",
+    "prior": true
+  },
+  {
+    "module": "Words",
+    "kind": "theorem",
+    "name": "UniformTag.sum_succ",
+    "prior": true
+  },
+  {
+    "module": "Words",
+    "kind": "theorem",
+    "name": "UniformTag.sum_mono",
+    "prior": true
+  },
+  {
+    "module": "Words",
+    "kind": "def",
+    "name": "UniformTag.weight",
+    "prior": true
+  },
+  {
+    "module": "Words",
+    "kind": "theorem",
+    "name": "UniformTag.sum_zero",
+    "prior": true
+  },
+  {
+    "module": "Words",
+    "kind": "theorem",
+    "name": "UniformTag.sum_scale",
+    "prior": true
+  },
+  {
+    "module": "Words",
+    "kind": "theorem",
+    "name": "UniformTag.sum_add",
+    "prior": true
+  },
+  {
+    "module": "Words",
+    "kind": "theorem",
+    "name": "UniformTag.weighted_sum",
+    "prior": true
+  },
+  {
+    "module": "Words",
+    "kind": "theorem",
+    "name": "UniformTag.weight_sum",
+    "prior": true
+  },
+  {
+    "module": "Words",
+    "kind": "def",
+    "name": "UniformTag.marks",
+    "prior": true
+  },
+  {
+    "module": "Words",
+    "kind": "theorem",
+    "name": "UniformTag.marks_le",
+    "prior": true
+  },
+  {
+    "module": "Words",
+    "kind": "theorem",
+    "name": "UniformTag.weight_marks",
+    "prior": true
+  },
+  {
+    "module": "Words",
+    "kind": "def",
+    "name": "UniformTag.markNumber",
+    "prior": true
+  },
+  {
+    "module": "Words",
+    "kind": "theorem",
+    "name": "UniformTag.num_nil",
+    "prior": true
+  },
+  {
+    "module": "Words",
+    "kind": "theorem",
+    "name": "UniformTag.num_succ_cons",
+    "prior": true
+  },
+  {
+    "module": "Words",
+    "kind": "theorem",
+    "name": "UniformTag.num_eq",
+    "prior": true
+  },
+  {
+    "module": "Triple",
+    "kind": "abbrev",
+    "name": "UniformTag.x",
+    "prior": true
+  },
+  {
+    "module": "Triple",
+    "kind": "abbrev",
+    "name": "UniformTag.y",
+    "prior": true
+  },
+  {
+    "module": "Triple",
+    "kind": "abbrev",
+    "name": "UniformTag.z",
+    "prior": true
+  },
+  {
+    "module": "Triple",
+    "kind": "def",
+    "name": "UniformTag.patterns",
+    "prior": true
+  },
+  {
+    "module": "Triple",
+    "kind": "theorem",
+    "name": "UniformTag.patterns_card",
+    "prior": true
+  },
+  {
+    "module": "Triple",
+    "kind": "theorem",
+    "name": "UniformTag.patterns_length",
+    "prior": true
+  },
+  {
+    "module": "Triple",
+    "kind": "def",
+    "name": "UniformTag.hit",
+    "prior": true
+  },
+  {
+    "module": "Triple",
+    "kind": "theorem",
+    "name": "UniformTag.sum_interchange",
+    "prior": true
+  },
+  {
+    "module": "Triple",
+    "kind": "theorem",
+    "name": "UniformTag.event_count",
+    "prior": true
+  },
+  {
+    "module": "Triple",
+    "kind": "def",
+    "name": "UniformTag.law",
+    "prior": true
+  },
+  {
+    "module": "Triple",
+    "kind": "def",
+    "name": "UniformTag.back",
+    "prior": true
+  },
+  {
+    "module": "Triple",
+    "kind": "theorem",
+    "name": "UniformTag.law_entry",
+    "prior": true
+  },
+  {
+    "module": "Triple",
+    "kind": "def",
+    "name": "UniformTag.atom",
+    "prior": true
+  },
+  {
+    "module": "Triple",
+    "kind": "theorem",
+    "name": "UniformTag.atom_general",
+    "prior": true
+  },
+  {
+    "module": "Triple",
+    "kind": "theorem",
+    "name": "UniformTag.atomP",
+    "prior": true
+  },
+  {
+    "module": "Triple",
+    "kind": "theorem",
+    "name": "UniformTag.atomQ",
+    "prior": true
+  },
+  {
+    "module": "Triple",
+    "kind": "def",
+    "name": "UniformTag.cfac",
+    "prior": true
+  },
+  {
+    "module": "Triple",
+    "kind": "theorem",
+    "name": "UniformTag.atom_diff",
+    "prior": true
+  },
+  {
+    "module": "Triple",
+    "kind": "theorem",
+    "name": "UniformTag.cfac_pos",
+    "prior": true
+  },
+  {
+    "module": "Oracle",
+    "kind": "def",
+    "name": "UniformTag.gap",
+    "prior": true
+  },
+  {
+    "module": "Oracle",
+    "kind": "def",
+    "name": "UniformTag.TV",
+    "prior": true
+  },
+  {
+    "module": "Oracle",
+    "kind": "def",
+    "name": "UniformTag.contrast",
+    "prior": true
+  },
+  {
+    "module": "Oracle",
+    "kind": "def",
+    "name": "UniformTag.regret",
+    "prior": true
+  },
+  {
+    "module": "Oracle",
+    "kind": "def",
+    "name": "UniformTag.loss",
+    "prior": true
+  },
+  {
+    "module": "Oracle",
+    "kind": "def",
+    "name": "UniformTag.valid",
+    "prior": true
+  },
+  {
+    "module": "Oracle",
+    "kind": "theorem",
+    "name": "UniformTag.sum_sub",
+    "prior": true
+  },
+  {
+    "module": "Oracle",
+    "kind": "theorem",
+    "name": "UniformTag.gap_zero",
+    "prior": true
+  },
+  {
+    "module": "Oracle",
+    "kind": "theorem",
+    "name": "UniformTag.contrast_sum",
+    "prior": true
+  },
+  {
+    "module": "Oracle",
+    "kind": "theorem",
+    "name": "UniformTag.regret_eq",
+    "prior": true
+  },
+  {
+    "module": "Oracle",
+    "kind": "theorem",
+    "name": "UniformTag.loss_nonneg",
+    "prior": true
+  },
+  {
+    "module": "Oracle",
+    "kind": "theorem",
+    "name": "UniformTag.full_atom",
+    "prior": true
+  },
+  {
+    "module": "Oracle",
+    "kind": "def",
+    "name": "UniformTag.Esize",
+    "prior": true
+  },
+  {
+    "module": "Oracle",
+    "kind": "def",
+    "name": "UniformTag.B",
+    "prior": true
+  },
+  {
+    "module": "Oracle",
+    "kind": "theorem",
+    "name": "UniformTag.size_pos",
+    "prior": true
+  },
+  {
+    "module": "Oracle",
+    "kind": "theorem",
+    "name": "UniformTag.size_cfac",
+    "prior": true
+  },
+  {
+    "module": "Oracle",
+    "kind": "theorem",
+    "name": "UniformTag.event_delta",
+    "prior": true
+  },
+  {
+    "module": "Oracle",
+    "kind": "theorem",
+    "name": "UniformTag.endpoint_pair",
+    "prior": true
+  },
+  {
+    "module": "Oracle",
+    "kind": "theorem",
+    "name": "UniformTag.lower_bound",
+    "prior": true
+  },
+  {
+    "module": "Oracle",
+    "kind": "theorem",
+    "name": "UniformTag.bound_positive",
+    "prior": true
+  },
+  {
+    "module": "Small",
+    "kind": "def",
+    "name": "UniformTag.raw",
+    "prior": true
+  },
+  {
+    "module": "Small",
+    "kind": "def",
+    "name": "UniformTag.rawGap",
+    "prior": true
+  },
+  {
+    "module": "Small",
+    "kind": "theorem",
+    "name": "UniformTag.product_factor",
+    "prior": true
+  },
+  {
+    "module": "Small",
+    "kind": "def",
+    "name": "UniformTag.scale",
+    "prior": true
+  },
+  {
+    "module": "Small",
+    "kind": "theorem",
+    "name": "UniformTag.gap_factors",
+    "prior": true
+  },
+  {
+    "module": "Small",
+    "kind": "theorem",
+    "name": "UniformTag.scale_pos",
+    "prior": true
+  },
+  {
+    "module": "Small",
+    "kind": "theorem",
+    "name": "UniformTag.sign_small",
+    "prior": true
+  },
+  {
+    "module": "Exact",
+    "kind": "def",
+    "name": "UniformTag.policy",
+    "prior": true
+  },
+  {
+    "module": "Exact",
+    "kind": "theorem",
+    "name": "UniformTag.policy_valid",
+    "prior": true
+  },
+  {
+    "module": "Exact",
+    "kind": "theorem",
+    "name": "UniformTag.off_event",
+    "prior": true
+  },
+  {
+    "module": "Exact",
+    "kind": "theorem",
+    "name": "UniformTag.poly_range",
+    "prior": true
+  },
+  {
+    "module": "Exact",
+    "kind": "theorem",
+    "name": "UniformTag.exact_upper",
+    "prior": true
+  },
+  {
+    "module": "Exact",
+    "kind": "theorem",
+    "name": "UniformTag.exact_lower",
+    "prior": true
+  },
+  {
+    "module": "Exact",
+    "kind": "theorem",
+    "name": "UniformTag.exact_minimax",
+    "prior": true
+  },
+  {
+    "module": "Exact",
+    "kind": "def",
+    "name": "UniformTag.risk",
+    "prior": true
+  },
+  {
+    "module": "Exact",
+    "kind": "def",
+    "name": "UniformTag.optimalRisk",
+    "prior": true
+  },
+  {
+    "module": "Exact",
+    "kind": "theorem",
+    "name": "UniformTag.risk_regret",
+    "prior": true
+  },
+  {
+    "module": "Exact",
+    "kind": "theorem",
+    "name": "UniformTag.oracle_attained",
+    "prior": true
+  },
+  {
+    "module": "Exact",
+    "kind": "theorem",
+    "name": "UniformTag.regret_nonneg",
+    "prior": true
+  },
+  {
+    "module": "Exact",
+    "kind": "theorem",
+    "name": "UniformTag.full_support_marked",
+    "prior": true
+  },
+  {
+    "module": "Coverage",
+    "kind": "theorem",
+    "name": "UniformTag.small_mark_no_flip",
+    "prior": true
+  },
+  {
+    "module": "Coverage",
+    "kind": "theorem",
+    "name": "UniformTag.risk_exact",
+    "prior": true
+  },
+  {
+    "module": "Coverage",
+    "kind": "theorem",
+    "name": "UniformTag.event_occurs",
+    "prior": true
+  },
+  {
+    "module": "Det",
+    "kind": "def",
+    "name": "UniformTag.inside",
+    "prior": true
+  },
+  {
+    "module": "Det",
+    "kind": "def",
+    "name": "UniformTag.det",
+    "prior": true
+  },
+  {
+    "module": "Det",
+    "kind": "theorem",
+    "name": "UniformTag.det_valid",
+    "prior": true
+  },
+  {
+    "module": "Det",
+    "kind": "theorem",
+    "name": "UniformTag.count_integer",
+    "prior": true
+  },
+  {
+    "module": "Det",
+    "kind": "theorem",
+    "name": "UniformTag.spec_cfac",
+    "prior": true
+  },
+  {
+    "module": "Det",
+    "kind": "theorem",
+    "name": "UniformTag.nom",
+    "prior": true
+  },
+  {
+    "module": "Det",
+    "kind": "theorem",
+    "name": "UniformTag.adverse",
+    "prior": true
+  },
+  {
+    "module": "Det",
+    "kind": "def",
+    "name": "UniformTag.present",
+    "prior": true
+  },
+  {
+    "module": "Det",
+    "kind": "theorem",
+    "name": "UniformTag.size3",
+    "prior": true
+  },
+  {
+    "module": "Det",
+    "kind": "theorem",
+    "name": "UniformTag.end0",
+    "prior": true
+  },
+  {
+    "module": "Det",
+    "kind": "theorem",
+    "name": "UniformTag.end1",
+    "prior": true
+  },
+  {
+    "module": "Det",
+    "kind": "theorem",
+    "name": "UniformTag.det_lower",
+    "prior": true
+  },
+  {
+    "module": "Det",
+    "kind": "def",
+    "name": "UniformTag.nine",
+    "prior": true
+  },
+  {
+    "module": "Det",
+    "kind": "theorem",
+    "name": "UniformTag.nine_count",
+    "prior": true
+  },
+  {
+    "module": "Det",
+    "kind": "theorem",
+    "name": "UniformTag.nine_sub",
+    "prior": true
+  },
+  {
+    "module": "Det",
+    "kind": "def",
+    "name": "UniformTag.take9",
+    "prior": true
+  },
+  {
+    "module": "Det",
+    "kind": "theorem",
+    "name": "UniformTag.accept_size",
+    "prior": true
+  },
+  {
+    "module": "Det",
+    "kind": "def",
+    "name": "UniformTag.policy9",
+    "prior": true
+  },
+  {
+    "module": "Det",
+    "kind": "theorem",
+    "name": "UniformTag.deterministic9",
+    "prior": true
+  },
+  {
+    "module": "Det",
+    "kind": "def",
+    "name": "UniformTag.poly",
+    "prior": true
+  },
+  {
+    "module": "Det",
+    "kind": "theorem",
+    "name": "UniformTag.regret9",
+    "prior": true
+  },
+  {
+    "module": "Det",
+    "kind": "theorem",
+    "name": "UniformTag.det_upper",
+    "prior": true
+  },
+  {
+    "module": "Det",
+    "kind": "theorem",
+    "name": "UniformTag.det_minimax",
+    "prior": true
+  },
+  {
+    "module": "Det",
+    "kind": "theorem",
+    "name": "UniformTag.det_optimizer_count",
+    "prior": true
+  },
+  {
+    "module": "CalLaw",
+    "kind": "abbrev",
+    "name": "CalLaw.C",
+    "prior": false
+  },
+  {
+    "module": "CalLaw",
+    "kind": "abbrev",
+    "name": "CalLaw.F",
+    "prior": false
+  },
+  {
+    "module": "CalLaw",
+    "kind": "def",
+    "name": "CalLaw.admissible",
+    "prior": false
+  },
+  {
+    "module": "CalLaw",
+    "kind": "def",
+    "name": "CalLaw.calE",
+    "prior": false
+  },
+  {
+    "module": "CalLaw",
+    "kind": "def",
+    "name": "CalLaw.jointP",
+    "prior": false
+  },
+  {
+    "module": "CalLaw",
+    "kind": "def",
+    "name": "CalLaw.jointQ",
+    "prior": false
+  },
+  {
+    "module": "CalLaw",
+    "kind": "def",
+    "name": "CalLaw.jreg",
+    "prior": false
+  },
+  {
+    "module": "CalLaw",
+    "kind": "def",
+    "name": "CalLaw.zeroW",
+    "prior": false
+  },
+  {
+    "module": "CalLaw",
+    "kind": "def",
+    "name": "CalLaw.u",
+    "prior": false
+  },
+  {
+    "module": "CalLaw",
+    "kind": "def",
+    "name": "CalLaw.q0",
+    "prior": false
+  },
+  {
+    "module": "CalLaw",
+    "kind": "def",
+    "name": "CalLaw.K",
+    "prior": false
+  },
+  {
+    "module": "CalLaw",
+    "kind": "theorem",
+    "name": "CalLaw.factor",
+    "prior": false
+  },
+  {
+    "module": "CalLaw",
+    "kind": "theorem",
+    "name": "CalLaw.base",
+    "prior": false
+  },
+  {
+    "module": "CalLaw",
+    "kind": "theorem",
+    "name": "CalLaw.numbers",
+    "prior": false
+  },
+  {
+    "module": "CalLaw",
+    "kind": "theorem",
+    "name": "CalLaw.balance",
+    "prior": false
+  },
+  {
+    "module": "CalLaw",
+    "kind": "theorem",
+    "name": "CalLaw.pos",
+    "prior": false
+  },
+  {
+    "module": "CalLaw",
+    "kind": "theorem",
+    "name": "CalLaw.oracle",
+    "prior": false
+  },
+  {
+    "module": "CalLaw",
+    "kind": "theorem",
+    "name": "CalLaw.end_zero",
+    "prior": false
+  },
+  {
+    "module": "CalLaw",
+    "kind": "theorem",
+    "name": "CalLaw.end_third",
+    "prior": false
+  },
+  {
+    "module": "CalLaw",
+    "kind": "theorem",
+    "name": "CalLaw.lower",
+    "prior": false
+  },
+  {
+    "module": "CalRule",
+    "kind": "def",
+    "name": "CalLaw.onE",
+    "prior": false
+  },
+  {
+    "module": "CalRule",
+    "kind": "def",
+    "name": "CalLaw.zeroBit",
+    "prior": false
+  },
+  {
+    "module": "CalRule",
+    "kind": "def",
+    "name": "CalLaw.rule",
+    "prior": false
+  },
+  {
+    "module": "CalRule",
+    "kind": "theorem",
+    "name": "CalLaw.onE_valid",
+    "prior": false
+  },
+  {
+    "module": "CalRule",
+    "kind": "theorem",
+    "name": "CalLaw.rule_valid",
+    "prior": false
+  },
+  {
+    "module": "CalRule",
+    "kind": "theorem",
+    "name": "CalLaw.const_reg",
+    "prior": false
+  },
+  {
+    "module": "CalRule",
+    "kind": "theorem",
+    "name": "CalLaw.mixture",
+    "prior": false
+  },
+  {
+    "module": "CalRule",
+    "kind": "theorem",
+    "name": "CalLaw.gap_c",
+    "prior": false
+  },
+  {
+    "module": "CalRule",
+    "kind": "theorem",
+    "name": "CalLaw.conditional_reg",
+    "prior": false
+  },
+  {
+    "module": "CalRule",
+    "kind": "def",
+    "name": "CalLaw.rate",
+    "prior": false
+  },
+  {
+    "module": "CalRule",
+    "kind": "theorem",
+    "name": "CalLaw.actual_reg",
+    "prior": false
+  },
+  {
+    "module": "CalBern0",
+    "kind": "theorem",
+    "name": "CalLaw.bern_0_0",
+    "prior": false
+  },
+  {
+    "module": "CalBern0",
+    "kind": "theorem",
+    "name": "CalLaw.bern_0_1",
+    "prior": false
+  },
+  {
+    "module": "CalBern1",
+    "kind": "theorem",
+    "name": "CalLaw.bern_1_0",
+    "prior": false
+  },
+  {
+    "module": "CalBern1",
+    "kind": "theorem",
+    "name": "CalLaw.bern_1_1",
+    "prior": false
+  },
+  {
+    "module": "CalBern2",
+    "kind": "theorem",
+    "name": "CalLaw.bern_2_0",
+    "prior": false
+  },
+  {
+    "module": "CalBern2",
+    "kind": "theorem",
+    "name": "CalLaw.bern_2_1",
+    "prior": false
+  },
+  {
+    "module": "CalBern3",
+    "kind": "theorem",
+    "name": "CalLaw.bern_3_0",
+    "prior": false
+  },
+  {
+    "module": "CalBern3",
+    "kind": "theorem",
+    "name": "CalLaw.bern_3_1",
+    "prior": false
+  },
+  {
+    "module": "CalBern4",
+    "kind": "theorem",
+    "name": "CalLaw.bern_4_0",
+    "prior": false
+  },
+  {
+    "module": "CalBern4",
+    "kind": "theorem",
+    "name": "CalLaw.bern_4_1",
+    "prior": false
+  },
+  {
+    "module": "CalBern5",
+    "kind": "theorem",
+    "name": "CalLaw.bern_5_0",
+    "prior": false
+  },
+  {
+    "module": "CalBern5",
+    "kind": "theorem",
+    "name": "CalLaw.bern_5_1",
+    "prior": false
+  },
+  {
+    "module": "CalBern6",
+    "kind": "theorem",
+    "name": "CalLaw.bern_6_0",
+    "prior": false
+  },
+  {
+    "module": "CalBern6",
+    "kind": "theorem",
+    "name": "CalLaw.bern_6_1",
+    "prior": false
+  },
+  {
+    "module": "CalBern7",
+    "kind": "theorem",
+    "name": "CalLaw.bern_7_0",
+    "prior": false
+  },
+  {
+    "module": "CalBern7",
+    "kind": "theorem",
+    "name": "CalLaw.bern_7_1",
+    "prior": false
+  },
+  {
+    "module": "CalExact",
+    "kind": "theorem",
+    "name": "CalLaw.certificates",
+    "prior": false
+  },
+  {
+    "module": "CalExact",
+    "kind": "theorem",
+    "name": "CalLaw.upper",
+    "prior": false
+  },
+  {
+    "module": "CalExact",
+    "kind": "theorem",
+    "name": "CalLaw.minimax",
+    "prior": false
+  },
+  {
+    "module": "CalExact",
+    "kind": "def",
+    "name": "CalLaw.err",
+    "prior": false
+  },
+  {
+    "module": "CalExact",
+    "kind": "theorem",
+    "name": "CalLaw.excess",
+    "prior": false
+  },
+  {
+    "module": "CalExact",
+    "kind": "theorem",
+    "name": "CalLaw.exact_error",
+    "prior": false
+  },
+  {
+    "module": "CalExact",
+    "kind": "theorem",
+    "name": "CalLaw.first_calibration",
+    "prior": false
+  },
+  {
+    "module": "CalBeyond",
+    "kind": "def",
+    "name": "CalLaw.lo",
+    "prior": false
+  },
+  {
+    "module": "CalBeyond",
+    "kind": "def",
+    "name": "CalLaw.aa",
+    "prior": false
+  },
+  {
+    "module": "CalBeyond",
+    "kind": "def",
+    "name": "CalLaw.bb",
+    "prior": false
+  },
+  {
+    "module": "CalBeyond",
+    "kind": "def",
+    "name": "CalLaw.zrat",
+    "prior": false
+  },
+  {
+    "module": "CalBeyond",
+    "kind": "theorem",
+    "name": "CalLaw.numeric",
+    "prior": false
+  },
+  {
+    "module": "CalBeyond",
+    "kind": "theorem",
+    "name": "CalLaw.low_atom",
+    "prior": false
+  },
+  {
+    "module": "CalBeyond",
+    "kind": "theorem",
+    "name": "CalLaw.base_pair",
+    "prior": false
+  },
+  {
+    "module": "CalBeyond",
+    "kind": "theorem",
+    "name": "CalLaw.pair",
+    "prior": false
+  },
+  {
+    "module": "CalBeyond",
+    "kind": "def",
+    "name": "CalLaw.twoBound",
+    "prior": false
+  },
+  {
+    "module": "CalBeyond",
+    "kind": "theorem",
+    "name": "CalLaw.all_lower",
+    "prior": false
+  },
+  {
+    "module": "CalBeyond",
+    "kind": "theorem",
+    "name": "CalLaw.reciprocal",
+    "prior": false
+  },
+  {
+    "module": "CalBeyond",
+    "kind": "theorem",
+    "name": "CalLaw.krecip",
+    "prior": false
+  },
+  {
+    "module": "CalBeyond",
+    "kind": "theorem",
+    "name": "CalLaw.strict_after_seven",
+    "prior": false
+  },
+  {
+    "module": "CalBeyond",
+    "kind": "theorem",
+    "name": "CalLaw.nonsharp",
+    "prior": false
+  }
+]

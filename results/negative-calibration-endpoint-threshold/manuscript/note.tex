@@ -1,0 +1,423 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm,top=22mm,bottom=24mm]{geometry}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When Two Endpoints Certify Minimax Regret},pdfauthor={Pu, Shi (project maintainer/editor)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\PrP}{\mathsf P}
+\newcommand{\PrQ}{\mathsf Q}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Bern}{\operatorname{Bern}}
+\newcommand{\TV}{\operatorname{TV}}
+\title{\Large\bfseries When Two Endpoints Certify Minimax Regret:\\[3pt]
+A Three-Observation Experiment with Negative Controls}
+\author{Pu, Shi\\[-1pt]\small Project maintainer/editor}
+\date{\small Project technical note, version 1.0 \quad 31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a specified finite statistical experiment with two four-category
+signal laws, a common unknown false-positive rate, three independent tagged
+target observations, and \(m\) independent known-negative controls. The
+full-record likelihood difference changes sign only on a twelve-word event.
+This reduces equal-prior excess classification risk to a weighted binary
+decision based on the controls. We prove that the endpoint lower bound
+\(13\cdot31(5/6)^m/[248832(13+31(5/6)^m)]\)
+equals the full-interval minimax TV-contrast regret exactly for \(m=0,\ldots,7\).
+For every integer \(m\ge8\), a second explicitly specified two-point
+certificate gives a strictly larger, rule-independent lower bound.
+The sharpness transition is a property of this particular experiment, not a
+general minimax principle. The calculation and both finite-sample guarantees
+are supported by Lean~4 kernel-checked proofs on the complete ordered
+observation space.
+\end{abstract}
+
+\section{Experiment and loss}
+Let \(i\in\{1,2,3,4\}\). The conditional signal category laws under the
+two hypotheses are
+\[
+ P=(27,9,9,3)/48,\qquad Q=(28,8,8,4)/48.
+\]
+Each of three target observations \(X_j=(F_j,I_j)\) is drawn independently:
+with probability \(1/3\) it comes from the signal, and otherwise from
+a background of uniform categories. A signal is always flagged
+(\(F_j=1\)); a background item is flagged with unknown probability
+\(p=\lambda/2\), independently of its category, where
+\(0\le\lambda\le1/3\) (so \(0\le p\le1/6\)).
+For \(H=P,Q\), the eight-cell law is therefore
+\begin{equation}
+ \pi_{H,p}(0,i)=\frac{1-p}{6},\qquad
+ \pi_{H,p}(1,i)=\frac{H_i}{3}+\frac{p}{6}.
+ \label{eq:law}
+\end{equation}
+An additional \(m\) observations are known to be from the background, with
+independent flags \(C_\ell\sim\Bern(p)\), independent also of the three
+target observations. Both hypotheses use the same \(p\). The full data
+are the ordered word \(w=(X_1,X_2,X_3)\) and the ordered calibration word
+\(c=(C_1,\ldots,C_m)\). The sample size three refers only to the target
+observations; the controls are additional data. When \(m=0\), there is
+one empty calibration word. No parameter may be inferred from a
+hypothesis-dependent control law.
+
+Write \(\PrP_p,\PrQ_p\) for the target-word laws, and
+\(h_p(c)=p^{|c|}(1-p)^{m-|c|}\) for the control law (with the usual empty
+product convention). A fixed randomized rule \(f(c,w)\in[0,1]\) is the
+conditional probability of deciding \(P\). With equal prior weights on
+\(P,Q\), its probability of error and its TV-contrast regret are
+\begin{align}
+ e_p(f)&=\frac{1-\left(\mathbb E_{h_p\PrP_p}f-
+                             \mathbb E_{h_p\PrQ_p}f\right)}2,\\
+ r_p(f)&=\TV(\PrP_p,\PrQ_p)-
+              \left(\mathbb E_{h_p\PrP_p}f-\mathbb E_{h_p\PrQ_p}f\right).
+ \label{eq:regret}
+\end{align}
+Here TV is half the sum of absolute probability differences.
+The oracle knowing \(p\) decides by the sign of the target likelihood
+difference; the controls supply no additional hypothesis information
+when \(p\) is known. Thus \(r_p(f)/2\) is the excess error relative to
+the oracle, not the total probability of error. Our concern is
+\begin{equation}
+ R_m=\inf_{0\le f\le1}\ \sup_{p\in[0,1/6]}r_p(f).
+ \label{eq:objective}
+\end{equation}
+The parameter is fixed but unknown, not drawn from a Bayesian prior.
+The rule may depend on all observed symbols and may randomize, but it
+cannot use the unknown \(p\).
+
+\section{Reduction from all ordered records}
+Put \(D=248832\) and
+\[
+ g(p)=576p^2+168p-13,\qquad a=1/6.
+\]
+Let \(E\) consist of words with all three flags positive, exactly two
+categories in \(\{2,3\}\), and one in category \(4\).
+It has \(3\cdot2^2=12\) ordered words.
+
+\begin{lemma}\label{lem:event}
+For every \(w\notin E\), the sign of
+\(\Delta_p(w)=\PrP_p(w)-\PrQ_p(w)\) can be chosen independently of \(p\)
+throughout \([0,a]\) (zeros are immaterial).
+Every word in \(E\) has difference \(g(p)/144^3\); the total event
+difference is \(g(p)/D\).
+\end{lemma}
+\begin{proof}
+Unflagged cells supply identical positive factors under the hypotheses.
+For flagged cells, set \(t=24p\in[0,4]\); the masses under \(P,Q\)
+are respectively \((27+t,9+t,9+t,3+t)/144\) and
+\((28+t,8+t,8+t,4+t)/144\).
+With \(j,k,l\) the flagged counts of category \(1\), categories \(2,3\),
+and category \(4\), the sign is that of
+\[
+ (27+t)^j(9+t)^k(3+t)^l-(28+t)^j(8+t)^k(4+t)^l.
+\]
+There are twenty possibilities with \(j+k+l\le3\).
+For completeness, Table~\ref{tab:sign} lists their coefficients, in
+ascending order, after cancellation of the leading power.
+Every polynomial has a fixed sign on \(0\le t\le4\) except the
+\((0,2,1)\) entry: in particular \(289-17t-t^2\ge205\).
+The exceptional polynomial is \(t^2+7t-13=g(p)\).
+The twelve equal-mass words give \(12/144^3=1/D\).
+\end{proof}
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+\toprule
+\((j,k,l)\)&Coefficients&\((j,k,l)\)&Coefficients\\
+\midrule
+\((0,0,0)\)&\(0\)&\((0,0,3)\)&\(-37,-21,-3\)\\
+\((0,0,1)\)&\(-1\)&\((0,1,2)\)&\(-47,-17,-1\)\\
+\((0,1,0)\)&\(1\)&\((0,2,1)\)&\(\mathbf{-13,7,1}\)\\
+\((1,0,0)\)&\(-1\)&\((0,3,0)\)&\(217,51,3\)\\
+\((0,0,2)\)&\(-7,-2\)&\((1,0,2)\)&\(-205,-69,-3\)\\
+\((0,1,1)\)&\(-5,0\)&\((1,1,1)\)&\(-167,-17,-1\)\\
+\((0,2,0)\)&\(17,2\)&\((1,2,0)\)&\(395,55,1\)\\
+\((1,0,1)\)&\(-31,-2\)&\((2,0,1)\)&\(-949,-117,-3\)\\
+\((1,1,0)\)&\(19,0\)&\((2,1,0)\)&\(289,-17,-1\)\\
+\((2,0,0)\)&\(-55,-2\)&\((3,0,0)\)&\(-2269,-165,-3\)\\
+\bottomrule
+\end{tabular}
+\caption{Polynomials for all flagged-count patterns. The bold entry alone changes sign. Unflagged observations have already been factored out.}
+\label{tab:sign}
+\end{table}
+
+Since \(\sum_w\Delta_p(w)=0\), the regret admits the exact additive form
+\begin{equation}
+ r_p(f)=\sum_c h_p(c)\sum_w
+       [\max(\Delta_p(w),0)-\Delta_p(w)f(c,w)].
+ \label{eq:decomp}
+\end{equation}
+Each summand is nonnegative. Off \(E\) one may choose a fixed likelihood-sign
+rule by Lemma~\ref{lem:event}, making those summands zero for all \(p\).
+On \(E\), set \(b_c=12^{-1}\sum_{w\in E}f(c,w)\) and
+\(q(p)=\sum_c h_p(c)b_c\). For arbitrary \(f\) the on-event contribution is
+\begin{equation}
+ \ell_p(q)=\frac{\max(g(p),0)-g(p)q(p)}{D}.
+ \label{eq:eventloss}
+\end{equation}
+In particular \(r_p(f)\ge\ell_p(q)\), with equality for the common
+off-event rule. This is an exact reduction, not a model fitted to a
+summary statistic or a selected subset of observed words. Every choice
+\(b_c\in[0,1]\) can be implemented by holding the decision probability
+constant across \(E\).
+
+\section{The endpoint certificate}
+For \(m\ge0\) define
+\[
+ u_m=(5/6)^m,\qquad
+ b_m^0=\frac{31u_m}{13+31u_m},\qquad
+ B_m=\frac{13}{D}b_m^0.
+\]
+
+\begin{theorem}\label{thm:endpoint}
+For each integer \(m\ge0\), every admissible rule satisfies
+\[
+ \max\{r_0(f),r_{1/6}(f)\}\ge B_m.
+\]
+For \(0\le m\le7\), \(R_m=B_m\), attained by the common off-event
+likelihood-sign rule and the following decision probabilities on \(E\):
+\[
+ f(c,w)=
+ \begin{cases}
+ b_m^0,&|c|=0,\\
+ 1,&|c|>0.
+ \end{cases}
+\]
+The minimax excess equal-prior error is \(B_m/2\).
+\end{theorem}
+\begin{proof}
+At \(p=0\) only the all-zero word \(0^m\) occurs. Its on-event average is
+\(b_{0^m}\). At \(p=1/6\) the all-zero word has mass \(u_m\); all
+other contributions in \eqref{eq:decomp} are nonnegative.
+Because \(g(0)=-13\) and \(g(1/6)=31\), we obtain
+\[
+ r_0(f)\ge\frac{13}{D}b_{0^m},\qquad
+ r_{1/6}(f)\ge\frac{31u_m}{D}(1-b_{0^m}).
+\]
+The maximum of these affine lower bounds is minimized when the two are
+equal, at \(b_{0^m}=b_m^0\). This argument applies even when the original
+rule is not symmetric.
+
+For the proposed rule, \(q(p)=1-(1-b_m^0)(1-p)^m\). Let \(p_0\) be the
+unique zero of \(g\) in the parameter interval. On \([0,p_0]\), the
+risk numerator is \((-g)q\). The factor \(-g\) is nonnegative,
+decreasing and concave, and \(q\) is nonnegative, nondecreasing and
+concave. The product has nonpositive second derivative; its right
+derivative at zero is
+\[
+ -168b_m^0+13m(1-b_m^0).
+\]
+This is nonpositive precisely when \(168\cdot31(5/6)^m\ge169m\).
+The inequality holds for \(m=0,\ldots,7\), since the left side decreases,
+the right side increases and direct rational comparison verifies it
+at \(m=7\). Thus the maximum on this negative interval is at zero.
+
+On \((p_0,1/6]\) the numerator is
+\((1-b_m^0)g(p)(1-p)^m\). The two real roots of \(g\) are
+\(p_0=(-7+\sqrt{101})/48\) and \(p_- =(-7-\sqrt{101})/48\).
+Consequently
+\[
+ \frac{(1-p)g'(p)}{g(p)}
+ =\frac{1-p}{p-p_0}+\frac{1-p}{p-p_-}
+ \ge \left.\frac{(1-p)g'(p)}{g(p)}\right|_{p=1/6}
+ =\frac{300}{31}.
+\]
+The inequality follows by differentiation of either fraction: each root
+is less than \(1\). The logarithmic derivative of \(g(p)(1-p)^m\) is
+therefore positive when \(m\le7\).
+This half of the risk is maximized at \(1/6\), with the same value
+as at zero. There is no contribution at \(p_0\).
+The equality and conversion to excess error follow.
+\end{proof}
+
+For orientation, Table~\ref{tab:values} gives representative values.
+They are the regret, not classification accuracy.
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Controls \(m\)&Zero-flag decision probability \(b_m^0\)&\(R_m\)\\
+\midrule
+0&\(31/44\)&\(403/10948608\)\\
+1&\(155/233\)&\(2015/(233\cdot248832)\)\\
+7&\(2421875/6061043\)&\(13b_7^0/248832\)\\
+\bottomrule
+\end{tabular}
+\caption{Exact minimax regret at three control sample sizes covered by Theorem~\ref{thm:endpoint}.}
+\label{tab:values}
+\end{table}
+
+\section{A strictly stronger certificate from eight controls onward}
+The preceding proof depends on the endpoint choice. Rather than infer
+strict failure from a particular candidate rule, we give a second lower
+bound for every randomized rule, including rules sensitive to word
+order. Set
+\[
+ s=\frac1{1000},\qquad
+ A=-\frac{g(s)}{D}=\frac{200491}{15625D},\qquad
+ H=\frac{31}{D},\qquad z=\frac{5/6}{999/1000}.
+\]
+In the original nuisance variable \(\lambda=2p\), the comparison pair
+is \(\lambda=1/500\) and \(\lambda=1/3\).
+
+\begin{theorem}\label{thm:strict}
+For all integers \(m\ge0\), define
+\(L_m=AH z^m/(A+Hz^m)\). Every admissible rule satisfies
+\[
+ \max\{r_s(f),r_{1/6}(f)\}\ge L_m.
+\]
+For each \(m\ge8\), \(L_m>B_m\), and consequently \(R_m\ge L_m>B_m\).
+\end{theorem}
+\begin{proof}
+Both control laws assign positive mass to every control word. For
+a flag count \(k=|c|\),
+\[
+ \frac{h_{1/6}(c)}{h_s(c)}
+ =\left(\frac{1/6}{s}\right)^k
+  \left(\frac{5/6}{1-s}\right)^{m-k}\ge z^m,
+\]
+since \(1/(6s)>z\).
+With \(x=\sum_c h_s(c)b_c\in[0,1]\), positivity in
+\eqref{eq:decomp} gives
+\[
+ r_s(f)\ge A x,\qquad
+ r_{1/6}(f)\ge H\sum_c h_{1/6}(c)(1-b_c)
+             \ge Hz^m(1-x).
+\]
+Minimizing the maximum over \(x\) yields \(L_m\); this lower bound is
+independent of the particular rule.
+
+The reciprocals of the two bounds satisfy
+\[
+ B_m^{-1}=\frac D{13}+\frac{1}{Hu_m},
+ \qquad
+ L_m^{-1}=\frac1A+\frac{(999/1000)^m}{Hu_m}.
+\]
+Thus strictness is equivalent to
+\begin{equation}
+ H u_m\left(\frac1A-\frac D{13}\right)
+       <1-(999/1000)^m.
+ \label{eq:strict}
+\end{equation}
+At \(m=8\), this is the exact rational inequality
+\[
+ 31(5/6)^8
+ \left(\frac{15625}{200491}-\frac1{13}\right)
+ < 1-(999/1000)^8 .
+\]
+It holds by positive-denominator integer comparison (the two sides are
+approximately \(0.00728600\) and \(0.00797206\)).
+The left side of \eqref{eq:strict} is positive and decreases with \(m\);
+the right side increases. Hence it holds for every integer \(m\ge8\).
+Since \(L_m\) is an explicit lower bound common to all rules, even
+an infimum over rules cannot remove this strict inequality.
+\end{proof}
+
+Theorems~\ref{thm:endpoint}--\ref{thm:strict} establish exactly when the
+original two endpoints certify the minimax value. They do not compute the
+minimax value or the optimal rule for \(m\ge8\). The improvement is a
+positive certificate gap at each fixed \(m\), not a claim of a positive
+gap bounded away from zero as \(m\) varies. In fact both explicit bounds
+tend to zero. There is no assertion here of an asymptotic minimax rate.
+
+\section{Verification and scope}
+The accompanying Lean sources use the full ordered target and calibration
+word types, with ordinary finite sums and products over real-valued mass
+functions. They independently establish the two main theorems without
+discretizing the nuisance interval or limiting the class of rules. The
+analytic proof of attainment uses derivatives; the formal proof instead
+uses exact polynomial identities with nonnegative coefficients in the
+Bernstein basis for each \(m=0,\ldots,7\). The strict bound is obtained via
+induction on the number of controls and exact rational comparison at
+\(m=8\). No floating-point computation is needed for either theorem.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.40\linewidth}>{\raggedright\arraybackslash}p{.53\linewidth}@{}}
+\toprule
+Statement&Lean declarations\\
+\midrule
+Ordered law and exceptional event&
+\texttt{M0031.joint}, \texttt{UniformTag.law\_entry},
+\texttt{UniformTag.full\_atom}, \texttt{UniformTag.size3},
+\texttt{UniformTag.off\_event}\\
+Regret decomposition and common oracle&
+\texttt{UniformTag.regret\_eq}, \texttt{CalLaw.factor},
+\texttt{CalLaw.conditional\_reg}, \texttt{CalLaw.oracle}\\
+All-rule endpoint lower bound&
+\texttt{CalLaw.lower}\\
+Finite exact value and excess error&
+\texttt{CalLaw.minimax}, \texttt{CalLaw.exact\_error}\\
+All-rule stronger lower bound and strictness&
+\texttt{CalLaw.all\_lower}, \texttt{CalLaw.strict\_after\_seven}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The source replay used Lean~4.36.0 and Mathlib commit
+\texttt{fc4f59e5} (full hash in the pinned manifest).
+The matching manifest
+and proof map give verification details and instructions for replay.
+The source contains no admitted results or project-specific axioms; the
+audit of its 214 named declarations reports only the standard Lean
+axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The declarations include supporting infrastructure, not 214 independent
+scientific results.
+
+\paragraph{Relation to prior work.}
+The use of randomization, weighted regret, and worst-case comparisons
+between two parameter values is classical.
+Stoye~\cite[Prop.~1]{Stoye} derives finite-sample minimax decision rules
+for treatment choice; Tetenov~\cite[\S4.1]{Tetenov} studies the binomial
+experiment and balancing worst-case type-I and type-II regret.
+Hirano and Porter~\cite{HiranoPorter} provide the corresponding
+asymptotic decision-theoretic context.
+The technical increment studied here is the concrete full
+three-target-word experiment with a separate negative-control
+calibration law, its polynomial loss, the exact 7/8 endpoint-sharpness
+threshold, and the explicit rule-independent certificate.
+A related project note concerns calibrated binary readout budgets in a
+different finite model~\cite{HardFlags}; the present theorem neither uses
+nor generalizes its identification threshold. No novelty or priority
+claim is made for the general minimax methods, nor is the absence of
+prior work on this example asserted.
+
+\paragraph{Limitations and contribution disclosure.}
+The model assumes the two specified categorical laws, independent
+sampling with signal fraction \(1/3\), signal flag sensitivity one,
+and a single common false-positive parameter. It is a mathematical
+experiment, not experimental evidence about a physical detector.
+It gives no M-theory or quantum-measurement result and does not address
+unknown sensitivity, arbitrary signal law or other target sample sizes.
+Pu, Shi provided technical integration direction as the project
+maintainer/editor. AI participated in and refined proposition
+construction, completed and integrated mathematical proofs, developed
+Lean~4 formalizations, and performed independent checks.
+This is a project technical note, not human peer review or institutional
+endorsement. Existing source rights and licenses are retained; no new
+reuse license is granted by implication.
+
+\begin{thebibliography}{9}
+\bibitem{Stoye} J.~Stoye, Minimax regret treatment choice with finite
+samples, \emph{Journal of Econometrics} \textbf{151} (2009), 70--81.
+\href{https://doi.org/10.1016/j.jeconom.2009.02.013}{doi:10.1016/j.jeconom.2009.02.013}.
+\bibitem{Tetenov} A.~Tetenov, Statistical treatment choice based on
+asymmetric minimax regret criteria, \emph{Journal of Econometrics}
+\textbf{166} (2012), 157--165.
+\href{https://doi.org/10.1016/j.jeconom.2011.06.013}{doi:10.1016/j.jeconom.2011.06.013}.
+\bibitem{HiranoPorter} K.~Hirano and J.~R.~Porter, Asymptotics for
+statistical treatment rules, \emph{Econometrica} \textbf{77} (2009),
+1683--1701. \href{https://doi.org/10.3982/ECTA6630}{doi:10.3982/ECTA6630}.
+\bibitem{HardFlags} Theoretical Physics project (Pu, Shi, maintainer/editor),
+\emph{A hard per-snapshot readout threshold for identifying finite
+common-shock hypergraphs}, technical note, v1.0 (2026).
+\href{https://github.com/positer/theoretical-physics/blob/main/results/hard-flag-threshold-common-shock/README.md}{Project archive};
+\href{https://doi.org/10.5281/zenodo.25755594}{doi:10.5281/zenodo.25755594}.
+\end{thebibliography}
+\end{document}
+

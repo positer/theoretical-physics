@@ -1,0 +1,27 @@
+UTC 2026-12-31T08:37:29Z
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+EXIT0 Product
+EXIT0 Actual
+EXIT0 Words
+EXIT0 Triple
+EXIT0 Oracle
+EXIT0 Small
+EXIT0 Exact
+EXIT0 Coverage
+EXIT0 Det
+EXIT0 CalLaw
+EXIT0 CalRule
+EXIT0 CalBern0
+EXIT0 CalBern1
+EXIT0 CalBern2
+EXIT0 CalBern3
+EXIT0 CalBern4
+EXIT0 CalBern5
+EXIT0 CalBern6
+EXIT0 CalBern7
+EXIT0 CalExact
+EXIT0 CalBeyond
+EXIT0 ProofAudit
+Total 214 new 68 new theorems 47 audited 214 allowed ['Classical.choice', 'Quot.sound', 'propext']
