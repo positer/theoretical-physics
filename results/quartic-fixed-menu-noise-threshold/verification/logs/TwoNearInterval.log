@@ -1,0 +1,211 @@
+TwoNearInterval.lean:38:28: warning: This simp argument is unused:
+  polynomialQ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, splitAt, yN, width, num, den, amp, z3, z4, zc, W, L, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:38:41: warning: This simp argument is unused:
+  splitAt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, polynomialQ, yN, width, num, den, amp, z3, z4, zc, W, L, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:38:94: warning: This simp argument is unused:
+  H
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, polynomialQ, splitAt, yN, width, num, den, amp, z3, z4, zc, W, L]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:63:28: warning: This simp argument is unused:
+  polynomialQ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, splitAt, yN, width, num, den, amp, z3, z4, zc, W, L, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:63:91: warning: This simp argument is unused:
+  L
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, polynomialQ, splitAt, yN, width, num, den, amp, z3, z4, zc, W, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:63:94: warning: This simp argument is unused:
+  H
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, polynomialQ, splitAt, yN, width, num, den, amp, z3, z4, zc, W, L]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:92:15: warning: This simp argument is unused:
+  polynomialP
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialQ, splitAt, yN, width, num, den, amp, z3, z4, zc, W, L, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:92:84: warning: This simp argument is unused:
+  zc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, polynomialQ, splitAt, yN, width, num, den, amp, z3, z4, W, L, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:92:91: warning: This simp argument is unused:
+  L
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, polynomialQ, splitAt, yN, width, num, den, amp, z3, z4, zc, W, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:92:94: warning: This simp argument is unused:
+  H
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, polynomialQ, splitAt, yN, width, num, den, amp, z3, z4, zc, W, L]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:108:15: warning: This simp argument is unused:
+  polynomialP
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialQ, splitAt, yN, width, num, den, amp, z3, z4, zc, W, L, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:108:28: warning: This simp argument is unused:
+  polynomialQ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, splitAt, yN, width, num, den, amp, z3, z4, zc, W, L, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:108:50: warning: This simp argument is unused:
+  yN
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, polynomialQ, splitAt, width, num, den, amp, z3, z4, zc, W, L, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:108:71: warning: This simp argument is unused:
+  amp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, polynomialQ, splitAt, yN, width, num, den, z3, z4, zc, W, L, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:108:76: warning: This simp argument is unused:
+  z3
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, polynomialQ, splitAt, yN, width, num, den, amp, z4, zc, W, L, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:108:80: warning: This simp argument is unused:
+  z4
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, polynomialQ, splitAt, yN, width, num, den, amp, z3, zc, W, L, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:108:84: warning: This simp argument is unused:
+  zc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, polynomialQ, splitAt, yN, width, num, den, amp, z3, z4, W, L, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:108:91: warning: This simp argument is unused:
+  L
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, polynomialQ, splitAt, yN, width, num, den, amp, z3, z4, zc, W, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:124:15: warning: This simp argument is unused:
+  polynomialP
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialQ, splitAt, yN, width, num, den, amp, z3, z4, zc, W, L, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:124:28: warning: This simp argument is unused:
+  polynomialQ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, splitAt, yN, width, num, den, amp, z3, z4, zc, W, L, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:124:41: warning: This simp argument is unused:
+  splitAt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, polynomialQ, yN, width, num, den, amp, z3, z4, zc, W, L, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:124:50: warning: This simp argument is unused:
+  yN
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, polynomialQ, splitAt, width, num, den, amp, z3, z4, zc, W, L, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:124:54: warning: This simp argument is unused:
+  width
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, polynomialQ, splitAt, yN, num, den, amp, z3, z4, zc, W, L, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:124:61: warning: This simp argument is unused:
+  num
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, polynomialQ, splitAt, yN, width, den, amp, z3, z4, zc, W, L, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:124:66: warning: This simp argument is unused:
+  den
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, polynomialQ, splitAt, yN, width, num, amp, z3, z4, zc, W, L, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:124:71: warning: This simp argument is unused:
+  amp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, polynomialQ, splitAt, yN, width, num, den, z3, z4, zc, W, L, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:124:84: warning: This simp argument is unused:
+  zc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, polynomialQ, splitAt, yN, width, num, den, amp, z3, z4, W, L, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:124:88: warning: This simp argument is unused:
+  W
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, polynomialQ, splitAt, yN, width, num, den, amp, z3, z4, zc, L, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:124:91: warning: This simp argument is unused:
+  L
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, polynomialQ, splitAt, yN, width, num, den, amp, z3, z4, zc, W, H]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TwoNearInterval.lean:124:94: warning: This simp argument is unused:
+  H
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [polynomialP, polynomialQ, splitAt, yN, width, num, den, amp, z3, z4, zc, W, L]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'SACQTwoRead.FiniteNoise.TwoNear.middleQ' depends on axioms: [propext, Classical.choice, Quot.sound]

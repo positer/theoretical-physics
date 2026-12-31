@@ -33,7 +33,7 @@ Fifth project technical note: [a hard per-snapshot readout threshold for finite 
 
 Sixth project technical note: [four Fourier-mode density jets on a marked flat torus](results/marked-torus-curvature-recovery/README.md). Exact finite-packet reconstruction, all-menu deletion witnesses, sharp calibrated linear inverse and square-root stability; 20 clean Lean modules, 100 theorem audits. Not general inverse geometry or finite-shot estimation.
 
-Seventh project technical note: [when one bounded quartic observation is as informative as all of them](results/quartic-fixed-menu-noise-threshold/README.md). Exact fixed-menu noise threshold and strict two-observation advantage below it; 34 clean independently replayed Lean modules. Not an exact low-noise two-observation risk or adaptive/stochastic result.
+Seventh project technical note: [when one bounded quartic observation is as informative as all of them](results/quartic-fixed-menu-noise-threshold/README.md). Version 1.1 retains the exact one-read threshold and strict two-read advantage, and proves an explicit exact fixed two-read window below the threshold; 40 clean independently replayed Lean units. Not a global sharp lower endpoint or an adaptive/stochastic result.
 
 Eighth project technical note: [when two endpoints certify minimax regret](results/negative-calibration-endpoint-threshold/README.md). Exact finite negative-control endpoint criterion with complete Lean verification; no claim of general minimax novelty.
 

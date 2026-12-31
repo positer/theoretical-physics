@@ -1,6 +1,8 @@
-# Proof coverage and independent replay
+# Proof coverage and independent replay — version 1.1
 
-The result is for the literal two-atom moment model, true degree-at-most-four polynomials bounded on all of [-1,1], fixed ordered menus, coordinatewise deterministic closed error intervals and unrestricted real decoders.
+This is an update of the same project technical note, version 1.0 [DOI 10.5281/zenodo.25824767](https://doi.org/10.5281/zenodo.25824767), [fixed Git source](https://github.com/positer/theoretical-physics/tree/9326f3168ec15346ba182fb98f5bb78b75c7497f/results/quartic-fixed-menu-noise-threshold), not a new result partition. The literal two-atom moment model, true degree-at-most-four polynomials bounded on all of [-1,1], fixed labeled menus, coordinatewise deterministic closed error intervals and unrestricted real decoders are unchanged.
+
+## Inherited coverage (version 1.0)
 
 | Manuscript assertion | Lean interface |
 | --- | --- |
@@ -11,24 +13,31 @@ The result is for the literal two-atom moment model, true degree-at-most-four po
 | Low-region strict improvement by two actual preselected legal probes, real decoder existence and strict total minimax improvement | `SACQTwoRead.FiniteNoise.Lower.strictInteriorChord`, `gains`, `fourStrict`, `twoGate`, `physicalStrict` (Neighborhood, ThreePositions, PhysicalPair), `belowCut`, `sharpLow` (ThresholdExact) |
 | Exact threshold classification for every ε≥0, including equality of one/two/all risks at zero and above threshold | `SACQTwoRead.FiniteNoise.Lower.exactPhaseDiagram` (ThresholdExact) |
 
-The main theorem uses an exact root of the switch polynomial and the separation curve (M); the displayed approximate epsilon threshold is numerical orientation, not a standalone machine-verified decimal enclosure. The formal result does **not** assign an exact low-branch two-probe risk or assert that it equals all-probe risk. No statement about adaptive or stochastic observation, real QWZ bands, or human peer review is made.
+The 34-module v1.0 proof closure is retained byte-identically. The derivative presentation of the sliding integral in the prose matches a Lean proof using actual rational secants and ordered tangent slopes.
 
-## Source integrity
+## Added coverage (version 1.1)
 
-All 34 Lean modules comprise the exact import closure of the central theorem. They are byte-for-byte the sources that were compiled in the original 37-module working build, of which three modules not imported by the theorem were excluded. The independent reviewer then rebuilt all **34** from a fresh source-only directory in the pinned environment, exit code zero for every module. The object hashes and log hashes are identical to the corresponding successful original builds. The final source/log mapping is in `closure.tsv` and `clean-receipt.tsv`, and actual replay stdout is in `replay.log`. No compiled object is bundled.
+The namespace abbreviated below by `TwoNear` is `SACQTwoRead.FiniteNoise.TwoNear`.
 
-All 19 modules inherited from the previous public single-read [version](https://github.com/positer/theoretical-physics/tree/dbaeba35a31c2f69c1eecb28d8c1636d2a844389/results/quartic-two-atom-optimal-recovery) are byte-identical to their fixed Git blobs. The additional modules are also fixed by their hashes. The central `exactPhaseDiagram` theorem and `belowCut`, `sharpLow`, `thresholdToInfinity` report only Lean's standard `propext`, `Classical.choice`, and `Quot.sound`; see `main-axioms.txt`. No custom axioms or proof placeholders are used. Verification checks the precise statements, not bibliographic priority or hardware realization.
+| Manuscript assertion | Lean file / theorem(s) |
+| --- | --- |
+| Exact physical parameters, width, noise, explicit split; rational closed-interval positivity (the five table entries) | TwoNearInterval: `TwoNear.width`, `s`, `eps`, `splitAt`, `polynomialP`, `polynomialQ`, `leftSlope`, `middleP`, `middleQ`, `splitRoom`, `monoZ` |
+| Weak endpoint gate in both regions and actual strict separation for every wider chord; existence of decoder | TwoNearGate: `TwoNear.twoGateClosed` |
+| Valid positive calibration, cubic and quartic gap identities, actual physical pair attaining the radius | TwoNearDesign: `TwoNear.basicBounds`, `calibration`, `gapPidentity`, `gapQidentity`, `budget`, `leftMiddle`, `middleQuartic`, `actuallyFeasible` |
+| Cubic is the true Chebyshev polynomial, all menus have a common-record lower bound; exact radius for specified menu, all probes and infimum over fixed two reads | TwoNearExact: `TwoNear.firstRead`, `allMenusLower`, `exactPhysical` |
+| Continuous strictly decreasing noise index, unique parameter in the entire closed window and exact rational simplified noise formula | TwoNearExact: `TwoNear.epsFormula`, `hdenBounds`, `epsDecreases`, `epsContinuous`, `noiseIndexed` |
+| New window overlaps old cutoff strictly, exact two-read value strictly better than one for the specified closed/open interval, equality to all for every noise at least the exact lower endpoint; both numeric endpoint brackets | TwoNearPhase: `TwoNear.overlap`, `exactNewWindow`, `endpointBrackets` |
 
-## Clean rebuild
+The prose in Section 6 now uses the actual explicit start-coordinate split `(377+113*v)/1000` and the rational Bernstein positivity certificate implemented by Lean. It does not require the earlier author's separate proof by the exact crossing of the two probe slopes. The split is a sufficient, independently certified location, not an identity for the exact crossover. The original cutoff εc is still defined algebraically by the unique switch root and M; its extra decimal digits come from the retained separate rational arithmetic. New window endpoints are directly kernel checked by `endpointBrackets`, but the exact theorem uses `eps (6/25)`, not a rounded decimal.
 
-Use a Linux/macOS-compatible shell, Git, Python 3, Lean 4.36.0 (commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9), and the supplied version-locked external Mathlib 4 checkout, commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842. The manifest records the eight external dependencies. This is not a standalone Lake manifest.
+## Source integrity and verification boundary
 
-```sh
-git clone https://github.com/leanprover-community/mathlib4.git mathlib4
-git -C mathlib4 checkout --detach fc4f59e577feb1a4956671bc04ac18aaaf8cd842
-(cd mathlib4 && lake exe cache get)
-bash verification/replay.sh /absolute/path/to/mathlib4
-sha256sum -c verification/SHA256SUMS
-```
+The proof closure of the two central mathematical statements is 39 modules (34 retained + 5 new); `TwoNearAudit.lean` is an additional signature/axiom audit, so the complete replay target contains 40 source modules. The originating cloud run compiled 43 units successfully (37 existing, 5 new mathematical modules, 1 new audit; three existing off-closure working modules are not required by the supplied results). Thirty-six new named mathematical declarations were audited. All 40 units were independently rebuilt from a fresh source-only directory in the pinned cloud environment, with exit zero for every module and byte-identical logs; see `v1.1-review-receipt.tsv`. The 34-module v1.0 closure is unchanged; its historical receipts remain available. All retained source bytes and audited new signatures are covered by the verification manifests and independent publication review. Lean 4.36.0 release commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9; Mathlib commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842; pinned external dependency manifest. The central old and new theorems use only propext, Classical.choice and Quot.sound. Neither machine verification nor independent AI checking constitutes human peer review or priority evidence.
 
-Run the final two commands from the result partition. The external Mathlib cache is not shipped. The replay copies exactly the 34 source files into a freshly created directory, checks the external version/manifest and prints the resulting logs and final axiom audit. No old `.olean` files are relied upon.
+The proof says nothing about arbitrary noise models, adaptive protocols, a sharp global left edge of two-read sufficiency, or a physical continuum/lattice-band measurement. For 0<ε<eps(6/25), the former strict advantage over one read remains established but exact R2 is not determined by the revision. No QWZ paper, code, or unrelated project claims are included.
+
+## Rebuild
+
+Use a Linux/macOS-compatible shell, Git, Python 3, Lean 4.36.0, a clean checkout of Mathlib at the pinned commit, and the eight locked dependencies. Prepare Mathlib caches in the normal way, then run `bash verification/replay.sh /absolute/path/to/mathlib4` from this partition. The script builds from a fresh source-only directory and checks the audited axioms. The mathematical source dependency closure includes the preceding single-read note (DOI 10.5281/zenodo.25751163; [fixed public source](https://github.com/positer/theoretical-physics/tree/dbaeba35a31c2f69c1eecb28d8c1636d2a844389/results/quartic-two-atom-optimal-recovery)). No dependencies or compiled object caches are redistributed.
+
+Rights and attribution: see unchanged per-file rights in NOTICE.md. Shi Pu (project maintainer/editor) provided technical integration direction. AI participated in refining the propositions, integrating proof details, preparing text and Lean formalization, and separate review. Classical Markov/Gusev/Shadrin support results and general common-data methods are attributed as prior work.
