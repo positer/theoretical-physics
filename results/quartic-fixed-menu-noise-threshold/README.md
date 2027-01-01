@@ -19,6 +19,7 @@ Version 1.0 established a precise noise threshold εc≈0.667417082034169: for 0
 - [v1.4 proof map](verification/v1.4-proof-map.md) · [formal checkpoint](verification/v1.4-formal-checkpoint.zip) · [rational certificate](verification/v1.4-certificate/certificate.py).
 
 - [v1.3 proof and source trace](verification/v1.3-proof-map.md) · [self-contained replay bundle](verification/v1.3-formal-checkpoint.zip).
+- Current v1.4 archive: [DOI 10.5281/zenodo.25859856](https://doi.org/10.5281/zenodo.25859856), [all versions](https://doi.org/10.5281/zenodo.25824766), [fixed source](https://github.com/positer/theoretical-physics/tree/834af4ba2495b920205eec3cec840145444d4a27/results/quartic-fixed-menu-noise-threshold).
 - Previous v1.3 archive: [DOI 10.5281/zenodo.25857824](https://doi.org/10.5281/zenodo.25857824), [all versions](https://doi.org/10.5281/zenodo.25824766), [fixed Git source](https://github.com/positer/theoretical-physics/tree/b0c565ac341971fa1dfdb0b934a7ba0affa3b8d8/results/quartic-fixed-menu-noise-threshold).
 - Previous v1.2: [DOI 10.5281/zenodo.25837827](https://doi.org/10.5281/zenodo.25837827), [fixed predecessor](https://github.com/positer/theoretical-physics/tree/ddfc0407d01e72070eb51f9aa3c010288c28dbc2/results/quartic-fixed-menu-noise-threshold).
 - [Manuscript](manuscript/note.pdf) · [TeX](manuscript/note.tex).
