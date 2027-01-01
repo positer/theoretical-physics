@@ -1,0 +1,13 @@
+{
+  "all_source_spelled_named_decls": 446,
+  "all_theorems": 240,
+  "new_source_spelled_named_decls": 87,
+  "new_theorems": 37,
+  "printed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "exit": 0,
+  "notes": "All source-spelled named definitions, theorems, structures, abbreviations and inductives; auto-generated constructor families not counted. Independent extra audit, not a 49th authored module."
+}

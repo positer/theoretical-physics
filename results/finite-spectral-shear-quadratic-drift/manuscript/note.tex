@@ -7,12 +7,12 @@
 \usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
 \usepackage{fancyhdr}
 \pagestyle{fancy}
-\fancyhf{}\lhead{\small Finite spectral shear}\rhead{\small Technical note \textbullet\ v1.1}
+\fancyhf{}\lhead{\small Finite spectral shear}\rhead{\small Technical note \textbullet\ v1.2}
 \cfoot{\thepage}
 \setlength{\headheight}{14pt}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt}
-\newcommand{\cis}[1]{\exp(\mathrm{i}#1)}
+\setlength{\parskip}{2pt}
+\newcommand{\cis}[1]{\exp\!\left(\mathrm{i}\left[#1\right]\right)}
 \newcommand{\argp}{\operatorname{Arg}}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
@@ -21,11 +21,11 @@
 \newcommand{\abs}[1]{\left|#1\right|}
 \title{\bf Five-frame recovery of a marked finite spectral shear\\under quadratic receiver drift}
 \author{Pu, Shi (project maintainer and editor)}
-\date{31 December 2026 \quad Version 1.1}
+\date{1 January 2027 \quad Version 1.2}
 \begin{document}
 \maketitle
 \begin{abstract}
-A finite complex Fourier measurement of a marked quadratic spectral law can carry both a symmetric metric matrix and a shear vector. We give a five-frame recovery protocol with integer boosts and unknown quadratic receiver origins. Two overlapping phase contrasts eliminate the nuisance exactly, and reuse of the same observations improves a sufficient deterministic branch-selection bound. We establish explicit error control up to the inverse of the recovered matrix, an exact scalar alias class on the stated time grid, and a genuine finite-state ambiguity at fewer zero-start frames. A second five-frame schedule improves the small-noise resolution but loses stability at a lower noise threshold. We prove the switch for a reduced circle-valued phase model and transfer the upper bounds to the finite device. An affine three-frame protocol is also included. The mathematical endpoints are covered by companion Lean~4 modules. The result is a conditional finite-model technical note, not a continuum connection-Laplacian theorem, new drift-filter method, laboratory demonstration, or priority claim.
+A finite complex Fourier measurement of a marked quadratic spectral law can carry both a symmetric metric matrix and a shear vector. We give a five-frame recovery protocol with integer boosts and unknown quadratic receiver origins. Two overlapping phase contrasts eliminate the nuisance exactly, and reuse of the same observations improves a sufficient deterministic branch-selection bound. We establish explicit error control up to the inverse of the recovered matrix, an exact scalar alias class on the stated time grid, and a genuine finite-state ambiguity at fewer zero-start frames. A second five-frame schedule improves the small-noise resolution but loses stability at a lower noise threshold. We prove the switch for a reduced circle-valued phase model and transfer the upper bounds to the finite device. Version 1.2 also proves equality of the two experiments' worst-case risks for one marked circle-valued scalar and the stated unknown-gain model, by constructing a six-mode family with one fixed source and readout matrix and an observation map realizing every reduced record. An affine three-frame protocol is also included. The mathematical endpoints are covered by companion Lean~4 modules. The result is a conditional finite-model technical note, not a continuum connection-Laplacian theorem, new drift-filter method, laboratory demonstration, or priority claim.
 \end{abstract}
 
 \section{Finite spectral device and observations}
@@ -115,7 +115,7 @@ The smaller-frequency contrast sets the branch of the larger-frequency contrast.
   0\le\eta<v,\qquad |Z_{ij}|\ge v,\quad |Y_{ij}-Z_{ij}|\le\eta,
   \qquad \alpha=\arcsin(\eta/v).
 \]
-Every \(Y_{ij}\) is nonzero. The error disk for \(Y/Z\) is centered at \(1\) with radius \(\le\eta/v<1\); its tangent half-angle is at most \(\alpha\). This gives a positive magnitude multiplier and a phase error in \([-\alpha,\alpha]\) for each coefficient, without an independent noise assumption. The observed normalized ratios \(\widehat R_j\) are therefore \(R_j e^{\mathrm{i}e_j}\), with real lifts \(|e_j|\le2\alpha\).
+Every such requested, visible \(Y_{ij}\) is nonzero. The error disk for \(Y/Z\) is centered at \(1\) with radius \(\le\eta/v<1\); its tangent half-angle is at most \(\alpha\). This gives a positive magnitude multiplier and a phase error in \([-\alpha,\alpha]\) for each coefficient, without an independent noise assumption. The observed normalized ratios \(\widehat R_j\) are therefore \(R_j e^{\mathrm{i}e_j}\), with real lifts \(|e_j|\le2\alpha\).
 
 Let \(f=-e_0+3e_1-3e_2+e_3\) and \(c=-e_1+3e_2-3e_3+e_4\). These symbols are scalar error contrasts, not boost variables. Both obey \(|f|,|c|\le16\alpha\). The same ratios occur in both windows, and
 \[
@@ -228,10 +228,9 @@ The finite device gives five unit complex observations
 where $P$ is a real quadratic of degree at most two. For \emph{lower} bounds we
 regard precisely these five numbers as the data, let $P$ vary freely, allow
 every $e\in[-\rho,\rho]^5$, and measure error on the circle
-$\R/(\pi\Z)$ by shortest-arc distance. The risk is the smallest uniform
-bound attained by a deterministic estimator under these assumptions. The
+$\R/(\pi\Z)$ by shortest-arc distance. The risk is the infimum of the uniform bounds achievable by deterministic estimators under these assumptions; the infimum is attained in the small-noise ranges stated below. The
 physical upper bounds need only the error bound, not independent noise.
-No minimax lower bound for joint processing of all raw images is implied.
+This reduced-model argument alone implies no minimax lower bound for processing the full coefficient record; Section~\ref{sec:fullrisk} supplies the additional physical realization for one scalar.
 
 Use the third-difference rows $w=(-1,3,-3,1,0)$ and
 $w'=(0,-1,3,-3,1)$ and write $W=(w;w')$. The sign at $j=0$ does not matter;
@@ -309,17 +308,212 @@ The same raw samples are reused. The factor $2/3$ comparing B with A
 below the first threshold refers to their sharp ratio-model constants;
 it is not a measured improvement in any particular device.
 
-\section{Verified scope and relationship to preceding work}
-The companion source contains the finite sums and PSD state type, together with the complete algebraic and analytic inversions just used. The source bundle is pinned to Lean~4.36.0 and Mathlib commit \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. The version 1.0 dependency chain contains 27 compilation units including the audit, seven new substantive modules and 54 new kernel-checked named theorems; their queried transitive axioms are among \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. In v1.1 the new \texttt{SwitchLC} modules cover the exact reduced-data radii, the second code's ambiguity lower bound, the full-period schedule switch and the transfer from actual noisy finite-device coefficients to the inverse shear estimate. The separate proof map identifies the declarations for each claim, including the inherited dependency chain. The note's mathematical proofs specify their scope independently of the compiler. Compilation is not a physical experiment or a result of peer review.
+\newpage
+\section{Exact reduction of the full coefficient record}
+\label{sec:fullrisk}
+The preceding schedule comparison was proved in the five-phase model.
+We now remove that restriction on the estimator for one scalar target. The
+stronger statement is not that the phases contain all information about
+the device. Rather, for the prescribed nuisance class, retaining the full
+complex coefficient record cannot improve the uniform worst-case guarantee
+for this target.
 
-Classical polynomial-drift cancellation in switching measurements is treated by Swanson and Schlamminger~\cite{swanson}; polynomial phase identifiability and aliasing by McKilliam and Clarkson~\cite{mc}; and coarse-to-fine temporal phase unwrapping has longstanding predecessors~\cite{phase}. The specific contribution examined here is the combination of a signed finite spectral read with specified receiver drifts, a deterministic overlapping-contrast branch bound and a full finite-device ambiguity, all under explicit hypotheses. It is not a claim to invent switching, finite differences, phase unwrapping, or an original general recovery theorem. The polynomial-phase least-squares and integer-lattice treatment in~\cite{lsu} provides a direct methodological precedent; its stochastic estimation model and objective differ from the finite closed-error-ball schedule comparison here. Related torus spectral geometry is discussed in~\cite{lin}, but its operator setting is not inferred here.
+\textbf{Two experiments.}
+Fix a positive integer \(b\), \(T>0\), \(k=1\), a five-frame binary sign schedule \(p\),
+and \(0\leq\eta<v\). Put \(\alpha=\arcsin(\eta/v)\),
+\(\rho_0=2\alpha\), \(d_j^*=jp_j\). With the same common-source observation
+law \eqref{eq:measurement}, let the target be
+\[
+ x=2Tb\,e_2^T(Ge_1-Gh)\quad\bmod\pi .
+\]
+The full experiment ranges over the admissible finite devices with
+\(G\) positive definite and \(J=3\). It returns all spatial
+\(m\in\Z^2\) and each of the three angular DFT classes
+\(\ell\in\{-1,0,1\}\), on each of the three channels and each frame.
+For brevity the proof uses the finite support of one common-source
+example; coefficients outside its support differences vanish.
+All gains are nonzero, and at the four specified bright bands the
+relative gain phases of Section~3 admit quadratic lifts. There is no
+further absolute-gain calibration or cross-coefficient gain constraint.
+Spatial and angular origins are quadratic as there.
+The four \((m,\ell)=(e_1,\pm1),(e_2,\pm1)\) satisfy \eqref{eq:narrow}, have nonzero selected baselines and satisfy
+the visibility floor on every channel at every frame; the conjugate modes need not be assumed visible for
+the upper bound. Every returned coefficient has a closed absolute
+complex error disk of radius \(\eta\).
+
+The reduced experiment returns five unit complex numbers
+\[
+ z_j=\cis{P(j)-d_j^*x+e_j},\qquad
+ \deg P\leq 2,\qquad |e_j|\leq\rho_0 .
+\]
+Here \(x\) ranges over the circle \(\R/\pi\Z\), and we use a real
+representative in the exponent. Changing the representative by \(\pi\)
+can be absorbed by adding \(j\pi\) to \(P\), because \(d_j^*-j\) is even.
+In both experiments an estimator is a deterministic function of the
+returned data, and loss is shortest-arc distance on this circle.
+
+\textbf{Theorem (full-record risk).}
+For every such schedule and every allowed \(\eta/v\), the full and reduced
+experiments admit exactly the same uniform loss bounds: for any real
+\(r\geq0\) there exists a deterministic estimator with error at most \(r\)
+in every full world if and only if such an estimator exists for every
+reduced world. Consequently their infimal worst-case risks agree, with
+no need to assume either infimum is attained. The proof actually works
+even after disclosing and fixing the support, density matrix, angular
+matrix, spectral offsets and diagonal entries of \(G\) in the example
+below, while the off-diagonal target and nuisance parameters still vary.
+It does not assert equality of risks for every individual device, or
+for a calibrated known \(G\) or receiver.
+
+\textit{Forward map.}
+Given a full record \(Y\), take the normalized same-frame ratio
+\(Y_{2j}(e_1,1)/Y_{0j}(e_1,1)\). Both denominator and numerator are
+nonzero by the floor and the error disk. The phase of the ratio from the
+true coefficients is \(P(j)-d_j^*x\), by \eqref{eq:factor}, while the
+phase errors in the two raw coefficients each lie in
+\([-\alpha,\alpha]\) by the disk argument of Section~3. Their difference
+has magnitude at most \(\rho_0\). Thus this map from full to reduced
+data preserves the target and takes every full realization to an admissible
+reduced realization. The same reference coefficient is used once;
+two separately drawn reference noises are not needed.
+
+\textit{Reverse map: a common state and a genuine finite DFT.}
+Let \(S=\{0,1\}\times\{0,e_1,e_2\}\), \(n(a)=a\), and \(W\) be
+the all-ones angular matrix. Use \(r(a)=0,\ h=0,\ J=3\).
+Let \(A_S\) be the undirected adjacency matrix with one edge from
+\((a,e_\nu)\) to \((1-a,0)\) for \(a=0,1\) and \(\nu=1,2\).
+Set
+\[
+       \beta=\tfrac1{12},\qquad
+       \rho_S=I_6/6+\beta A_S .
+\]
+This matrix is real symmetric, has trace one, and is PSD:
+for any complex vector its quadratic form is at least
+\(\sum_{s\in S}(1/6-\beta\deg(s))|v_s|^2\geq0\),
+using \(2|\bar v_s v_t|\leq |v_s|^2+|v_t|^2\) on each edge and
+\(\deg(s)\leq2\). Thus \(\rho_S,W,S\) are fixed simultaneously across
+all worlds, angles, modes and frames. They are not fitted to \(z\).
+
+Write \(z\) in terms of \emph{any} compatible \((x,P,e)\), taking its
+representative \(x\in[-\pi/2,\pi/2)\).
+Choose a constant \(a_*> \pi/(4Tb)\) once and for all (for example \(a_*=\pi/(4Tb)+1\)) and set
+\[
+       G(x)=
+       \begin{pmatrix}a_*&x/(2Tb)\\ x/(2Tb)&a_*\end{pmatrix}.
+\]
+This is positive definite for every allowed \(x\), with a uniform
+positive eigenvalue lower bound. Its spectral law \eqref{eq:law}
+has unboosted differences \(a_*\) for all four positive spatial bright
+sidebands; the unboosted carrier therefore does not depend on \(x\).
+Each such \((m,\ell)\) selects precisely one oriented edge of weight
+\(\beta\). The negative spatial sidebands are their conjugates;
+\((m,\ell)=(0,0)\) has baseline one, and all the remaining coefficients
+vanish. In particular, \(J=3\) exactly separates the angular frequencies
+\(0,\pm1\): this calculation uses the actual finite angular sum, not
+independent fitted values for the unboosted baselines.
+
+\newpage
+Use \(d_0(j)=0,\ d_1(j)=P(j)e_2,\ d_2(j)=P(j)e_1\) for the three
+spatial origins and set all angular origins to zero. These are common
+quadratic hardware origins, used for every mode on that hardware.
+On positive spatial frequencies \(m=e_1,e_2\) use the same gain on
+all three channels and all three angular classes,
+\[
+   g_{ij}(m,\ell)=(v/\beta)\cis{e_j/2};
+\]
+on \(m=-e_1,-e_2\) use its conjugate, and on all remaining spatial
+frequencies use unity (including DC). They are all nonzero and all within the permitted
+relative gain law (indeed relative gains equal one). As in a nuisance
+minimax proof, these are possible fixed parameters of each world, not
+parameters a measurement apparatus must choose after seeing noise.
+For positive spatial bright \(m\) define the active-channel indicator
+\(L_{im}=1\) when \((i,m)=(2,e_1)\) or \((1,e_2)\) and zero otherwise.
+Let
+\[
+ C_{ijm}=\exp\{-\mathrm{i} jT a_*
+              -\mathrm{i}2Tb\,d_j^*a_*\, e_i^Tm\}.
+\]
+The true measurement from \eqref{eq:law}--\eqref{eq:factor} now equals
+\[
+ Z_{ij}(m,\ell)=v C_{ijm}\cis{e_j/2}
+                   \cis{L_{im}(P(j)-d_j^*x)}
+ \quad (m=e_1,e_2,\ \ell=\pm1).
+\]
+In particular it has precisely the required brightness \(v\).
+
+Define a full measured record \(Y(z)\) from the \emph{data} \(z\)
+alone, without its representation:
+\begin{equation}
+ Y_{ij}(m,\ell;z)=v\cos\alpha\, C_{ijm}
+       \begin{cases}z_j,&L_{im}=1,\\ 1,&L_{im}=0,\end{cases}
+ \quad (m=e_1,e_2,\ \ell=\pm1).
+ \label{eq:universal-lift}
+\end{equation}
+Set the negative bright records to the corresponding conjugates,
+DC to one, and all remaining records to zero. The carrier is known
+in this fixed example and is independent of the hidden \(x,P,e\);
+therefore \eqref{eq:universal-lift} returns the same complete data for
+every representation of \(z\). For an inactive channel the complex
+phase deviation is \(e_j/2\); for an active channel it is \(-e_j/2\).
+Because \(|e_j|/2\leq\alpha<\pi/2\), on each bright sideband
+\[
+ \begin{split}
+  \frac{|Y_{ij}-Z_{ij}|^2}{v^2}
+   &=1+\cos^2\alpha-2\cos\alpha\cos(e_j/2)\\
+   &\leq 1-\cos^2\alpha=\sin^2\alpha .
+ \end{split}
+\]
+Hence all closed raw disks hold simultaneously, including the single
+shared reference. The negative-frequency and zero records have the
+same bound automatically. The physical state, mask and unboosted
+carrier are common; no cross-frame independence or independent
+relative-phase realization has been assumed.
+
+\textit{Conclusion.}
+If an estimator of reduced observations achieves bound \(r\),
+compose it with the forward map to obtain a full estimator. Conversely,
+compose a full estimator with \eqref{eq:universal-lift}; for every reduced
+world the resulting record is physically admissible by the construction,
+so the same bound holds for this reduced estimator. This proves the
+equivalence of attainable bounds without replacing the circle loss by
+a linear diameter or assuming small errors.
+
+\textbf{Corollary (full-record schedule comparison).}
+For the single scalar and stated experiment the exact risks of
+Section~\ref{sec:switch} now apply also to all the complex data:
+\[
+ \begin{array}{c|c|c}
+   \text{schedule}&\text{exact risk}&\text{range}\\ \hline
+   \mathrm{A}&9\rho_0/8&0\leq\rho_0<\pi/18\\
+   \mathrm{B}&3\rho_0/4&0\leq\rho_0<\pi/30
+ \end{array}
+\]
+At and above \(\rho_0=\pi/30\), B has risk at least \(\pi/5\).
+No exact risk is inferred at the excluded endpoints except the
+stated lower bound for B. The small-error two-world examples and
+the boundary ambiguity in Section~\ref{sec:switch} yield complete
+coefficient-record examples by applying \eqref{eq:universal-lift} to
+their common five-phase data. This result is for the full circle and
+one marked scalar: the simultaneous matrix and shear upper bounds
+remain sufficient bounds, not sharp joint minimax guarantees.
+Fixing an independently calibrated absolute reference phase, or
+constraining a common unknown gain phase via an additional calibrated
+DC coefficient, may invalidate the reverse construction; the new
+risk is not determined here. Neither pre-DFT imaging noise nor
+randomized or statistical efficiency is claimed.
+
+\section{Verified scope and relationship to preceding work}
+The companion source contains the finite sums and PSD state type, together with the complete algebraic and analytic inversions just used. The source bundle is pinned to Lean~4.36.0 and Mathlib commit \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. The version 1.0 dependency chain contains 27 compilation units including the audit, seven new substantive modules and 54 new kernel-checked named theorems; their queried transitive axioms are among \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. In v1.1 the new \texttt{SwitchLC} modules cover the exact reduced-data radii, the second code's ambiguity lower bound, the full-period schedule switch and the transfer from actual noisy finite-device coefficients to the inverse shear estimate. The separate proof map identifies the declarations for each claim, including the inherited dependency chain. In v1.2 the additional \texttt{RawRisk} chain covers the complex error-disk realization, six-state PSD source, exact post-DFT values on all integer spatial frequencies and all three angular classes, the two maps and equality of attainable bounds. In particular \texttt{RawSection.exact\_full\_iff} is the equivalence theorem for the full class. The restriction to the disclosed, fixed source follows from the same constructive witness; no separate theorem for a fixed known metric is claimed. The note's mathematical proofs specify their scope independently of the compiler. Compilation is not a physical experiment or a result of peer review.
+
+Classical polynomial-drift cancellation in switching measurements is treated by Swanson and Schlamminger~\cite{swanson}; polynomial phase identifiability and aliasing by McKilliam and Clarkson~\cite{mc}; and coarse-to-fine temporal phase unwrapping has longstanding predecessors~\cite{phase}. The specific contribution examined here is the combination of a signed finite spectral read with specified receiver drifts, a deterministic overlapping-contrast branch bound and a full finite-device ambiguity, all under explicit hypotheses. It is not a claim to invent switching, finite differences, phase unwrapping, or an original general recovery theorem. The polynomial-phase least-squares and integer-lattice treatment in~\cite{lsu} provides a direct methodological precedent; its stochastic estimation model and objective differ from the finite closed-error-ball schedule comparison here. The broad deterministic optimal-recovery setting and inaccurate-data bounds also have established precedents, for example Foucart and Liao~\cite{foucart}, which concern linear observations and quantities on Hilbert-space model sets. The argument in Section~\ref{sec:fullrisk} instead realizes a data map for the particular nonlinear finite spectral coefficient experiment and circle-valued quantity here. Related torus spectral geometry is discussed in~\cite{lin}, but its operator setting is not inferred here.
 
 The earlier project technical note~\cite{prior} concerns a different four-mode calibrated modulus-readout question for a marked torus. The present note instead assumes complex Fourier phases and addresses a quadratic receiver nuisance, its alias class, and an actual finite-state inverse stability guarantee (also closing the affine case). It is not a revision of that earlier result and does not replace any larger continuum manuscript.
 
-\textbf{Boundaries.} No infinite-dimensional operator-domain or connection theorem, general Penrose correspondence, continuum radial normalization, variable-source theorem, or other analytic extrapolation result is claimed. The exact scalar alias comparison requires fixed integer boosts on the stated zero-start grid. Alternative controls with extra phase references or simultaneous different boosts may alter identifiability. A model that returns intensities only is outside scope. The finite instrument conclusions give sufficient deterministic bounds; only the expressly specified five-phase observation model has a sharp minimax comparison.
+\textbf{Boundaries.} No infinite-dimensional operator-domain or connection theorem, general Penrose correspondence, continuum radial normalization, variable-source theorem, or other analytic extrapolation result is claimed. The exact scalar alias comparison requires fixed integer boosts on the stated zero-start grid. Alternative controls with extra phase references or simultaneous different boosts may alter identifiability. A model that returns intensities only is outside scope. The finite instrument conclusions for the recovered matrix and shear give sufficient deterministic bounds. The sharp minimax comparison in Section~\ref{sec:switch} extends to the single scalar under the full-record hypothesis of Section~\ref{sec:fullrisk}, not to the joint parameters, arbitrarily calibrated gains, angle samples with pre-DFT noise or other measurement models.
 
 \textbf{Contributions and AI disclosure.} Pu, Shi is the project maintainer/editor, contributing the direction of technical integration. AI-assisted work participated in and refined the construction of propositions, completed mathematical proof details and integrated the derivations, constructed the Lean~4 formalization, and performed separate checks. This record is a technical note, not peer-reviewed publication. No additional reuse license is granted in this note; existing rights are unchanged.
 
+\clearpage
 \begin{thebibliography}{9}\raggedright
 \bibitem{swanson} H. E. Swanson and S. Schlamminger,
 \emph{Removal of zero-point drift from AB data and the statistical cost},
@@ -333,6 +527,10 @@ IEEE Transactions on Signal Processing (2009).
 Measurement Science and Technology 8 (1997), 986.
 \href{https://doi.org/10.1088/0957-0233/8/9/005}{doi:10.1088/0957-0233/8/9/005}.
 \bibitem{lsu} R. G. McKilliam, B. G. Quinn, I. V. L. Clarkson, B. Moran and B. N. Vellambi, \emph{Polynomial phase estimation by phase unwrapping}, \href{https://arxiv.org/abs/1211.0374}{arXiv:1211.0374v1} (2012).
+\bibitem{foucart} S. Foucart and C. Liao,
+\emph{Radius of information for two intersected centered hyperellipsoids and implications in optimal recovery from inaccurate data},
+Journal of Complexity 83 (2024), 101841.
+\href{https://doi.org/10.1016/j.jco.2024.101841}{doi:10.1016/j.jco.2024.101841}.
 \bibitem{lin} Y. Lin, S. Wan, H. Zhang,
 \emph{Connection Laplacian on discrete tori with converging property},
 \href{https://arxiv.org/abs/2403.06105}{arXiv:2403.06105}.

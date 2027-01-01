@@ -1,0 +1,29 @@
+{
+  "total_units": 48,
+  "frozen_source_units": 35,
+  "new_proof_units": 12,
+  "new_audit_units": 1,
+  "new_theorems": 37,
+  "new_declarations": 87,
+  "axiom_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "raw_audit": "PASS",
+  "frozen_commit": "0e3dd090b27f15d1956735915ac164c1353c29d1",
+  "frozen_lean_sources_match_manifest": 35,
+  "frozen_old_logs_byte_identical": 35,
+  "original_declaration_audits": {
+    "QuadLC_theorems": 54,
+    "SwitchLC_declarations": 61,
+    "SwitchLC_theorems": 31
+  },
+  "lean_version": "4.36.0",
+  "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "clean_replay_start_utc": "2027-01-01T09:43:56Z",
+  "clean_replay_end_utc": "2027-01-01T09:49:16Z",
+  "main_theorem": "RawSection.exact_full_iff",
+  "scope": "J=3, each of three angular residue classes, all integer spatial Fourier modes and all three fixed hardware controls, five frames, one circular offdiagonal target; deterministic closed complex coefficient errors, unknown nonzero absolute gain; not all parameters, pre-DFT pixel noise, stochastic equivalence, or lab realization."
+}

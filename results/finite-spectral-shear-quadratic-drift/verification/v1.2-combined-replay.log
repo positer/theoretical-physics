@@ -1,0 +1,412 @@
+EXIT=0
+EXIT=0
+EXIT=0
+EXIT=0
+EXIT=0
+EXIT=0
+EXIT=0
+EXIT=0
+EXIT=0
+EXIT=0
+EXIT=0
+EXIT=0
+EXIT=0
+EXIT=0
+PulseGauge.lean:32:28: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PulseGauge.lean:32:39: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+EXIT=0
+EXIT=0
+EXIT=0
+EXIT=0
+EXIT=0
+QuadRaw.lean:88:33: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+QuadRaw.lean:88:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+EXIT=0
+QuadNoise.lean:35:56: warning: This simp argument is unused:
+  inv_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [stencil, div_eq_mul_inv, mul_pow, mul_inv_rev]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EXIT=0
+QuadAlias.lean:25:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+QuadAlias.lean:25:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+QuadAlias.lean:33:75: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+EXIT=0
+EXIT=0
+QuadMatrix.lean:69:28: warning: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+EXIT=0
+EXIT=0
+EXIT=0
+'QuadLC.origin_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.physical_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.unit_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.unit_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.unit_cis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.unit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.device_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.cube_cis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.stencil_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.stencil_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.actual_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.pert_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.shared_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.stencil_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.joint_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.readY_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.measured_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.period_cis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.cis_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.interp_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.interp_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.fits_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.code_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.grid_alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.four_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.four_alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.all_signs_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.chosen_alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.nearest_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.mult_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.origin_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.move_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.proper_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.raw_modular_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.equal_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.mag_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.mag_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.mag_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.mag_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.mag_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.mag_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.mat_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.coercive_mag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.lower_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.nonsingular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.right_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.xy_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.actual_matrix_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.affine_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.five_frame_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.arg_cis_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadLC.data_nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuadLC.affine_h.{u_1} {A : Type u_1} (P : PulseLC.Device A) (D : PulseLC.Drift) (T : ℝ) (ht : 0 < T) (k p : ℤ)
+  (hk : 0 < k) (hp : 0 < p) (hj : 0 < P.J) (v η κ lam : ℝ) (he : 0 ≤ η) (hlt : η < v) (Y : PulseLC.Measured)
+  (hκ : 8 * Real.arcsin (η / v) < κ) (prior : QuadLC.lower P.a P.b P.d lam)
+  (gate : 2 * (Real.arcsin (η / v) / (T * ↑p)) < lam)
+  (cal :
+    QuadLC.axesSide k fun m l c =>
+      PulseLC.narrow P l ∧
+        (∀ j ≤ 2, PulseLC.bg P T j m l ≠ 0) ∧
+          (∃ g w, PulseLC.gainLaw D m l c g w) ∧
+            PulseLC.sixAll (fun z => v ≤ ‖z‖) (PulseLC.pick (PulseLC.raw P D T p) m l c) ∧
+              PulseLC.sixPair (fun z y => ‖y - z‖ ≤ η) (PulseLC.pick (PulseLC.raw P D T p) m l c)
+                  (PulseLC.pick Y m l c) ∧
+                |(-(8 * T * ↑p * PulseLC.H P m l c))| ≤ Real.pi - κ) :
+  QuadLC.closedBound P (PulseLC.readX Y T p) k lam (Real.arcsin (η / v) / (T * ↑p))
+QuadLC.five_frame_h.{u_1} {A : Type u_1} (P : PulseLC.Device A) (D : QuadLC.Drift) (T : ℝ) (ht : 0 < T) (k p : ℤ)
+  (hk : 0 < k) (hp : 0 < p) (hj : 0 < P.J) (v η κ lam : ℝ) (he : 0 ≤ η) (hlt : η < v) (Y : PulseLC.Measured)
+  (hκ : 16 * Real.arcsin (η / v) < κ) (safe : 36 * Real.arcsin (η / v) < Real.pi) (prior : QuadLC.lower P.a P.b P.d lam)
+  (gate : 2 * (4 * Real.arcsin (η / v) / (3 * T * ↑p)) < lam)
+  (cal :
+    QuadLC.axesSide k fun m l c =>
+      PulseLC.narrow P l ∧
+        (∀ j ≤ 4, PulseLC.bg P T j m l ≠ 0) ∧
+          (∃ a b d, QuadLC.relLaw D m l c a b d) ∧
+            QuadLC.bright (QuadLC.measure P D T p) m l c v ∧
+              QuadLC.noise (QuadLC.measure P D T p) Y m l c η ∧ |4 * T * ↑p * PulseLC.H P m l c| ≤ Real.pi - κ) :
+  QuadLC.closedBound P (QuadLC.estimate Y T p) k lam (4 * Real.arcsin (η / v) / (3 * T * ↑p))
+QuadLC.chosen_alias (dx : ℝ) : QuadLC.fits (QuadLC.enc QuadLC.sign dx) 4 ↔ ∃ k, dx = ↑k * Real.pi
+QuadLC.raw_modular_gauge.{u_1} {A : Type u_1} (s : Finset (RetainedLC.Basis A)) (ρ : RetainedLC.State s) (n : A → ℤ)
+  (rad : A → ℝ) (g δ σ T : ℝ) (b : ℤ) (S : ℕ → ℤ) (nF : ℕ) (admit : QuadLC.fits (QuadLC.enc S (2 * T * ↑b * δ)) nF)
+  (support : ∀ x ∈ s, x.2 ∈ PulseLC.atoms) :
+  ∃ a v d,
+    ∀ j ≤ nF,
+      ∀ (c m : PhaseLC.Mode) (O : PhaseLC.Disp) (γ : ℝ) (W : RetainedLC.Mask A) (J i : ℕ),
+        ClockLC.rawSample s ρ n rad g (δ / 2) g (0, 0) σ (↑j * T) (fun x => QuadLC.move O c (QuadLC.pol a v d ↑j))
+            (fun x => γ) W m (ClockLC.boost (S j * b) c) J i =
+          ClockLC.rawSample s ρ n rad g (-δ / 2) g (0, 0) σ (↑j * T) (fun x => O) (fun x => γ) W m
+            (ClockLC.boost (S j * b) c) J i
+QuadLC.data_nearest (z : ℕ → ℂ) (y f c κ α : ℝ) (fine : QuadLC.stencil z 0 = PhaseLC.cis (-3 * y + f))
+  (coarse : QuadLC.stencil z 1 = PhaseLC.cis (y + c)) (margin : |y| ≤ Real.pi - κ) (hc : |c| ≤ 16 * α) (hκ : 16 * α < κ)
+  (joint : |f + 3 * c| ≤ 36 * α) (safe : 36 * α < Real.pi) :
+  (∃ k, 3 * QuadLC.readY z = -(QuadLC.stencil z 0).arg + ↑k * (2 * Real.pi)) ∧
+    ∀ (t : ℝ),
+      PhaseLC.cis (-t) = QuadLC.stencil z 0 →
+        t ≠ 3 * QuadLC.readY z →
+          |3 * QuadLC.readY z - 3 * (QuadLC.stencil z 1).arg| < |t - 3 * (QuadLC.stencil z 1).arg|
+EXIT=0
+EXIT=0
+EXIT=0
+EXIT=0
+EXIT=0
+EXIT=0
+EXIT=0
+EXIT=0
+'SwitchLC.Obs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.code' does not depend on any axioms
+'SwitchLC.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.obs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.Good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.Near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.Can' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.aa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.bb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.pr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.principal_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.principal_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.pr_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.raw_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.newD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.oldD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.new_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.old_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.balls_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.lattice_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.amp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.qa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.qb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.qd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.silent_obs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.silent_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.local_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.exact_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.driftFlag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.pair_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.jump_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.Full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.gcd_two_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.nonfull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.first_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.second_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.Lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.liftValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.selected_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.any_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.true_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.unwrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.physical_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.detail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.geometry_details' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.physical_details' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.res' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.cheb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchLC.full_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+SwitchLC.minimax (n : Bool) (ρ : ℝ) (h : 0 ≤ ρ) (s : (if n = true then 30 else 18) * ρ < Real.pi) :
+  IsLeast {r | SwitchLC.Can n ρ r} (SwitchLC.amp n ρ)
+SwitchLC.jump_lower {ρ r : ℝ} (hρ : Real.pi / 30 ≤ ρ) (h : SwitchLC.Can true ρ r) : Real.pi / 5 ≤ r
+SwitchLC.classify (p : ℕ → ℤ) (hp : QuadLC.binary p) (h1 : p 1 = 1) : SwitchLC.Full p ↔ p 3 = -1 ∧ p 4 = -1
+SwitchLC.full_choice (p : ℕ → ℤ) (hp : QuadLC.binary p) (h1 : p 1 = 1) (full : SwitchLC.Full p) :
+  ∃ n, ∀ j ≤ 4, ∀ (x : ℝ), QuadLC.enc p x j = QuadLC.enc (SwitchLC.code n) x j
+SwitchLC.first_switch {ρ : ℝ} (h : 0 < ρ) (gate : ρ < Real.pi / 30) :
+  SwitchLC.Can true ρ (3 * ρ / 4) ∧ ¬SwitchLC.Can false ρ (3 * ρ / 4)
+SwitchLC.second_switch {ρ : ℝ} (h : Real.pi / 30 ≤ ρ) (gate : ρ < Real.pi / 18) :
+  SwitchLC.Can false ρ (9 * ρ / 8) ∧ ¬SwitchLC.Can true ρ (9 * ρ / 8)
+SwitchLC.physical_details.{u_1} {A : Type u_1} (n : Bool) (P : PulseLC.Device A) (D : QuadLC.Drift) (T : ℝ) (ht : 0 < T)
+  (k p : ℤ) (hk : 0 < k) (hp : 0 < p) (hj : 0 < P.J) (v η κ ρ : ℝ) (he : 0 ≤ η) (hlt : η < v)
+  (hrho : ρ = 2 * Real.arcsin (η / v)) (Y : PulseLC.Measured) (safe : (if n = true then 30 else 18) * ρ < Real.pi)
+  (hκ : SwitchLC.cost n ρ < κ)
+  (cal :
+    QuadLC.axesSide k fun m l c =>
+      PulseLC.narrow P l ∧
+        (∀ j ≤ 4, PulseLC.bg P T j m l ≠ 0) ∧
+          (∃ a b d, QuadLC.relLaw D m l c a b d) ∧
+            QuadLC.bright (SwitchLC.actual n P D T p) m l c v ∧
+              QuadLC.noise (SwitchLC.actual n P D T p) Y m l c η ∧ |2 * T * ↑p * PulseLC.H P m l c| ≤ Real.pi / 2 - κ) :
+  SwitchLC.detail P (SwitchLC.read n Y T p) k (SwitchLC.cost n ρ / (2 * T * ↑p))
+SwitchLC.physical_inverse.{u_1} {A : Type u_1} (n : Bool) (P : PulseLC.Device A) (D : QuadLC.Drift) (T : ℝ) (ht : 0 < T)
+  (k p : ℤ) (hk : 0 < k) (hp : 0 < p) (hj : 0 < P.J) (v η κ lam ρ : ℝ) (he : 0 ≤ η) (hlt : η < v)
+  (hrho : ρ = 2 * Real.arcsin (η / v)) (Y : PulseLC.Measured) (safe : (if n = true then 30 else 18) * ρ < Real.pi)
+  (hκ : SwitchLC.cost n ρ < κ) (prior : QuadLC.lower P.a P.b P.d lam)
+  (gate : 2 * (SwitchLC.cost n ρ / (2 * T * ↑p)) < lam)
+  (cal :
+    QuadLC.axesSide k fun m l c =>
+      PulseLC.narrow P l ∧
+        (∀ j ≤ 4, PulseLC.bg P T j m l ≠ 0) ∧
+          (∃ a b d, QuadLC.relLaw D m l c a b d) ∧
+            QuadLC.bright (SwitchLC.actual n P D T p) m l c v ∧
+              QuadLC.noise (SwitchLC.actual n P D T p) Y m l c η ∧ |2 * T * ↑p * PulseLC.H P m l c| ≤ Real.pi / 2 - κ) :
+  QuadLC.closedBound P (SwitchLC.read n Y T p) k lam (SwitchLC.cost n ρ / (2 * T * ↑p))
+EXIT=0
+RawState.lean:38:48: warning: This simp argument is unused:
+  Finset.sum_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_assoc, mul_left_comm, mul_comm, Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EXIT=0
+EXIT=0
+RawDisk.lean:49:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RawDisk.lean:49:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+EXIT=0
+EXIT=0
+EXIT=0
+EXIT=0
+RawCarriers.lean:30:41: warning: This simp argument is unused:
+  mul_ne_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ne_of_gt hv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RawCarriers.lean:54:32: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+EXIT=0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+RawGrid.lean:31:4: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RawGrid.lean:32:2: warning: Unused tactic linter: `all_goals` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+EXIT=0
+EXIT=0
+EXIT=0
+RawWitnessGrid.lean:41:85: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+EXIT=0
+RawRisk.lean:27:12: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.norm_eq_abs, abs_of_pos hv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EXIT=0
+'RawSection.support' depends on axioms: [propext, Quot.sound]
+'RawSection.V' does not depend on any axioms
+'RawSection.ket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.g0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.g4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.g1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.g5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.g2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.g6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.g3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.g7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.K_herm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.K_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.qform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.outer_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.K_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.starState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.starDevice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.star_base_bright' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.arc_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.scaled_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.common_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.physical_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.attainable_raw_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.circle_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.rep_phasor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.circle_shift_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.star_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.actualS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.obsS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.CanS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.same_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.schedule_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.schedule_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.e1' does not depend on any axioms
+'RawSection.e2' does not depend on any axioms
+'RawSection.negm' does not depend on any axioms
+'RawSection.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.offs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.specDrift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.spec_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.spec_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.spec_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.bright_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.expectBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.star_narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.all_star_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.Tag' does not depend on any axioms
+'RawSection.mkY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.trueCenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.full_fibre_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.hardware' does not depend on any axioms
+'RawSection.line' does not depend on any axioms
+'RawSection.band' does not depend on any axioms
+'RawSection.Control' does not depend on any axioms
+'RawSection.Band' does not depend on any axioms
+'RawSection.Full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.refc' does not depend on any axioms
+'RawSection.c2' does not depend on any axioms
+'RawSection.b1' does not depend on any axioms
+'RawSection.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.sectionY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.project_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.RawFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.FullCan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.expand_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.full_to_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.full_can_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.conjugate_cis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.grid_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.actual_world_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.central_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.common_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.exact_full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.raw_exact_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawSection.raw_jump_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0

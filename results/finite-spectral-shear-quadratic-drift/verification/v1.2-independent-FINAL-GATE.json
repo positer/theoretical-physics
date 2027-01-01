@@ -1,0 +1,31 @@
+{
+  "verdict": "PASS for the stated version-1.2 technical-note scope; not external peer review or a decision to publish",
+  "as_of_utc": "2027-01-01T09:49:51.697923+00:00",
+  "final_tex_bytes": 38792,
+  "final_tex_sha256": "786f516ac8a0189be3aa022fc77cdf7637325bdc000d1c9c9ec63af44aadf244",
+  "prior_v11_tex_sha256": "c8ac0c156edc7d926da8451bb0889385fcd11aa2790d5de911eecf9e2c78c765",
+  "first_candidate_tex_sha256": "931062a87affc832cdc0e8309cf636bcba7e6a46bb49ed9557dd81cdb217fa93",
+  "prior_candidate_hold_resolved": "The cis macro now applies the imaginary unit to the entire phase polynomial; the six-mode family fixes only the shared source and matrix; infimal risk and small-noise attainment are distinguished. Remaining changes to first candidate: paragraph skip and bibliography clearpage only.",
+  "final_combined_formal_archive": "P-20270101-v1.2-combined-Lean436.zip",
+  "combined_archive_bytes": 125736,
+  "combined_archive_sha256": "a4fbfc7ea772a39301147ae8871ab7fe3f5484f62491dae59a1ec5095fc34920",
+  "matched_lean_sources": 48,
+  "verified_combined_archive_checksums": 128,
+  "all_units_exit0": 48,
+  "audit": {
+    "all_source_spelled_named_decls": 446,
+    "all_theorems": 240,
+    "new_source_spelled_named_decls": 87,
+    "new_theorems": 37,
+    "printed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exit": 0,
+    "notes": "All source-spelled named definitions, theorems, structures, abbreviations and inductives; auto-generated constructor families not counted. Independent extra audit, not a 49th authored module."
+  },
+  "predecessor_and_updated_disclosure": "Prior finite-note content maintained, with limited scope statements updated for v1.2. Pu, Shi as maintainer/editor; AI-assisted proof/Lean/checks stated; existing rights, no new license, not peer reviewed.",
+  "bibliography": "ArXiv:1009.1894 and 1211.0374 directly confirmed. Publisher abstract for Foucart–Liao J. Complexity 83 (2024), 101841 (doi:10.1016/j.jco.2024.101841) confirms linear observation/linear target Hilbert model, not this nonlinear finite-instrument section. No exhaustive priority or preprint claim.",
+  "PDF": "The parent reports separate typesetting. This gate independently reviewed exact TeX and formal sources, not the bytes of the rendered PDF."
+}

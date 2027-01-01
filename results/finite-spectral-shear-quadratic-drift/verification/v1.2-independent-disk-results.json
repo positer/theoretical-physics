@@ -1,0 +1,35 @@
+{
+  "six_mode": {
+    "cases": 80,
+    "coefficients": 90000,
+    "maxima": {
+      "factorization": 6.66424259813854e-14,
+      "closed_disk_excess": 1.1820951067915124e-13,
+      "ratio": 2.220446049250313e-16
+    }
+  },
+  "rational": {
+    "A": [
+      "-8/9",
+      "8/9",
+      "-8/9",
+      "-2/9",
+      "8/9"
+    ],
+    "B": [
+      "-4/3",
+      "-2/3",
+      "4/3",
+      "-4/3",
+      "4/3"
+    ],
+    "seam_windings": [
+      0,
+      0,
+      0,
+      -2,
+      -3
+    ],
+    "B_seam_risk_lower": "pi/5 (not equality)"
+  }
+}

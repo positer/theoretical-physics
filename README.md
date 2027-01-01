@@ -37,7 +37,7 @@ Seventh project technical note: [when one bounded quartic observation is as info
 
 Eighth project technical note: [when two endpoints certify minimax regret](results/negative-calibration-endpoint-threshold/README.md). Version 1.1 proves an exact minimax calibration threshold for every finite number of independent negative-control flags in the fixed model; 31 clean independently replayed units. Not a general minimax novelty or topology claim. DOI [10.5281/zenodo.25834377](https://doi.org/10.5281/zenodo.25834377).
 
-Ninth project technical note: [five-frame recovery under quadratic receiver drift](results/finite-spectral-shear-quadratic-drift/README.md). Version 1.1 proves two precise reduced phase-code minimax rates, alias lower bound, and a conditional finite spectral shear reconstruction bound for actual complex observations; 35 clean independently replayed units. Not a full raw-observation minimax, continuum or experimental claim. DOI [10.5281/zenodo.25835834](https://doi.org/10.5281/zenodo.25835834).
+Ninth project technical note: [five-frame recovery under quadratic receiver drift](results/finite-spectral-shear-quadratic-drift/README.md). Version 1.2 extends the exact scalar minimax comparison to the full post-DFT coefficient record in the stated unknown-absolute-gain model, with a genuine six-mode shared source. 48 clean independently replayed units; no joint matrix/shear, calibrated absolute gain, or continuum claim. Prior DOI [10.5281/zenodo.25835834](https://doi.org/10.5281/zenodo.25835834).
 
 ## 中文说明
 
