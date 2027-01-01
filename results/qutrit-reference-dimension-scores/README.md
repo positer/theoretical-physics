@@ -1,6 +1,6 @@
 # Three exact reference-dimension scores for a finite qutrit channel
 
-Project technical note, v1.0 (1 January 2027).
+Project technical note, v1.0 (1 January 2027). Public archival DOI: [10.5281/zenodo.25865823](https://doi.org/10.5281/zenodo.25865823). The archived source is the fixed commit 4c15579f0ffcd71ef41dffc48e4abd8300cfe7f9.
 
 For the fixed seven-Kraus channel versus identity, the greatest signed one-outcome Born-probability contrasts for reference dimensions 1, 2, 3 are respectively 7/9, 17/18, 1. The result covers finite ensembles of normalized coefficient matrices and a common arbitrary finite contraction detector. The same scores hold for the constructed 21-setting averaged qutrit Fourier device with a maximally mixed spectator qubit bath and with the setting label discarded.
 
