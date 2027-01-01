@@ -1,0 +1,259 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=23mm]{geometry}
+\usepackage{microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}\lhead{\small Finite spectral shear}\rhead{\small Version 1.3 addendum}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\newcommand{\cis}[1]{\exp\!\left(\mathrm{i}\left[#1\right]\right)}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newtheorem{theorem}{Theorem}
+\title{\bf Source-phase calibration and exact circular shear risk\\with known absolute electronic gain\\[3pt]
+\large Addendum to \emph{Five-frame recovery of a marked finite spectral shear under quadratic receiver drift}}
+\author{Pu, Shi (project maintainer and editor)}
+\date{1 January 2027\\Project technical note, version 1.3}
+\begin{document}
+\maketitle
+\begin{abstract}
+The full-coefficient lower bound in version 1.2 of the preceding technical note used unknown absolute gain and an off-diagonal metric target at zero shear. We now study a different, explicitly fixed forty-state finite source architecture, with known positive scalar metric and \emph{known} absolute electronic gain. The common source amplitudes have a known floor, and their phases have a known calibration bound. For closed complex coefficient errors of radius \(\eta<v\), a source phase bound \(\delta\ge0\), and a marked circular shear coordinate, the attainable uniform deterministic loss bounds coincide exactly with those of a five-phase experiment of angular error radius
+\[
+ \alpha+\min(\delta,\alpha),\qquad \alpha=\arcsin(\eta/v).
+\]
+A reverse observation map uses a static positive semidefinite trace-one density matrix per world, constructed by five-point Fourier inversion, and realizes every admissible reduced record simultaneously on all channels, spatial modes, and angular DFT classes. The DC coefficient can be exact. The result distinguishes electronic gain calibration from source calibration and transfers the preceding two sign schedules' sharp small-noise risks to this specific physical coefficient model. It is not a generic blind-calibration theorem or a laboratory demonstration. The finite-device theorem has a Lean~4 formalization, with a separate proof-replay and axiom-audit package.
+\end{abstract}
+
+\section{Fixed hardware and a restricted common-source family}
+We retain the finite diagonal energy and actual angular readout laws of version 1.2~\cite{base}, with the following more restrictive parameters. Fix \(T>0\), \(b\in\Z_{>0}\), \(v>0\), and a \emph{known} \(g>0\). Put \(G=gI_2\), \(\sigma=1/2\), \(u=Gh\) for an arbitrary marked \(h\in\R^2\), \(e_0=0\), and let \(e_1,e_2\) denote the two basis vectors. For \(j=0,\ldots,4\), fix any binary sign schedule \(p_j\) and write \(d_j=jp_j\). The known time is \(jT\), with boost \(c_{ij}=bp_je_i\) on receiver \(i=0,1,2\). In this addendum the requested target is the actual marked shear coordinate
+\[
+       y=2Tb\,u_1\pmod{\pi},
+\]
+with shortest-arc loss on \(\R/\pi\Z\), not the metric-shear mixture in the earlier full-record theorem.
+
+For each \(m\in\{e_1,e_2\}\), \(\ell\in\{-1,1\}\), and \(k=0,\ldots,4\), take two distinct internal labels \(x=x_{m\ell k}\), \(z=z_{m\ell k}\); all forty labels are distinct, even when their angular numbers agree. Give this pair the fixed momentum, angular number and spectral offset
+\[
+\begin{array}{c|ccc}
+   &q&n&r\\ \hline
+ x&m&(1+\ell)/2&2\pi k/(5T)\\
+ z&0&(1-\ell)/2&0 .
+\end{array}
+\]
+Each label has just the specified momentum in the support. The analysis matrix \(W\) is the fixed all-ones matrix on these forty labels; no detector-contraction or optical-mask requirement is imposed. On each of the twenty disjoint pairs the density block is
+\[
+       \frac1{40}
+       \begin{pmatrix}1&a_{m\ell k}\\
+                        \overline{a_{m\ell k}}&1
+       \end{pmatrix},\qquad |a_{m\ell k}|\le1,
+       \tag{1}\label{eq:block}
+\]
+and all inter-block entries vanish. We use \(\Gamma\) for the density matrix to avoid collision with a scalar angular radius. Its eigenvalues on each block are \((1\pm|a_{m\ell k}|)/40\), so it is positive semidefinite and, with twenty blocks, has trace one. The source parameters may differ across admissible worlds, but each world has only one \(\Gamma\): it is fixed over all five times, all three receivers, and all angle samples.
+
+For each \(j,m,\ell\) in the indicated sets define the intrinsic source amplitude
+\[
+ s_{m\ell}(j)=\sum_{k=0}^{4}a_{m\ell k}\cis{-2\pi jk/5}.
+       \tag{2}\label{eq:source}
+\]
+The source prior is
+\[
+    |s_{m\ell}(j)|\ge1,\qquad
+    \operatorname{dist}_{\R/(2\pi\Z)}
+                (\arg s_{m\ell}(j),0)\le\delta,\quad \delta\ge0.
+       \tag{3}\label{eq:prior}
+\]
+The first condition will give the visibility floor \(v\) on each specified bright band. The second is a phase calibration of a static source in the known energy-offset frame, not of electronic gain or the receiver origin. The receiver's spatial origin \(o_i(j)\in\R^2\) and angular origin \(\gamma_i(j)\in\R\) have arbitrary real polynomial lifts of degree at most two in \(j\), separately for each of the three receivers.
+
+\section{Energy differences and the complete coefficient record}
+For a supported state \(w\), use the original diagonal law
+\[
+ E_c(w)=r(w)+\bigl[q(w)+c+(1/2-n(w))h\bigr]^TG
+                  \bigl[q(w)+c+(1/2-n(w))h\bigr].
+       \tag{4}\label{eq:energy}
+\]
+The difference on the oriented pair \(x_{m\ell k},z_{m\ell k}\) is exactly
+\[
+ E_c(x)-E_c(z)=\frac{2\pi k}{5T}
+             +g+2g\,c^Tm-\ell u_m-2\ell c^Tu,
+ \qquad u_m=m^Tu .
+       \tag{5}\label{eq:diff}
+\]
+Indeed, their two shifted momenta are \(m+c-\ell h/2\) and \(c+\ell h/2\); expanding the difference cancels the common quadratic boost and shear terms. In particular \eqref{eq:source} has no dependence on \(h\).
+
+For \(M\in\Z^2\) and \(\beta_a=2\pi a/3\), \(a=0,1,2\), the complex pre-DFT read is the actual finite sum
+\[
+ \begin{aligned}F_{ij}(M,a)&=\!\sum_{q(w)-q(w')=M}\Gamma_{ww'} W_{w'w}\,
+   \cis{-jT(E_{c_{ij}}(w)-E_{c_{ij}}(w'))}\\
+ &\qquad\times\cis{M^To_i(j)+(n(w')-n(w))(\beta_a+\gamma_i(j))}.
+ \end{aligned}
+       \tag{6}\label{eq:angle-read}
+\]
+The \emph{known same} electronic gain \(40v\) multiplies every returned coefficient, including DC and dark coefficients, after the angular DFT:
+\[
+ Z_{ij}(M,L)=\frac{40v}{3}\sum_{a=0}^2
+                     \cis{L\beta_a} F_{ij}(M,a),
+ \qquad L\in\{-1,0,1\}.
+       \tag{7}\label{eq:dftraw}
+\]
+Here \(W\) is applied to the evolved source in \eqref{eq:angle-read}, not to a source prepared separately for each frame or mode.
+
+The character sum in \eqref{eq:dftraw} selects \(n(w)-n(w')=L\) exactly: since all angular numbers are \(0\) or \(1\), the possible mismatch \(L+n(w')-n(w)\) has absolute value at most two. For \(m=e_1,e_2,\ell=\pm1\), exactly the five coherences oriented as above contribute to the positive spatial bright coefficient. Put \(u_i=e_i^Tu\) (so \(u_0=0\)) and define a completely known unit carrier
+\[
+ C_{ijm}=\cis{-jTg-2Tb\,d_j\,g\,e_i^Tm}.
+       \tag{8}\label{eq:carrier}
+\]
+Equations \eqref{eq:diff}--\eqref{eq:dftraw} give
+\[
+ Z_{ij}(m,\ell)=v C_{ijm}s_{m\ell}(j)
+    \cis{jT\ell u_m+m^To_i(j)-\ell\gamma_i(j)
+                      +2Tb\,d_j\ell u_i}.
+       \tag{9}\label{eq:factor}
+\]
+The conjugate block entries give \(Z_{ij}(-m,-\ell)=\overline{Z_{ij}(m,\ell)}\) on the negative bright bands. All forty diagonal entries contribute only to \(Z_{ij}(0,0)=40v\). All remaining coefficients vanish, because no other coherence is nonzero. These statements exhaust \emph{every} spatial frequency and the three signed angular DFT classes of the specified family.
+
+The observed data \(Y\) consist of these complete post-DFT complex coefficients, with
+\[
+             |Y_{ij}(M,L)-Z_{ij}(M,L)|\le\eta,\qquad
+                0\le\eta<v .
+       \tag{10}\label{eq:noise}
+\]
+The disks are closed and the allowable error records form their Cartesian product; no probabilistic independence is assumed. One may require \(Y_{ij}(0,0)=40v\) exactly. This exact-DC statement depends on the block family \eqref{eq:block}. In a different density model, equal-momentum, equal-angular-number off-diagonal entries can also contribute to the DC read; one cannot simply infer a known DC from normalization alone for arbitrary dense states. Neither intensity records nor pre-DFT sample noise are considered.
+
+\section{Exact equivalence of attainable deterministic radii}
+Put
+\[
+        \alpha=\arcsin(\eta/v),\qquad
+        t=\min(\delta,\alpha),\qquad R=\alpha+t .
+       \tag{11}\label{eq:R}
+\]
+Consider a reduced experiment returning five unit complex numbers
+\[
+     z_j=\cis{P(j)+d_j y+\epsilon_j},
+     \qquad \deg P\le2,\quad |\epsilon_j|\le R .
+       \tag{12}\label{eq:reduced}
+\]
+Here \(P\) is a real polynomial, \(y\) is represented by a real number modulo \(\pi\), and every such error vector is allowed. As \(d_j-j\) is even, different representatives of \(y\) can be accommodated by an affine change in \(P\).
+
+\begin{theorem}[Closed-disk calibration reduction]\label{thm:main}
+For the fixed positive \(g,T,v\), positive integer \(b\), fixed sign schedule, block family \eqref{eq:block}, phase prior \eqref{eq:prior}, and noise \eqref{eq:noise}, every nonnegative uniform deterministic error radius for estimating \(y\) is attainable from the full coefficient record if and only if it is attainable from \eqref{eq:reduced}, with \(R\) as in \eqref{eq:R}. This remains true if the measured DC is required to be exact. In particular the infimal worst-case arc losses coincide for all allowed \(\eta/v\) and \(\delta\).
+\end{theorem}
+
+\begin{proof}
+Two maps, in opposite directions, preserve the target in the needed sense.
+
+\emph{Forward map.}
+If \(|Z|\ge v\) and \(|Y-Z|\le\eta<v\), then \(Y\ne0\), and its normalized direction differs from that of \(Z\) by a real angle at most \(\alpha\) in magnitude: the disk of possible \(Y/Z\) lies within the angular wedge bounded by the two tangents from the origin. More explicitly, the perpendicular distance from \(1\) to a ray of direction \(\theta\) in the right half-plane is \(|\sin\theta|\), hence \(|\theta|\le\arcsin(\eta/|Z|)\le\alpha\).
+
+Use \(i=1,m=e_2,\ell=1\), for which the linear shear term in \eqref{eq:factor} is \(d_j y\). If \(\delta\le\alpha\), normalize \(Y_{1j}(e_2,1)/C_{1je_2}\). This single-coefficient phase has the required form: \(jTu_2+e_2^To_1(j)-\gamma_1(j)\) is quadratic, the intrinsic source angle can be chosen in \([-\delta,\delta]\), and the additional phase error is at most \(\alpha\). The total lift is bounded by \(R=\alpha+\delta\). If \(\delta\ge\alpha\), normalize instead
+\[
+        \frac{Y_{1j}(e_2,1)}{Y_{0j}(e_2,1)}
+                    \frac{C_{0je_2}}{C_{1je_2}} .
+\]
+Now the common intrinsic source and the common unboosted shear term cancel exactly; the remaining receiver-origin difference is quadratic. Subtracting the two individual phase-error lifts incurs at most \(2\alpha=R\). Both maps are defined using only observed data and known parameters; the choice between them is made by the known bounds \(\delta,\alpha\). When they are equal, either map works.
+
+\emph{Reverse map: realizing every reduced record.}
+Fix \emph{any} admissible representation \((y,P,\epsilon)\) of \(z\). Put \(s=y/(2Tb)\) for that real representative and choose an actual marked shear
+\[
+     h=(s/g,s/g),\qquad u=(s,s).
+       \tag{13}\label{eq:shear}
+\]
+Choose \(o_i(j)=0\) and the angular origins \(\gamma_0(j)=jTs\), \(\gamma_1(j)=\gamma_2(j)=jTs-P(j)\). They are all allowed quadratic lifts, shared across the modes on each physical receiver.
+
+Set \(B_j=(t/R)\epsilon_j\) if \(R>0\), and \(B_j=0\) if \(R=0\). In the latter case \(\epsilon_j=0\); in both cases
+\[
+              |B_j|\le t,\qquad |\epsilon_j-B_j|\le\alpha .
+       \tag{14}\label{eq:split}
+\]
+For each \(m,\ell,k\) choose the static source parameters by inverse Fourier synthesis,
+\[
+    a_{m\ell k}=\frac15\sum_{j=0}^4
+                    \cis{\ell B_j+2\pi jk/5}.
+       \tag{15}\label{eq:inverse}
+\]
+The triangle inequality implies \(|a_{m\ell k}|\le1\); the single density matrix \eqref{eq:block} made from these numbers is therefore PSD with trace one. This is one static state per world, not five independent source choices. By five-point character orthogonality (the standard cyclic Fourier inversion~\cite{dft}),
+\[
+     \sum_{k=0}^4 a_{m\ell k}\cis{-2\pi jk/5}
+                                 =\cis{\ell B_j}.
+       \tag{16}\label{eq:exact-s}
+\]
+Indeed the inner sum after substitution of \eqref{eq:inverse} is five when the time indices agree and zero otherwise. Thus the source prior is met, with exact brightness one, since \(|B_j|\le t\le\delta\). Its phase depends only on the decomposition chosen within each physical world, while the gain, metric, energy offsets, labels, support, analysis matrix, and timing are fixed once and for all.
+
+Define a complete measured record \(\mathcal Y(z)\) from the five data values \(z\) \emph{alone}:
+\[
+ \mathcal Y_{ij}(m,\ell;z)=
+ \begin{cases}
+    v\cos t\,C_{ijm},&i=0,\\
+    v\cos\alpha\, C_{ijm} z_j^\ell,&i=1,2,
+ \end{cases}
+       \tag{17}\label{eq:section}
+\]
+on positive spatial bright bands; assign conjugate values to the paired negative spatial bands, set DC to \(40v\), and every other coefficient to zero. The carrier \eqref{eq:carrier} is independent of the representation of \(z\), hence so is this entire record. The inverse in \(z^{-1}\) is well defined since \(z\) is unit.
+
+For the physical world just constructed, \eqref{eq:factor} gives \(Z_{0j}=v C_{0jm}\cis{\ell B_j}\) and, for \(i=1,2\),
+\[
+         Z_{ij}=v C_{ijm}
+                   \cis{\ell(B_j+P(j)+d_j y)} .
+\]
+At the reference the angular discrepancy between truth and the direction in \eqref{eq:section} is bounded by \(t\), and at either boosted receiver it is bounded by \(\alpha\), by \eqref{eq:split}. For \(0\le a\le\pi/2,\,|\theta|\le a\),
+\[
+   |e^{\mathrm i\theta}-\cos a|^2
+    =1+\cos^2a-2\cos a\cos\theta\le\sin^2a.
+       \tag{18}\label{eq:radial}
+\]
+Applying this identity with \(a=t\) or \(a=\alpha\) gives the raw error at most \(v\sin\alpha=\eta\) at every such coefficient. The negative bands obey the same closed disks by complex conjugation, and the DC and dark coefficients are exact by construction. This verifies the entire measurement record with a single shared reference. In particular it does not choose a different reference noise for different targets. Every reduced representation, notwithstanding its hidden \(P,\epsilon,y\), admits the very same record \(\mathcal Y(z)\) as noisy data.
+
+If a deterministic reduced estimator attains a uniform radius \(r\), its composition with the forward map attains \(r\) in the full experiment. Conversely any full estimator composed with \(\mathcal Y\) attains \(r\) in every reduced world, by the reverse construction. The data maps, followed by estimators, may be extended arbitrarily off the sets of admissible data. This proves equivalence of attainable radii without any assumption of continuity or existence of an optimal estimator, or any use of a diameter formula for general circular fibers.
+\end{proof}
+
+\section{Calibration thresholds and an exact physical alias}
+Let schedule A be \((+,+,-,-,-)\) and schedule B be \((+,+,+,-,-)\). The sign of \(y\) in \eqref{eq:reduced} differs from that of \(x\) in the preceding schedule comparison~\cite{base}; replacing \(x\) by \(-y\) preserves circle loss. By Theorem~\ref{thm:main} the earlier exact deterministic reduced-circle risks apply to this complete record:
+\[
+ \begin{array}{c|c|c}
+     \text{schedule}&\text{exact risk}&\text{valid range}\\ \hline
+   \mathrm A& 9R/8&0\le R<\pi/18\\
+   \mathrm B& 3R/4&0\le R<\pi/30
+ \end{array}
+       \tag{19}\label{eq:risks}
+\]
+B has a lower bound \(\pi/5\) at and above \(R=\pi/30\), including that boundary because the raw disks are closed. This is not a claim of exactness over the post-jump interval.
+
+For a threshold \(H\in\{\pi/30,\pi/18\}\), the solution of
+\(\alpha+\min(\delta,\alpha)=H\) for fixed \(\delta\) is
+\[
+             \alpha_*=\max(H/2,H-\delta).
+       \tag{20}\label{eq:threshold}
+\]
+If \(\alpha\le\delta\), the left-hand side is \(2\alpha\); otherwise it is \(\alpha+\delta\). This gives \eqref{eq:threshold} in both cases, with raw threshold \(\eta/v=\sin\alpha_*\). The strict conditions in \eqref{eq:risks} exclude equality at their upper endpoints. For \(\delta<\alpha\) the equivalent reduced experiment in Theorem~\ref{thm:main} has radius \(R<2\alpha\); strict risk improvement follows, for example, for A and B when both radii are in their stated small-noise ranges. For an arbitrary schedule the risks need not differ. For \(\delta\ge\alpha\) the entire \(2\alpha\) reduced experiment occurs despite known absolute gain and exact DC. These are statements about the uniform worst-case experiment, not a guarantee that every source saturates its bounds.
+
+One can compare with the \emph{same particular disclosed source} for all worlds: take \(a_{m\ell k}=1\) for \(k=0\) and zero otherwise. It gives \(s_{m\ell}(j)=1\). The forward single-coefficient map has radius \(\alpha\), and the reverse proof with \(t=B_j=0\) uses exactly this disclosed source unchanged for every world. Hence the attainable radii equal those of the scalar model with \(R=\alpha\) even in that fixed-source subfamily. The electronic gain and DC are identical in both comparisons. Knowing an arbitrary different source may allow its phase to be removed, but its brightness and other available data can differ; exact equality for every individual known source is not asserted.
+
+Finally, the same model admits physically distinct unwrapped shear values. For any integer \(N\), replace \(y\) by \(y+N\pi\) and \(P(j)\) by \(P(j)-jN\pi\) in a reduced world. Since \((d_j-j)N\pi\in2\pi\Z\), the data \(z\) remain identical. The reverse construction changes the actual \(h\) in \eqref{eq:shear} but returns the same \(\mathcal Y(z)\), with the same fixed metric, electronic gain, source family and exact DC. In fact the error split and density matrix stay unchanged in this comparison. Consequently without a real-branch prior no estimator of the real unwrapped coordinate \(2Tb(Gh)_1\) can have a finite uniform worst-case absolute error, even at \(\eta=\delta=0\). The circular theorem and its sharp risks deliberately do not claim real-line or joint \(h,G\) recovery.
+
+\section{Relationship to established methods and verification scope}
+Polynomial drift switching and phase unwrapping have established antecedents~\cite{swanson,lsu}; finite cyclic Fourier inversion is a standard identity~\cite{dft}. Li, Lee and Bresler~\cite{llb,llb2} analyze structured bilinear identifiability up to transformation groups, including blind gain and phase calibration, for example under subspace or joint sparsity constraints. Those results should not be conflated with a deterministic closed-disk minimax identity for a specified sheared finite spectrum and known electronic gain. The specific extension here is the explicit static PSD source realization of the complete record for every reduced representation over a continuous source-phase calibration budget. No novelty or priority for the underlying Fourier, calibration, or drift methods is claimed.
+
+This addendum is restricted to the fixed forty-state architecture, fixed known scalar metric, known equal positive electronic gain, angle classes, receiver polynomial lifts, block-source prior, and post-DFT error model. It is not a variable-source-in-time model, an arbitrary dense-state DC theorem, a probabilistic sufficiency/Blackwell equivalence, a continuum connection operator theorem, an experimental calibration prescription, or a new general Penrose correspondence.
+
+\begingroup\raggedright
+\textbf{Verification and exact scope.}
+The preceding v1.2 source and proof-map remain unchanged. The paper proof here is independent of software. A source-only Lean~4.36.0 package with pinned Mathlib revision \texttt{fc4f59e} replays 62 compilation units (38 unchanged dependencies of the preceding version, 23 added mathematical modules, and one audit); the new audit covers 123 named declarations, including 64 theorems, with only standard Lean axioms. The actual state construction, energy difference, and complete angular DFT are checked in \texttt{CalShear.blockState}, \texttt{CalShear.actual\_blocks\_device}, and \texttt{CalShear.general\_spectrum}. The all-band semantic condition is \texttt{CalShear.sourceOK} and the actual feasible experiment is \texttt{CalShear.Author40}. \texttt{CalShear.section40\_world} and \texttt{CalShear.author\_exact\_iff} prove the complete risk equivalence, rather than assuming an arbitrary carrier. \texttt{CalShear.registered\_exact\_iff} is the same device with the particular known source described above; the sharp small-noise results and lower bound are \texttt{CalShear.actual\_small\_risk} and \texttt{CalShear.actual\_B\_threshold}. The formal DC-exact option fixes the whole zero-angular band (including its dark coefficients), which is stronger than knowing only the DC cell. The bound for the latter follows by sandwiching: the upper estimator needs no DC, and the lower section satisfies the stronger constraint. The Lean scalar reduction uses the negative signed band; conjugation of the reduced unit phasors, drift and errors gives the positive-band convention in this paper. \texttt{CalShear.threshold\_lt} checks the strict condition in $\alpha$; its conversion to the raw radius $\eta/v$ uses the ordinary inverse-sine identity on $[0,1)$. The alias is proved as one actual full record for every integer shift by \texttt{CalShear.true\_unwrapped\_alias}. See the accompanying versioned verification and independent replay logs.
+
+\par\endgroup
+\textbf{Contributions and AI disclosure.} Pu, Shi is the project maintainer/editor, contributing the direction of technical integration. AI-assisted work participated in and refined the construction of propositions, completed mathematical proof details and integrated the derivations, constructed the Lean~4 formalization, and performed separate checks. This record is a technical note, not peer-reviewed publication. No additional reuse license is granted in this note; existing rights are unchanged.
+
+\clearpage
+\begin{thebibliography}{9}\raggedright
+\bibitem{base} Pu, Shi (maintainer/editor), \emph{Five-frame recovery of a marked finite spectral shear under quadratic receiver drift}, version 1.2 (1 January 2027), \href{https://github.com/positer/theoretical-physics/tree/6b6ff98ded7101a1461354b452a46792d4652b97/results/finite-spectral-shear-quadratic-drift}{fixed source commit 6b6ff98}. Version 1.2 archive: \href{https://doi.org/10.5281/zenodo.25863526}{doi:10.5281/zenodo.25863526}. Earlier version 1.1 archive: \href{https://doi.org/10.5281/zenodo.25835834}{doi:10.5281/zenodo.25835834}.
+\bibitem{swanson} H. E. Swanson and S. Schlamminger, \emph{Removal of zero-point drift from AB data and the statistical cost}, Measurement Science and Technology 21 (2010), 115104. \href{https://doi.org/10.1088/0957-0233/21/11/115104}{doi:10.1088/0957-0233/21/11/115104}.
+\bibitem{lsu} R. G. McKilliam, B. G. Quinn, I. V. L. Clarkson, B. Moran and B. N. Vellambi, \emph{Polynomial phase estimation by phase unwrapping}, \href{https://arxiv.org/abs/1211.0374}{arXiv:1211.0374v1} (2012).
+\bibitem{llb} Y. Li, K. Lee and Y. Bresler, \emph{Optimal Sample Complexity for Blind Gain and Phase Calibration}, \href{https://arxiv.org/abs/1512.07293}{arXiv:1512.07293} (2015).
+\bibitem{llb2} Y. Li, K. Lee and Y. Bresler, \emph{A Unified Framework for Identifiability Analysis in Bilinear Inverse Problems with Applications to Subspace and Sparsity Models}, \href{https://arxiv.org/abs/1501.06120}{arXiv:1501.06120} (2015).
+\bibitem{dft} Mathlib community, \emph{Mathlib.Analysis.Fourier.ZMod}, \href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Fourier/ZMod.html}{cyclic discrete Fourier transform and inverse documentation}.
+\end{thebibliography}
+\end{document}

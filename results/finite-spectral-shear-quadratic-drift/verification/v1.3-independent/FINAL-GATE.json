@@ -1,0 +1,44 @@
+{
+  "decision": "PASS_FROZEN_SCOPE",
+  "checked_UTC": "2027-01-01T14:12:40.212835+00:00",
+  "input_formal_sha256": "e7bd51eea99bbb2ccb15a1b9e4ff128a0769360b12f4ef9e1fe8c7cd7233c5f3",
+  "final_candidate": {
+    "calibration-addendum-final-candidate.tex": {
+      "sha256": "9311095166f7e4efc2f1426b74fc9ffdb95aa05610d85974311fabcb649ebc54",
+      "bytes": 24314
+    },
+    "calibration-addendum-final-candidate.pdf": {
+      "sha256": "883214931793caa26764b0bdbddd7b83c958e7674125f7a41dbcaaf730369670",
+      "bytes": 383994
+    },
+    "final-v13-addendum-candidate.zip": {
+      "sha256": "db912798085ae5232393241e274c579c0f4ace1bc89f1d47aa7ffac4973449fe",
+      "bytes": 384185
+    }
+  },
+  "compiled_archive_units": 62,
+  "unchanged_original_deps": 38,
+  "mathematical_modules_new": 23,
+  "archive_audit_units": 1,
+  "num_archive_sha_manifest_entries": 132,
+  "all_name_audit": 536,
+  "all_named_theorems": 278,
+  "new_name_audit": 123,
+  "new_named_theorems": 64,
+  "archive_logs_byte_identical": 62,
+  "additional_private_supplement_theorems": [
+    "singleDC_equiv",
+    "raw_strict_threshold",
+    "registered_real_alias",
+    "no_real_bound"
+  ],
+  "all_axioms_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "no_sorry_admit_custom_axioms": true,
+  "conditional_toy": false,
+  "claim": "Closed-disk finite-architecture deterministic attainable circular radii; both A/B small-noise regimes, B threshold lower bound, specified registered source, and unwrapped nonidentifiability only.",
+  "public_actions": false
+}

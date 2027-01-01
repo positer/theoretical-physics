@@ -1,0 +1,5 @@
+'ColdGate.singleDC_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColdGate.raw_strict_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColdGate.registered_real_alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColdGate.no_real_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0

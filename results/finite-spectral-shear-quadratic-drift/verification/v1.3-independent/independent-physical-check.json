@@ -1,0 +1,47 @@
+[
+  {
+    "delta": 0,
+    "alpha": 0,
+    "eta": 0.0,
+    "coordinate_checks": 1125,
+    "peak_direct_vs_factor": 1.4210854715202004e-14,
+    "peak_direct_vs_section": 1.4210854715202004e-14,
+    "max_static_coherence": 1.0
+  },
+  {
+    "delta": 0.016,
+    "alpha": 0.086,
+    "eta": 0.07215098508409303,
+    "coordinate_checks": 1125,
+    "peak_direct_vs_factor": 1.4210854715202004e-14,
+    "peak_direct_vs_section": 0.07215098508409522,
+    "max_static_coherence": 0.9998976021845147
+  },
+  {
+    "delta": 0.094,
+    "alpha": 0.094,
+    "eta": 0.07884376960247494,
+    "coordinate_checks": 1125,
+    "peak_direct_vs_factor": 1.4210854715202004e-14,
+    "peak_direct_vs_section": 0.07884376960247765,
+    "max_static_coherence": 0.9964682017301323
+  },
+  {
+    "delta": 0.51,
+    "alpha": 0.09,
+    "eta": 0.07549798132632927,
+    "coordinate_checks": 1125,
+    "peak_direct_vs_factor": 1.4210854715202004e-14,
+    "peak_direct_vs_section": 0.07549798132633168,
+    "max_static_coherence": 0.9967621864095954
+  },
+  {
+    "delta": 1.2,
+    "alpha": 0.73,
+    "eta": 0.5601704934031062,
+    "coordinate_checks": 1125,
+    "peak_direct_vs_factor": 1.4210854715202004e-14,
+    "peak_direct_vs_section": 0.5601704934031078,
+    "max_static_coherence": 0.7961395218758962
+  }
+]
