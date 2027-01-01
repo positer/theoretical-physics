@@ -1,0 +1,26 @@
+import GapBracket
+#print axioms ExplicitTwoGap.three_chord_lower
+#print axioms ExplicitTwoGap.x0
+#print axioms ExplicitTwoGap.x1
+#print axioms ExplicitTwoGap.x2
+#print axioms ExplicitTwoGap.y0
+#print axioms ExplicitTwoGap.y1
+#print axioms ExplicitTwoGap.y2
+#print axioms ExplicitTwoGap.xs
+#print axioms ExplicitTwoGap.ys
+#print axioms ExplicitTwoGap.halfWidths
+#print axioms ExplicitTwoGap.radii
+#print axioms ExplicitTwoGap.pairwise_separation
+#print axioms ExplicitTwoGap.physical_two_gap
+#print axioms ExplicitTwoGap.attained_gap
+#print axioms ExplicitTwoGap.upperMargin
+#print axioms ExplicitTwoGap.upperRisk
+#print axioms ExplicitTwoGap.ep1
+#print axioms ExplicitTwoGap.ep2
+#print axioms ExplicitTwoGap.upperProbe1
+#print axioms ExplicitTwoGap.upperProbe2
+#print axioms ExplicitTwoGap.splitG
+#print axioms ExplicitTwoGap.upper_physical_bool
+#print axioms ExplicitTwoGap.upperMenu
+#print axioms ExplicitTwoGap.upper_physical_fin
+#print axioms ExplicitTwoGap.optimal_bracket

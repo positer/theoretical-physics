@@ -61,3 +61,23 @@ The proof says nothing about arbitrary noise models, adaptive protocols, a sharp
 Use a Linux/macOS-compatible shell, Git, Python 3, Lean 4.36.0, a clean checkout of Mathlib at the pinned commit, and the eight locked dependencies. Prepare Mathlib caches in the normal way, then run `bash verification/replay.sh /absolute/path/to/mathlib4` from this partition. The script builds from a fresh source-only directory and checks the audited axioms. The mathematical source dependency closure includes the preceding single-read note (DOI 10.5281/zenodo.25751163; [fixed public source](https://github.com/positer/theoretical-physics/tree/dbaeba35a31c2f69c1eecb28d8c1636d2a844389/results/quartic-two-atom-optimal-recovery)). No dependencies or compiled object caches are redistributed.
 
 Rights and attribution: see unchanged per-file rights in NOTICE.md. Shi Pu (project maintainer/editor) provided technical integration direction. AI participated in refining the propositions, integrating proof details, preparing text and Lean formalization, and separate review. Classical Markov/Gusev/Shadrin support results and general common-data methods are attributed as prior work.
+
+# Version 1.4: explicit two-read excess bracket
+
+Theorem 6 uses the same actual experiment and rational noise as Theorem 3. Let r0=1230805723/84809006028 be the all-probe minimax error at epsilon0=87914694500000000/133165157503793247. With R2 the infimum over all fixed pairs of genuine bounded quartic probes, the full kernel result is 371954/10^14 < R2-r0 <= 371956/10^14. Width 2/10^14; no exact optimizing coefficients, other noise interval, stochastic or adaptive claim.
+
+| Manuscript | Lean interface |
+|---|---|
+| Exact all-probe risk and prior 3-read equality | `FiniteMenuPhase.ThreePoint.exact_minimum_three` |
+| Minimum fixed pair attained | `FixedMenuGap.optimum_attained` |
+| Lower bracket, any genuine fixed pair, actual arbitrary decoder | `ExplicitTwoGap.physical_two_gap`, `attained_gap` in GapCertificates |
+| Upper bracket, concrete two actual bounded quartic probes | `ExplicitTwoGap.upper_physical_fin` in GapBracket, with previous `twoGateClosed`, actual four rational endpoint inequalities |
+| Both bounds, attained actual optimum | `ExplicitTwoGap.optimal_bracket` in GapBracket |
+
+The paper's alternative Bernstein upper proof is checked by the supplied `v1.4-certificate/certificate.py` with exact rational arithmetic. Its lower margins are exact, not inferred from rounded decimals. Both proofs address the true real interval-bounded probes and the true closed deterministic error model; no discretized menus are substituted.
+
+The source-only closure adds GapCertificates, GapBracket, and GapBracketAudit to the byte-identical 50 inherited units under Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. The actual 53-target replay returned EXIT0. 25 new named declarations (8 theorems) were printed; only propext, Classical.choice and Quot.sound. See `v1.4-order.txt`, `v1.4-declarations.tsv`, `v1.4-axioms.log`, `v1.4-clean-receipt.log`, and `v1.4-formal-checkpoint.zip` for all compiled source, manifest, logs and self-contained replay. No compiler, caches or compiled project objects included.
+
+Classical polynomial support bounds, optimal recovery, continuity and compactness are retained with attribution. The revision tightens the exact same model at the old rational point, not a new general model or new independent article. No human peer review or originality claim.
+
+Independent publication-level AI review: [review](v1.4-independent-review.md) and [self-contained replay evidence](v1.4-independent-publication-gate.zip). All 53 units independently replayed, every module log matched the originating package, and an additional theorem checked the original priors, observations and decoder quantifiers. Not human peer review.
