@@ -2,6 +2,8 @@
 
 **Version 1.2 — project technical note.** Maintainer/editor: Pu, Shi.
 
+**Zenodo archive (version 1.2):** [DOI 10.5281/zenodo.25863526](https://doi.org/10.5281/zenodo.25863526); [all versions](https://doi.org/10.5281/zenodo.25829998); [fixed v1.2 publication commit](https://github.com/positer/theoretical-physics/tree/6b6ff98ded7101a1461354b452a46792d4652b97/results/finite-spectral-shear-quadratic-drift).
+
 **Previous Zenodo archive (version 1.1):** [DOI 10.5281/zenodo.25835834](https://doi.org/10.5281/zenodo.25835834); [all versions](https://doi.org/10.5281/zenodo.25829998); [fixed v1.1 publication commit](https://github.com/positer/theoretical-physics/tree/0e3dd090b27f15d1956735915ac164c1353c29d1/results/finite-spectral-shear-quadratic-drift).
 
 **Previous Zenodo archive (version 1.0):** [DOI 10.5281/zenodo.25829999](https://doi.org/10.5281/zenodo.25829999). Archived source: [fixed publication commit](https://github.com/positer/theoretical-physics/tree/7e0f8f6cbcbf1f8d37dd77d9ac28271f8af0f554/results/finite-spectral-shear-quadratic-drift).
