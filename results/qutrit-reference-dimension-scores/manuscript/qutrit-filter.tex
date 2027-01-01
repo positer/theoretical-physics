@@ -1,0 +1,334 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Three exact reference-dimension scores for a finite qutrit channel},pdfauthor={Pu, Shi (project maintainer and editor)}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Id}{\operatorname{id}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{Three exact reference-dimension scores\\for a finite qutrit channel}
+\author{Project technical note\\Pu, Shi (project maintainer and editor)}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a specified seven-Kraus qutrit channel and the identity channel,
+we maximize a signed one-shot detector contrast over finite ensembles
+of normalized input vectors with reference dimension $r$ and arbitrary
+finite contraction filters. The exact scores for $r=1,2,3$ are
+$7/9,17/18,1$. We give elementary matching upper bounds and explicit
+witnesses, including a rank-two projection argument, and identify
+a 21-setting averaged realization of the same channel. The
+finite-dimensional optimization and realization are accompanied by
+Lean~4 formal proofs with the precise scope listed below. This is
+an explicit benchmark within established channel-discrimination
+theory, not a priority or general novelty claim.
+\end{abstract}
+
+\section{The finite optimization problem}
+Let $d=(1,\omega,\bar\omega)$ with
+$\omega=-1/2+i\sqrt{3}/2$, and let $D=\operatorname{diag}(d)$.
+Write $E_{ji}=\ket j\bra i$ with indices $i,j\in\{0,1,2\}$.
+Define
+\begin{equation}\label{eq:channel}
+  \E(\rho)=\frac{1}{3}\left(D\rho D^\dagger
+      +\sum_{i\ne j} E_{ji}\rho E_{ji}^\dagger\right).
+\end{equation}
+The seven Kraus operators are $D/\sqrt{3}$ and
+$E_{ji}/\sqrt{3}$ for $i\ne j$. Complete positivity follows
+from this representation, and trace preservation follows from
+$D^\dagger D=I_3$ and
+$\sum_{i\ne j}E_{ji}^\dagger E_{ji}=2I_3$.
+
+Identify a system-reference vector with its coefficient matrix
+$\psi\in\C^{3\times r}$, normalized by $\|\psi\|_{\HS}^2=1$;
+system operation $K$ acts by $K\psi$.
+Use the inner product linear in its first argument,
+$\ip{a}{b}=\sum_{i,\alpha}a_{i\alpha}\overline{b_{i\alpha}}$.
+A finite detector is a family of matrices $f=(f_1,\ldots,f_s)$
+with the contraction condition
+\begin{equation}\label{eq:filter}
+ \left\|\sum_{k=1}^s c_k f_k\right\|_{\HS}^2
+       \leq \sum_{k=1}^s |c_k|^2
+       \quad(c\in\C^s).
+\end{equation}
+Set
+\begin{align}
+ P_f(K,\psi)&=\sum_k |\ip{K\psi}{f_k}|^2,\\
+ C_f(\psi)&=P_f(I,\psi)-\tfrac13
+           \left(P_f(D,\psi)+\sum_{i\ne j}P_f(E_{ji},\psi)\right).
+ \label{eq:filter-score}
+\end{align}
+The same detector is used for both channel alternatives and every
+input in the ensemble. For a finite ensemble of unit vectors
+$\psi_1,\ldots,\psi_n$ and weights $w_\ell\ge0$,
+$\sum_\ell w_\ell=1$, the score is
+$C(f;w,\psi)=\sum_\ell w_\ell C_f(\psi_\ell)$.
+Let $\mathcal S_r$ be the set of these scores, for all finite
+$n,s$ and all data satisfying the stated conditions.
+
+\begin{theorem}\label{thm:main}
+The sets $\mathcal S_1,\mathcal S_2,\mathcal S_3$ have greatest
+elements $7/9,17/18,1$, respectively.
+\end{theorem}
+
+The statement concerns a fixed channel and identity, with a single
+use and a fixed reference dimension. It does not optimize over channels,
+control protocols, bath couplings, or adaptive sequences.
+
+\section{Upper bounds for unit input and test vectors}
+For unit matrices $\psi,\phi\in\C^{3\times r}$ put
+$X=\psi\phi^\dagger$. A single detector row $\phi$ gives the signed score
+\begin{equation}\label{eq:q}
+ Q(\psi,\phi)=|\tr X|^2-
+ \frac{|u|^2+\sum_{i\ne j}|X_{ij}|^2}{3},
+ \qquad u=\tr(DX).
+\end{equation}
+Indeed $\ip{I\psi}{\phi}=\tr X$,
+$\ip{D\psi}{\phi}=u$ and
+$\ip{E_{ji}\psi}{\phi}=X_{ij}$.
+A common phase of a test vector leaves the score unchanged, so
+assume $t=\tr X$ is real and $0\le t\le1$.
+The last bound is Cauchy--Schwarz. Let $v=\tr(D^\dagger X)$.
+The three unnormalized Fourier sums of the diagonal of $X$ satisfy
+\[
+ t^2+|u|^2+|v|^2=3\sum_i|X_{ii}|^2.
+\]
+Thus
+\begin{equation}\label{eq:parseval}
+ Q=\frac{10t^2-2|u|^2+|v|^2}{9}
+       -\frac{\|X\|_{\HS}^2}{3}.
+\end{equation}
+
+\begin{lemma}\label{lem:defect}
+For unit $\psi,\phi$ with real overlap $t$, one has
+$|v|^2-2|u|^2\le8(1-t^2)$.
+\end{lemma}
+\begin{proof}
+Write $\delta=\phi-t\psi$, so
+$\|\delta\|_{\HS}^2=1-t^2$.
+The terms proportional to $t$ cancel in the difference
+\[
+ v-\bar u=\ip{D^\dagger\psi}{\delta}
+            -\ip{D^\dagger\delta}{\psi}.
+\]
+Both terms on the right have absolute value at most
+$\sqrt{1-t^2}$ by Cauchy--Schwarz and unitarity of $D$.
+Consequently $|v|\le |u|+2\sqrt{1-t^2}$.
+Using $(a+b)^2-2a^2\le2b^2$ for $a,b\ge0$ proves the assertion.
+\end{proof}
+
+For $r=1$, $X$ is an outer product of two unit vectors, hence
+$\|X\|_{\HS}^2=1$. Substitution in \eqref{eq:parseval} gives
+\[
+ Q\le\frac89+\frac29t^2-\frac13\le\frac79.
+\]
+For $r=2$, the rank of $X$ is at most two. Choose a unit vector
+$k\in\ker X$ and set $P=I-kk^\dagger$.
+Then $XP=X$, $\|P\|_{\HS}^2=\tr P=2$, and
+$\tr(XP^\dagger)=\tr X$. Hilbert--Schmidt Cauchy--Schwarz yields
+$t^2\le 2\|X\|_{\HS}^2$. In particular,
+\[
+ Q\le\frac89+\left(\frac29-\frac16\right)t^2\le\frac{17}{18}.
+\]
+This argument allows singular or nonnormal $X$ and does not
+assume $\phi=\psi$. For $r=3$, \eqref{eq:q} directly
+gives $Q\le t^2\le1$.
+
+\section{Extension to arbitrary finite contraction filters}
+Let $V_r$ be the bound just established for a pair of unit vectors.
+For an arbitrary test $g$ and unit $\psi$, homogeneity implies
+$Q(\psi,g)\le V_r\|g\|_{\HS}^2$, including $g=0$.
+Fix an admissible filter $f$. Define
+\[
+ a_k=\ip{\psi}{f_k},\qquad A=\sum_k|a_k|^2,
+ \qquad g=\sum_k a_k f_k.
+\]
+Then $\|g\|_{\HS}^2\le A$ by \eqref{eq:filter},
+and $\ip{\psi}{g}=A$.
+For every matrix $K$,
+\[
+ |\ip{K\psi}{g}|^2
+ =\left|\sum_k \bar a_k\ip{K\psi}{f_k}\right|^2
+ \le A P_f(K,\psi).
+\]
+Since all subtracted terms in \eqref{eq:filter-score} have
+nonnegative coefficients, these inequalities give
+\[
+ A C_f(\psi)\le Q(\psi,g)\le
+ V_r\|g\|_{\HS}^2\le V_r A.
+\]
+If $A>0$ we divide by $A$; if $A=0$ the score is nonpositive.
+Thus $C_f(\psi)\le V_r$ in every case, with no restriction on the
+number of detector rows or on their individual directions.
+Averaging with nonnegative normalized ensemble weights
+preserves the bound.
+
+\section{Attainment at all three reference dimensions}
+Set $z=\sqrt3/6$ and choose input matrices
+\begin{equation}\label{eq:witness}
+ \psi_1=\frac{1}{\sqrt3}\begin{pmatrix}1\\1\\1\end{pmatrix},\quad
+ \psi_2=\begin{pmatrix}1/2&z\\-1/2&z\\0&-2z\end{pmatrix},
+ \quad\psi_3=\frac{I_3}{\sqrt3}.
+\end{equation}
+For each $r$, take the one-element ensemble of $\psi_r$
+and the one-row filter $f=(\psi_r)$. The diagonal entries
+of $X_r=\psi_r\psi_r^\dagger$ are all $1/3$ and its
+off-diagonal entries are constant $b_r$ with
+$b_1=1/3$, $b_2=-1/6$, and $b_3=0$.
+In particular $\tr X_r=1$, so each input is unit, its one-row
+filter is a contraction, and $\tr(DX_r)=0$.
+Equation \eqref{eq:q} gives $Q(\psi_r,\psi_r)=1-2b_r^2$,
+which equals $V_r$ in every case.
+Together with the bounds in Sections 2 and 3, this proves
+Theorem~\ref{thm:main}.
+
+\section{A finite averaged realization}
+The following is one precise implementation of the channel
+\eqref{eq:channel} at the matrix level. It concerns averaged
+outputs, with the setting label discarded.
+Let
+\[
+ U=\frac1{\sqrt3}
+ \begin{pmatrix}1&1&1\\1&\omega&\bar\omega\\
+ \omega&1&\bar\omega\end{pmatrix},
+ \qquad
+ \zeta=e^{2\pi i/21},\qquad
+ G_m=\operatorname{diag}(1,\zeta^m,\zeta^{4m})
+ \quad(0\le m<21).
+\]
+Here $U$ is the unitary three-point Fourier matrix multiplied
+on the left by $\operatorname{diag}(1,1,\omega)$.
+Its diagonal is $d/\sqrt3$, and all entries have modulus
+$1/\sqrt3$.
+Use $G_m U G_m^\dagger$ with uniform $m$.
+The six directed differences of the marks $0,1,4$ are
+$\pm1,\pm3,\pm4$, all distinct and nonzero modulo 21.
+Distinct characters of this finite cyclic group are orthogonal.
+In the average of $(G_mUG_m^\dagger)\rho(G_mUG_m^\dagger)^\dagger$,
+the three diagonal entries therefore retain their mutual cross
+terms, whereas each off-diagonal entry retains only its own
+squared-amplitude contribution. The average is precisely
+\eqref{eq:channel}, also when the reference factor is left untouched.
+Tensoring $U$ with a spectator bath identity $I_2$ and initializing
+that bath to $I_2/2$ leaves this calculation unchanged upon its trace.
+The construction is an exact finite matrix realization, not
+an experimental hardware performance claim. In particular,
+no conclusion is implied for a selected, unaveraged setting or a
+detector with access to the setting label.
+
+\section{Operational interpretation and established context}
+For a filter $f$, the matrix $M_f=\sum_k\ket{f_k}\bra{f_k}$
+satisfies $0\le M_f\le I$ by \eqref{eq:filter}. Conversely,
+a spectral factorization represents any effect $0\le M\le I$
+in this form. Any finite-dimensional density matrix is a finite
+ensemble of unit vectors. These textbook correspondences show
+that the maximum signed contrast is the trace distance (one half
+of the trace norm of the output difference), optimized over
+reference-$r$ inputs;
+the sign is fixed to identity minus $\E$, with the complementary
+effect available. With equal priors the optimal guessing
+probability is $(1+V_r)/2$.
+
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Reference dimension & Maximum contrast & Equal-prior guessing probability\\
+\midrule
+$1$ & $7/9$ & $8/9$\\
+$2$ & $17/18$ & $35/36$\\
+$3$ & $1$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The general hierarchy of ancilla-restricted channel
+distinguishabilities is established; see Bae and Chru\'sci\'nski,
+Eqs.~(7)--(8) \cite{bae}. Distinct exact reference-dimension
+hierarchies are known: for example, Puzzuoli and Watrous,
+Eq.~(33), give $1/2+\min(n,m)/(2n)$ as the guessing probability
+for a particular prior and the Werner--Holevo channels \cite{puzzuoli}.
+The channel in \eqref{eq:channel} is itself a generalized Pauli
+channel. If $T\ket i=\ket{i+1\pmod3}$, character averaging yields
+\[
+ \E(\rho)=\tfrac13 D\rho D^\dagger+
+  \tfrac19\sum_{a=1}^2\sum_{b=0}^2
+           (T^aD^b)\rho(T^aD^b)^\dagger .
+\]
+The identity and these seven Weyl operators are pairwise
+orthogonal in the Hilbert--Schmidt inner product.
+Perfect discrimination at $r=3$ is already a consequence of
+Sacchi's general result, Eqs.~(17)--(19) \cite{sacchi},
+or the criterion of Li and Qiu \cite{li}.
+The present calculation supplies explicit finite-filter bounds
+and exact intermediate and unassisted scores for this fixed
+channel, alongside their machine-checkable finite-matrix
+form. It is not a claim that reference assistance or its
+hierarchy is new, or that the exact example has not previously
+appeared elsewhere.
+
+\section{Formal scope and provenance}
+The companion Lean~4 source uses complex coefficient matrices,
+finite sums, and squared norms. Its central statement,\par\smallskip
+\hspace{1em}\texttt{NTag.Qutrit.arbitrary\_filter\_maxima},\par\smallskip
+is
+\[
+ \begin{aligned}
+ &\operatorname{IsGreatest}(\mathcal S_1,7/9),\\[-1pt]
+ &\operatorname{IsGreatest}(\mathcal S_2,17/18),\\[-1pt]
+ &\operatorname{IsGreatest}(\mathcal S_3,1).
+ \end{aligned}
+\]
+Here $\mathcal S_r$ means the set \texttt{EnsembleScores r},
+defined by finite normalized pure ensembles and contraction
+filters, not an assumed operator-trace-norm identity.
+The companion theorem
+\par\smallskip\hspace{1em}\texttt{NTag.Qutrit.raw\_all\_measurements}\par\smallskip
+proves the corresponding exact values for the averaged matrix
+realization, where the detector contrast is given by actual
+matrix entries. The conventional effect-factorization,
+density-operator spectral and Helstrom interpretation in
+Section 6 is mathematical context, rather than a claim of a
+compiled general trace-norm API. No nonzero evolution-parameter
+asymptotics, optimizer classification, or statement about a
+general physical apparatus is included in the formal claim.
+The accompanying scope map gives explicit declaration names.
+
+Pu, Shi provided the direction for technical integration and is
+the project maintainer/editor. AI tools participated in and refined
+the formulation of propositions, completed and integrated mathematical
+proofs and derivations, constructed Lean~4 formalizations, and performed
+independent AI-agent checks. Machine checking is not human peer review.
+This technical note does not grant an additional reuse license.
+
+\begin{thebibliography}{9}
+\bibitem{sacchi}
+M.~F. Sacchi, \emph{Optimal discrimination of quantum operations},
+Phys. Rev. A \textbf{71}, 062340 (2005).
+\href{https://arxiv.org/abs/quant-ph/0505183}{arXiv:quant-ph/0505183}.
+\bibitem{puzzuoli}
+D.~Puzzuoli and J.~Watrous, \emph{Ancilla dimension in quantum channel
+discrimination}, Ann. Henri Poincar\'e \textbf{18}, 1153--1184 (2017).
+\href{https://arxiv.org/abs/1604.08197}{arXiv:1604.08197}.
+\bibitem{bae}
+J.~Bae and D.~Chru\'sci\'nski, \emph{Operational characterization of
+divisibility of dynamical maps}, Phys. Rev. Lett. \textbf{117}, 050403 (2016).
+\href{https://arxiv.org/abs/1601.05522}{arXiv:1601.05522}.
+\bibitem{li}
+L.~Li and D.~Qiu, \emph{Optimal discrimination between quantum operations}.
+\href{https://arxiv.org/abs/0705.2549}{arXiv:0705.2549} (2007).
+\end{thebibliography}
+\end{document}

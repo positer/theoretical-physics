@@ -39,6 +39,8 @@ Eighth project technical note: [when two endpoints certify minimax regret](resul
 
 Ninth project technical note: [five-frame recovery under quadratic receiver drift](results/finite-spectral-shear-quadratic-drift/README.md). Version 1.2 extends the exact scalar minimax comparison to the full post-DFT coefficient record in the stated unknown-absolute-gain model, with a genuine six-mode shared source. 48 clean independently replayed units; no joint matrix/shear, calibrated absolute gain, or continuum claim. DOI [10.5281/zenodo.25863526](https://doi.org/10.5281/zenodo.25863526); [prior v1.1](https://doi.org/10.5281/zenodo.25835834).
 
+Tenth project technical note: [three exact reference-dimension scores for a finite qutrit channel](results/qutrit-reference-dimension-scores/README.md). For this fixed finite R=0 channel, exact scores 7/9, 17/18 and 1 for reference dimensions 1, 2 and 3, with a 21-setting averaged matrix realization; 15 fresh independently replayed Lean units. Not a claim of general hierarchy novelty or physical hardware performance.
+
 ## 中文说明
 
 本仓库仅发布经过完整独立审查与 Lean 4 核验的理论物理手稿及对应形式化代码。按独立成果分区存放，每项成果的论文、Lean4 项目和核验记录集中于同一分区；尚未完成核验的材料不公开。

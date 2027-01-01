@@ -1,0 +1,5 @@
+# Provenance, contribution and scope
+
+Pu, Shi provided the technical-integration direction and maintains/edits the project. AI tools participated in and refined proposition construction, completed and integrated mathematical proofs and derivations, constructed Lean 4 formalizations, and performed independent AI-agent checks. These checks are not human peer review.
+
+The mathematical context cites Sacchi (quant-ph/0505183), Puzzuoli–Watrous (1604.08197), Bae–Chruściński (1601.05522), and Li–Qiu (0705.2549). The note does not claim priority or a general new reference-resource theorem. Only the fixed finite R=0 benchmark and its averaged matrix realization are released. The formal source is a minimal closure and imports public Lean/mathlib at the pinned versions. Their existing upstream licenses remain applicable; the note does not grant an additional reuse license.
