@@ -1,0 +1,6 @@
+'SACQTwoRead.FiniteNoise.Switch.rightContrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Switch.supportScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Switch.branchOptimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Switch.edgeInvisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Switch.trueZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Switch.upperBranch' depends on axioms: [propext, Classical.choice, Quot.sound]

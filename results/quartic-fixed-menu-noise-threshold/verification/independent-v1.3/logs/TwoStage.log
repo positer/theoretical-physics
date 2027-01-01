@@ -1,0 +1,4 @@
+'SACQTwoRead.twoStageModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.adaptiveTwoCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.cellBadChord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.twoReadExactBridge' depends on axioms: [propext, Classical.choice, Quot.sound]

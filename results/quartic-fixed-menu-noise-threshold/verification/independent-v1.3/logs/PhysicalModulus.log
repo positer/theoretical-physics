@@ -1,0 +1,6 @@
+'FixedMenuGap.read_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedMenuGap.rfun_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedMenuGap.chord_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedMenuGap.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedMenuGap.menu_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedMenuGap.noise_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]

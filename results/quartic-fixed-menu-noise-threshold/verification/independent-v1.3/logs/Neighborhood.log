@@ -1,0 +1,5 @@
+'SACQTwoRead.FiniteNoise.Lower.bothNear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Lower.strictInteriorChord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Lower.betaStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Lower.evSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Lower.gains' depends on axioms: [propext, Classical.choice, Quot.sound]

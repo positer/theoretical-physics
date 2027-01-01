@@ -1,0 +1,2 @@
+'FixedMenuGap.optimum_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedMenuGap.uniform_two_read_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

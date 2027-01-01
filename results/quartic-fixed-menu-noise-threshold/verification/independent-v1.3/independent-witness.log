@@ -1,0 +1,4 @@
+'IndependentGate.exact_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentGate.physical_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentGate.noise_monotone_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentGate.minimax_is_attained_physical' depends on axioms: [propext, Classical.choice, Quot.sound]

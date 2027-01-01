@@ -1,0 +1,5 @@
+'FixedMenuGap.strength_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedMenuGap.half_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedMenuGap.cost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedMenuGap.risk_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedMenuGap.continuous_risk' depends on axioms: [propext, Classical.choice, Quot.sound]

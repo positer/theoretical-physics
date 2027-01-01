@@ -1,0 +1,5 @@
+'SACQOuter.repr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.zvalid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.outerCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]

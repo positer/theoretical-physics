@@ -8,7 +8,7 @@ cmp "$root/lean/lean-toolchain" "$m/lean-toolchain"
 work=$(mktemp -d "${TMPDIR:-/tmp}/quartic-three-XXXXXXXX")
 mkdir -p "$work/logs"
 cp "$root"/lean/*.lean "$work"
-cp "$root/verification/order.txt" "$work"
+cp "$root/verification/v1.3-order.txt" "$work/order.txt"
 cd "$m"
 lake env bash -ec '
  exe=$(command -v lean)

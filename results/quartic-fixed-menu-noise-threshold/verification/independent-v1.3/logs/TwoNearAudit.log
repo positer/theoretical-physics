@@ -1,0 +1,136 @@
+SACQTwoRead.FiniteNoise.TwoNear.width (v : ℝ) : ℝ
+'SACQTwoRead.FiniteNoise.TwoNear.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.num (v : ℝ) : ℝ
+'SACQTwoRead.FiniteNoise.TwoNear.num' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.den (v : ℝ) : ℝ
+'SACQTwoRead.FiniteNoise.TwoNear.den' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.s (v : ℝ) : ℝ
+'SACQTwoRead.FiniteNoise.TwoNear.s' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.eps (v : ℝ) : ℝ
+'SACQTwoRead.FiniteNoise.TwoNear.eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.splitAt (v : ℝ) : ℝ
+'SACQTwoRead.FiniteNoise.TwoNear.splitAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.yN (v g : ℝ) : ℝ
+'SACQTwoRead.FiniteNoise.TwoNear.yN' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.amp (v : ℝ) : ℝ
+'SACQTwoRead.FiniteNoise.TwoNear.amp' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.polynomialP (v g : ℝ) : ℝ
+'SACQTwoRead.FiniteNoise.TwoNear.polynomialP' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.polynomialQ (v g : ℝ) : ℝ
+'SACQTwoRead.FiniteNoise.TwoNear.polynomialQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.leftSlope {v : ℝ} (lv : 11 / 50 ≤ v) (uv : v ≤ 6 / 25) : 0 < polynomialP v SACQActual.L
+'SACQTwoRead.FiniteNoise.TwoNear.leftSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.middleP {v : ℝ} (lv : 11 / 50 ≤ v) (uv : v ≤ 6 / 25) : 0 < polynomialP v (splitAt v)
+'SACQTwoRead.FiniteNoise.TwoNear.middleP' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.middleQ {v : ℝ} (lv : 11 / 50 ≤ v) (uv : v ≤ 6 / 25) : 0 < polynomialQ v (splitAt v)
+'SACQTwoRead.FiniteNoise.TwoNear.middleQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.splitRoom {v : ℝ} (lv : 11 / 50 ≤ v) (uv : v ≤ 6 / 25) :
+  0 < (SACQActual.H - splitAt v) * den v - num v
+'SACQTwoRead.FiniteNoise.TwoNear.splitRoom' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.monoZ {v : ℝ} (lv : 11 / 50 ≤ v) (uv : v ≤ 6 / 25) :
+  0 < SACQHardware.z3 v - 3 * SACQHardware.z4 v / 2
+'SACQTwoRead.FiniteNoise.TwoNear.monoZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.twoGateClosed {p q : SACQTwoRead.Probe} {k ε split : ℝ} (kp : 0 < k)
+  (hsL : SACQActual.L ≤ split) (hsR : split ≤ SACQActual.H - k) (aA : 0 ≤ p.A) (aB : 3 * p.A / 2 < p.B) (bA : 0 ≤ q.A)
+  (bB : 3 * q.A / 2 < q.B) (lp : 2 * ε ≤ SACQTwoRead.FiniteNoise.Lower.obsGap SACQActual.Z p.B p.A k SACQActual.L)
+  (mp : 2 * ε ≤ SACQTwoRead.FiniteNoise.Lower.obsGap SACQActual.Z p.B p.A k split)
+  (mq : 2 * ε ≤ SACQTwoRead.FiniteNoise.Lower.obsGap SACQActual.Z q.B q.A k split)
+  (rq : 2 * ε ≤ SACQTwoRead.FiniteNoise.Lower.obsGap SACQActual.Z q.B q.A k (SACQActual.H - k)) :
+  SACQTwoRead.FiniteNoise.feasibleFor (SACQTwoRead.FiniteNoise.Lower.two p q) ε (k / 32)
+'SACQTwoRead.FiniteNoise.TwoNear.twoGateClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.basicBounds {v : ℝ} (lo : 11 / 50 ≤ v) (hi : v ≤ 6 / 25) :
+  0 < width v ∧
+    width v < 3 / 2 ∧
+      0 < s v ∧
+        s v < 1 ∧
+          0 < den v ∧
+            0 < num v ∧ 0 < SACQHardware.zc v ∧ 0 ≤ SACQOuter.zA v ∧ 3 * SACQOuter.zA v / 2 < SACQOuter.zB v ∧ 0 ≤ eps v
+'SACQTwoRead.FiniteNoise.TwoNear.basicBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.calibration {v : ℝ} (d : 0 < width v) :
+  SACQTwoRead.FiniteNoise.Lower.k0 (s v) = num v / den v ∧
+    SACQClosed.rho (s v) = width v ∧ 2 * eps v = SACQOuter.Cr (s v) (SACQOuter.zB v) (SACQOuter.zA v)
+'SACQTwoRead.FiniteNoise.TwoNear.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.gapPidentity {g n x : ℝ} (hp : 0 < g) (dn : 0 < n) (xp : 0 < x) :
+  SACQChord.gap SACQActual.Z 4 0 (x / n) g = x / (g * (g * n + x))
+'SACQTwoRead.FiniteNoise.TwoNear.gapPidentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.gapQidentity {g n x c a b : ℝ} (hp : 0 < g) (dn : 0 < n) (xp : 0 < x) (cp : 0 < c) :
+  SACQChord.gap SACQActual.Z (b / c) (a / c) (x / n) g =
+    x * ((b + 15 / 4 * a) * g * (g * n + x) - a * (g * n + x + g * n)) / (4 * c * (g * (g * n + x)) ^ 2)
+'SACQTwoRead.FiniteNoise.TwoNear.gapQidentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.budget {v : ℝ} (cp : 0 < SACQHardware.zc v) :
+  2 * eps v = width v * amp v / (4 * SACQHardware.zc v)
+'SACQTwoRead.FiniteNoise.TwoNear.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.leftMiddle {v g : ℝ} (lo : 11 / 50 ≤ v) (hi : v ≤ 6 / 25) (gp : 0 < g)
+  (p : 0 < polynomialP v g) : 2 * eps v ≤ SACQChord.gap SACQActual.Z 4 0 (SACQTwoRead.FiniteNoise.Lower.k0 (s v)) g
+'SACQTwoRead.FiniteNoise.TwoNear.leftMiddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.middleQuartic {v g : ℝ} (lo : 11 / 50 ≤ v) (hi : v ≤ 6 / 25) (gp : 0 < g)
+  (p : 0 < polynomialQ v g) :
+  2 * eps v ≤ SACQTwoRead.FiniteNoise.Lower.gplot v (SACQTwoRead.FiniteNoise.Lower.k0 (s v)) g
+'SACQTwoRead.FiniteNoise.TwoNear.middleQuartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.actuallyFeasible {v : ℝ} (lo : 11 / 50 ≤ v) (hi : v ≤ 6 / 25) :
+  SACQTwoRead.FiniteNoise.feasibleFor
+    (SACQTwoRead.FiniteNoise.Lower.two (SACQTwoRead.FiniteNoise.Switch.trueZ 0 ⋯ ⋯)
+      (SACQTwoRead.FiniteNoise.Switch.trueZ v ⋯ ⋯))
+    (eps v) (s v / 63)
+'SACQTwoRead.FiniteNoise.TwoNear.actuallyFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.firstRead (x : ℝ) :
+  have p := SACQTwoRead.FiniteNoise.Switch.trueZ 0 ⋯ ⋯;
+  SACQHardware.q p.c p.d p.e p.B p.A x = 4 * x ^ 3 - 3 * x
+'SACQTwoRead.FiniteNoise.TwoNear.firstRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.allMenusLower.{u_1} {ι : Type u_1} (pattern : ι → SACQTwoRead.Probe) {v r : ℝ}
+  (lo : 11 / 50 ≤ v) (hi : v ≤ 6 / 25) (h : SACQTwoRead.FiniteNoise.feasibleFor pattern (eps v) r) : s v / 63 ≤ r
+'SACQTwoRead.FiniteNoise.TwoNear.allMenusLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.exactPhysical {v : ℝ} (lo : 11 / 50 ≤ v) (hi : v ≤ 6 / 25) :
+  SACQTwoRead.FiniteNoise.minimax
+        (SACQTwoRead.FiniteNoise.Lower.two (SACQTwoRead.FiniteNoise.Switch.trueZ 0 ⋯ ⋯)
+          (SACQTwoRead.FiniteNoise.Switch.trueZ v ⋯ ⋯))
+        (eps v) =
+      s v / 63 ∧
+    SACQTwoRead.FiniteNoise.minimax id (eps v) = s v / 63 ∧ SACQTwoRead.FiniteNoise.Lower.bestTwo (eps v) = s v / 63
+'SACQTwoRead.FiniteNoise.TwoNear.exactPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.hden (v : ℝ) : ℝ
+'SACQTwoRead.FiniteNoise.TwoNear.hden' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.epsFormula {v : ℝ} (lo : 11 / 50 ≤ v) (hi : v ≤ 6 / 25) : eps v = width v / (2 * hden v)
+'SACQTwoRead.FiniteNoise.TwoNear.epsFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.hdenBounds {v : ℝ} (lo : 11 / 50 ≤ v) (hi : v ≤ 6 / 25) :
+  9 / 10 < hden v ∧ v ^ 2 ≤ 1 / 16 ∧ v ^ 4 ≤ 1 / 256
+'SACQTwoRead.FiniteNoise.TwoNear.hdenBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.epsDecreases : StrictAntiOn eps (Set.Icc (11 / 50) (6 / 25))
+'SACQTwoRead.FiniteNoise.TwoNear.epsDecreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.epsContinuous : ContinuousOn eps (Set.Icc (11 / 50) (6 / 25))
+'SACQTwoRead.FiniteNoise.TwoNear.epsContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.noiseIndexed {ε : ℝ} (lo : eps (6 / 25) ≤ ε) (hi : ε ≤ eps (11 / 50)) :
+  ∃! v, v ∈ Set.Icc (11 / 50) (6 / 25) ∧ eps v = ε
+'SACQTwoRead.FiniteNoise.TwoNear.noiseIndexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.overlap {tc : ℝ} (l : SACQBranch.lroot < tc) (u : tc < SACQBranch.uroot)
+  (zero : SACQBranch.P tc = 0) : eps (6 / 25) < SACQOuter.M tc / 2 ∧ SACQOuter.M tc / 2 < eps (11 / 50)
+'SACQTwoRead.FiniteNoise.TwoNear.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.exactNewWindow :
+  ∃ tc,
+    SACQBranch.lroot < tc ∧
+      tc < SACQBranch.uroot ∧
+        SACQBranch.P tc = 0 ∧
+          eps (6 / 25) < SACQOuter.M tc / 2 ∧
+            SACQOuter.M tc / 2 < eps (11 / 50) ∧
+              (∀ (ε : ℝ),
+                  eps (6 / 25) ≤ ε →
+                    ε < SACQOuter.M tc / 2 →
+                      ∃ v,
+                        ∃ (lv : 11 / 50 ≤ v) (uv : v ≤ 6 / 25),
+                          eps v = ε ∧
+                            SACQTwoRead.FiniteNoise.minimax
+                                  (SACQTwoRead.FiniteNoise.Lower.two (SACQTwoRead.FiniteNoise.Switch.trueZ 0 ⋯ ⋯)
+                                    (SACQTwoRead.FiniteNoise.Switch.trueZ v ⋯ ⋯))
+                                  ε =
+                                s v / 63 ∧
+                              SACQTwoRead.FiniteNoise.minimax id ε = s v / 63 ∧
+                                SACQTwoRead.FiniteNoise.Lower.bestTwo ε = s v / 63 ∧
+                                  s v / 63 < SACQTwoRead.FiniteNoise.Lower.bestOne ε) ∧
+                ∀ (ε : ℝ),
+                  eps (6 / 25) ≤ ε → SACQTwoRead.FiniteNoise.Lower.bestTwo ε = SACQTwoRead.FiniteNoise.minimax id ε
+'SACQTwoRead.FiniteNoise.TwoNear.exactNewWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+SACQTwoRead.FiniteNoise.TwoNear.endpointBrackets :
+  663372387451988 / 10 ^ 15 < eps (6 / 25) ∧
+    eps (6 / 25) < 663372387451990 / 10 ^ 15 ∧
+      668522759172414 / 10 ^ 15 < eps (11 / 50) ∧ eps (11 / 50) < 668522759172416 / 10 ^ 15
+'SACQTwoRead.FiniteNoise.TwoNear.endpointBrackets' depends on axioms: [propext, Classical.choice, Quot.sound]

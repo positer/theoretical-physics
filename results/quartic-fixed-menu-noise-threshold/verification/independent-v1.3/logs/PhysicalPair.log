@@ -1,0 +1,4 @@
+'SACQTwoRead.FiniteNoise.Lower.widthAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Lower.slightlyShorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Lower.twoGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.FiniteNoise.Lower.physicalStrict' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'SACQChord.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQChord.phiDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQChord.phiAntitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQChord.chordMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQChord.actualGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQChord.actualEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]

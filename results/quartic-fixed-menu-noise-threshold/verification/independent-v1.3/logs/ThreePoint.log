@@ -1,0 +1,2 @@
+'FiniteMenuPhase.ThreePoint.exact_three_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteMenuPhase.ThreePoint.exact_all' depends on axioms: [propext, Classical.choice, Quot.sound]

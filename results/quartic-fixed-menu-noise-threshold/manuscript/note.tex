@@ -22,11 +22,11 @@
 \setlength{\emergencystretch}{2em}
 \title{\Large\bfseries When one bounded quartic observation\\ is as informative as all of them:\\ an exact fixed-menu noise threshold}
 \author{Shi Pu \quad {\small (project maintainer and editor)}}
-\date{\small Project technical note, version 1.2 \enspace|\enspace 31 December 2026}
+\date{\small Project technical note, version 1.3 \enspace|\enspace 1 January 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
-For an unknown two-atom law on $[-1,1]$ of mean zero and second moment $1/4$, consider estimation of its Stieltjes transform at $2$. Each observation is the expectation of a freely chosen real polynomial of degree at most four, bounded by one on the full interval, plus arbitrary error in $[-\eps,\eps]$. We show that there is a sharp change in the value of additional information, at $\eps_c\simeq 0.6674170820$. For $0<\eps<\eps_c$, two fixed observations strictly improve on the best single observation; for $\eps\ge\eps_c$, a single observation attains the same minimax error as the collection of all admissible observations. The threshold is expressed algebraically using the established single-observation separation curve. The comparison, including threshold equality, has a Lean~4 formalization. We also exhibit explicit two-probe menus attaining the all-probe minimax error on a closed noise window that extends below $\eps_c$ to $\eps_*\simeq0.663372387451989$. Thus exactly two fixed probes are needed there for $\eps_*\le\eps<\eps_c$; no globally sharp two-read boundary is claimed. At one smaller, explicitly rational noise level ($\eps\simeq0.6601929224$), three preselected bounded probes attain the all-probe error, while every menu of fewer than three has strictly larger error.
+For an unknown two-atom law on $[-1,1]$ of mean zero and second moment $1/4$, consider estimation of its Stieltjes transform at $2$. Each observation is the expectation of a freely chosen real polynomial of degree at most four, bounded by one on the full interval, plus arbitrary error in $[-\eps,\eps]$. We show that there is a sharp change in the value of additional information, at $\eps_c\simeq 0.6674170820$. For $0<\eps<\eps_c$, two fixed observations strictly improve on the best single observation; for $\eps\ge\eps_c$, a single observation attains the same minimax error as the collection of all admissible observations. The threshold is expressed algebraically using the established single-observation separation curve. The comparison, including threshold equality, has a Lean~4 formalization. We also exhibit explicit two-probe menus attaining the all-probe minimax error on a closed noise window that extends below $\eps_c$ to $\eps_*\simeq0.663372387451989$. Thus exactly two fixed probes are needed there for $\eps_*\le\eps<\eps_c$; no globally sharp two-read boundary is claimed. At one smaller, explicitly rational noise level ($\eps\simeq0.6601929224$), three preselected bounded probes attain the all-probe error, while the best pair exists and exceeds that error by a strictly positive uniform gap. We also bound the change in error under perturbations of the probes or the noise level.
 \end{abstract}
 
 \section{Experiment, risks and main result}
@@ -51,7 +51,7 @@ For a fixed labeled menu $\mathcal M=(q_i)_{i\in J}$ the data are $y_i=g_{q_i}(\
 \]
 Let $R_1$ and $R_2$ be the infima of $R(\mathcal M,\eps)$ over one- and two-element labeled menus, respectively, and let $R_{\mathrm{all}}$ denote the radius of the menu indexed by $\Q$ itself. The choices may depend on the known $\eps$, not on the data. Since repetitions are permitted, $R_{\mathrm{all}}\le R_2\le R_1$.
 
-The single-observation risk and its separation curve $M(t)$, $0\le t\le1$, were established in the earlier project note~\cite{prior}. Section~\ref{sec:baseline} recalls their exact definitions. The main result is a comparison of menus, not a new derivation of that single-observation risk. Version 1.0~\cite{vone} established the complete single-versus-all threshold; version 1.1~\cite{vtwo} gives an exact two-read window. Version 1.2 adds a single noise level with minimum attaining cardinality three (Section~\ref{sec:three}).
+The single-observation risk and its separation curve $M(t)$, $0\le t\le1$, were established in the earlier project note~\cite{prior}. Section~\ref{sec:baseline} recalls their exact definitions. The main result is a comparison of menus, not a new derivation of that single-observation risk. Version 1.0~\cite{vone} established the complete single-versus-all threshold; version 1.1~\cite{vtwo} gives an exact two-read window. Version 1.2 adds a single noise level with minimum attaining cardinality three (Section~\ref{sec:three}). Version 1.3 proves attainment and a uniform gap, and gives stability bounds for the same model (Section~\ref{sec:gap}).
 
 \begin{theorem}[Noise threshold]\label{thm:main}
 Define $t_c$ as the unique root on $[0,1]$ of
@@ -87,7 +87,7 @@ $\eps\ge3/4$ & $R_1=R_2=R_{\mathrm{all}}=1/63$\\
 \bottomrule
 \end{tabular}
 \end{center}
-Here $\eps_*=E_{6/25}$ is defined in Section~\ref{sec:twoexact}, where Theorem~\ref{thm:window} proves the two-read equality. Within the second row, at the single noise $\eps_0$ in Theorem~\ref{thm:three}, no individual pair attains $R_{\mathrm{all}}$ although a specified triple does. Equality refers to a scalar worst-case estimation error, not to equality of the data sets, statistical sufficiency, or invertibility of the physical information map.
+Here $\eps_*=E_{6/25}$ is defined in Section~\ref{sec:twoexact}, where Theorem~\ref{thm:window} proves the two-read equality. Within the second row, at the single noise $\eps_0$ in Theorem~\ref{thm:three}, $R_2>R_{\mathrm{all}}$ by Theorem~\ref{thm:gap}, although a specified triple attains $R_{\mathrm{all}}$. Equality refers to a scalar worst-case estimation error, not to equality of the data sets, statistical sufficiency, or invertibility of the physical information map.
 
 \section{Pair test and the established one-read curve}\label{sec:baseline}
 
@@ -457,9 +457,7 @@ $\mathcal M_3=(Z_{4/25},Z_{6/25},Z_v)$ satisfies
  R(\mathcal M_3,\eps_0)=R_{\mathrm{all}}(\eps_0)=r_0.
 \]
 For \emph{every} fixed menu $\mathcal M$ of size zero, one, or two,
-$R(\mathcal M,\eps_0)>r_0$. This last assertion is pointwise in the menu:
-we do not assert a positive uniform gap after taking an infimum over all
-two-read choices. Nor do we locate a transition in the noise parameter.
+$R(\mathcal M,\eps_0)>r_0$. This pointwise assertion is the version 1.2 result. Section~\ref{sec:gap} strengthens it to a gap uniform over all fixed pairs, without locating a new noise transition.
 \end{theorem}
 
 \begin{proof}
@@ -567,8 +565,108 @@ probes as well. Fewer reads cannot do better than a pair obtained by
 padding the menu and ignoring the extra reading.
 \end{proof}
 
+\section{Why the best pair exists and has a positive excess}\label{sec:gap}
+
+The pointwise obstruction in Theorem~\ref{thm:three} leaves a logical
+possibility: a sequence of different pairs could approach the all-probe
+risk without ever attaining it. Compactness rules this out here, but only
+after we check continuity for the actual observation and decoder problem.
+
+\begin{theorem}[Attainment and a uniform gap]\label{thm:gap}
+For each $\eps>0$, the infimum $R_2(\eps)$ is attained by a physical
+pair of probes. At the precise $\eps_0$ of Theorem~\ref{thm:three}, there
+are a fixed pair $\mathcal P_\star$ and a number $\gamma>0$ such that,
+for every admissible fixed pair $\mathcal Q_2$,
+\[
+ R(\mathcal Q_2,\eps_0)\ \ge\
+ R(\mathcal P_\star,\eps_0)=R_2(\eps_0)
+ =R_{\rm all}(\eps_0)+\gamma=r_0+\gamma .
+\]
+The pair and the size of the gap are not explicitly determined.
+\end{theorem}
+\begin{proof}
+Keep all five polynomial coefficients, not just the two that affect
+the slope. The admissible coefficient vectors in $\mathbb R^5$ form a
+closed set: for each $x\in[-1,1]$, evaluation imposes a closed inequality.
+Evaluation at $0,\pm1,\pm1/2$ gives five independent linear constraints
+on coefficient size (the corresponding evaluation matrix is invertible).
+The formal certificate uses the coarse cube $[-100,100]^5$. Thus the
+set of physical pairs is compact and nonempty; it includes the zero pair.
+
+For $\mathcal P=(p_1,p_2)$ and midpoint $m\in\I$, put
+$E(m)=3/4-|m|$ and
+$D_{\mathcal P}(m)=\max_{i=1,2}|(B_i+2A_i m)/4|$.
+By \eqref{eq:model}, the largest indistinguishable half-chord at $m$ is
+\[
+ h_{\mathcal P}(m;\eps)=
+ \frac{E(m)}{\max\{1,E(m)D_{\mathcal P}(m)/\eps\}} .
+\]
+This is continuous jointly in the pair and $m$ for fixed $\eps>0$,
+including at zero response. Since $F$ is increasing, the largest
+half-separation at that midpoint is $c(m,h_{\mathcal P})$ from the
+proof of Theorem~\ref{thm:three}. Its denominator is bounded away from
+zero on the physical domain: $(b-m)^2-h^2\ge(9/8)^2-(3/4)^2>1/2$.
+Lemma~\ref{lem:pairs} therefore gives the physical minimax error as the
+maximum of a jointly continuous function over the compact interval
+$\I$. This maximum varies continuously with the pair, and hence has
+a minimizing pair. At $\eps_0$ apply the strict exclusion from
+Theorem~\ref{thm:three} to that minimizer. Its excess over $r_0$ is
+the required $\gamma$. This last step uses attainment; pointwise
+strictness without it would not suffice.
+\end{proof}
+
+
+\begin{theorem}[Stability with respect to probes and noise]\label{thm:mod}
+Let $\mathcal P=(p_i)_{i\in J}$ and $\mathcal Q'=(q_i)_{i\in J}$ be
+fixed menus of admissible probes on the same (possibly infinite) index set.
+Suppose $|p_i(x)-q_i(x)|\le\delta$ for all $i$ and every $x\in[-1,1]$,
+where $\delta\ge0$. Then for $\eps>0$,
+\[
+ |R(\mathcal P,\eps)-R(\mathcal Q',\eps)|
+   \le \frac{\delta}{27(\eps+\delta)}.
+\]
+For the same menu and $0\le b'\le a'$ with $a'>0$,
+\[
+ 0\le R(\mathcal P,a')-R(\mathcal P,b')
+   \le \frac{a'-b'}{27a'} .
+\]
+These are upper bounds on changes in risk, not numerical lower bounds on
+the positive gap in Theorem~\ref{thm:gap}.
+\end{theorem}
+\begin{proof}
+In fact consider noise $a'\ge0$ for $\mathcal P$ and
+$0\le b'\le a'+\delta$, with $a'+\delta>0$. The two probes' expectations at
+each law differ by at most $\delta$ (the two atom masses sum to one).
+Thus a $\mathcal P$-indistinguishable chord of midpoint $m$ and half-width
+$h$ at $a'$ is $\mathcal Q'$-indistinguishable at $a'+\delta$.
+Now shorten each end symmetrically, setting $k=hb'/(a'+\delta)$.
+Because every probe expectation is quadratic in $\tau$, its signed
+half-difference across a chord is exactly $h(B_i+2A_i m)/4$.
+It scales by $k/h$ when $h>0$, and vanishes when $h=0$. The shorter
+chord is therefore $\mathcal Q'$-indistinguishable at $b'$. This step
+would not hold for arbitrary nonlinear response curves.
+
+The target is $4/81$-Lipschitz on $\I$ by \eqref{eq:model}; hence the
+target half-separation lost is at most $(4/81)(h-k)$. Since $h\le3/4$,
+taking the supremum over chords yields
+\[
+ R(\mathcal P,a')\le R(\mathcal Q',b')+
+ \frac{a'+\delta-b'}{27(a'+\delta)} .
+\]
+Taking $a'=b'=\eps$ and exchanging the menus gives the first assertion.
+Taking $\delta=0$ and identical menus gives the second upper bound;
+its lower bound is monotonicity under inclusion of the possible
+records at each law.
+\end{proof}
+
+The strict excess and the stability estimates do not determine an interval
+on which a fixed triple equals the all-probe optimum. No optimizing pair
+is exhibited, no adaptation is permitted, and no bound for a sampling
+distribution is inferred.
+
+
 \section{Scope, formalization and attribution}
-Version 1.0~\cite{vone} determined the exact information threshold between one and all bounded quartic readings and strict improvement by two preset readings below that threshold. Version 1.1 strengthened it with an explicit exact two-read window, including a region below the one-read threshold. At a distinct lower noise, Theorem~\ref{thm:three} proves the minimum attaining cardinality is three. The quartic support family, bounded-error common-data argument and one-read curve are not claimed as new. General bounded-error optimal recovery and nonlinear information with deterministic errors are studied in~\cite{ettehad,krieg}. The argument here uses the particular moment relation, target and probe amplitude bound. It does not compute $R_2$ throughout $0<\eps<\eps_*$, determine the sharp left endpoint of the high-noise region on which two fixed readings always suffice, or establish a corresponding result for other degrees, supports, spectral measures or noise models. It is not an adaptive or statistical estimation result and does not establish a laboratory or lattice-band measurement.
+Version 1.0~\cite{vone} determined the exact information threshold between one and all bounded quartic readings and strict improvement by two preset readings below that threshold. Version 1.1 strengthened it with an explicit exact two-read window, including a region below the one-read threshold. At a distinct lower noise, Theorem~\ref{thm:three} proves the minimum attaining cardinality is three. Theorem~\ref{thm:gap} rules out even a sequence of pairs approaching the all-probe risk there. Compact minimization and continuity of a maximum on a compact set are classical. The quartic support family, bounded-error common-data argument and one-read curve are not claimed as new. General bounded-error optimal recovery and nonlinear information with deterministic errors are studied in~\cite{ettehad,krieg}. The argument here uses the particular moment relation, target and probe amplitude bound. It does not compute $R_2$ throughout $0<\eps<\eps_*$, determine the sharp left endpoint of the high-noise region on which two fixed readings always suffice, or establish a corresponding result for other degrees, supports, spectral measures or noise models. It is not an adaptive or statistical estimation result and does not establish a laboratory or lattice-band measurement.
 
 \paragraph{Formal verification.}
 The central Lean 4 theorem of version 1.0 remains
@@ -599,11 +697,20 @@ root definition. The statements use no numerical optimization.
 
 Version 1.2 adds four mathematical modules and one axiom-audit module to the 40 targets above. The point theorem \texttt{exact\_minimum\_three} in \texttt{FiniteMenuPhase.ThreePoint} combines equality for the all-probe menu and the specified three reads with strict inequality for every smaller individual menu. Its proof uses the actual polynomial-probe type, not arbitrary unrestricted affine responses. The source-only replay covers all 45 targets, including the retained 40. The new axiom audit covers 48 declarations including 20 theorems. See the accompanying proof map for their dependencies.
 
+Version 1.3 adds four mathematical modules and one audit to the
+version 1.2 sources~\cite{vthree}. In the namespace \texttt{FixedMenuGap},
+\texttt{optimum\_attained} and \texttt{uniform\_two\_read\_gap}
+give Theorem~\ref{thm:gap}; \texttt{transfer}, \texttt{menu\_modulus}
+and \texttt{noise\_modulus} give Theorem~\ref{thm:mod}. The cloud source
+replay covers 50 units. The new audit prints 37 declarations
+including 23 theorems; it found no axioms beyond the three listed above.
+
 \paragraph{Contributions and AI disclosure.} Shi Pu provided the technical integration direction and serves as project maintainer and editor. Generative AI participated in constructing and refining the propositions, completing and integrating mathematical proofs, preparing the manuscript, building the Lean 4 formalization and conducting separate checks. Independent AI checking and kernel verification are not independent human peer review or journal acceptance.
 
-\paragraph{Rights.} This is version 1.2 of the same project technical note~\cite{vone,vtwo}, linked also to the distinct one-read baseline~\cite{prior}. Existing rights and per-file licenses of the reused sources are retained; this note does not confer an additional blanket reuse license. Lean and Mathlib are external dependencies under their own licenses. No third-party papers or binary distributions are included.
+\paragraph{Rights.} This is version 1.3 of the same project technical note~\cite{vone,vtwo,vthree}, linked also to the distinct one-read baseline~\cite{prior}. Existing rights and per-file licenses of the reused sources are retained; this note does not confer an additional blanket reuse license. Lean and Mathlib are external dependencies under their own licenses. No third-party papers or binary distributions are included.
 
 \begin{thebibliography}{9}
+\raggedright
 \bibitem{vone}
 Shi Pu (project maintainer and editor), \emph{When one bounded quartic observation is as informative as all of them: an exact fixed-menu noise threshold}, project technical note, version 1.0, 31 December 2026.
 \href{https://doi.org/10.5281/zenodo.25824767}{doi:10.5281/zenodo.25824767}.
@@ -613,6 +720,11 @@ Shi Pu (project maintainer and editor), \emph{When one bounded quartic observati
 Shi Pu (project maintainer and editor), same technical note, version 1.1 (archive revision 1.1.1). 
 \href{https://doi.org/10.5281/zenodo.25831318}{doi:10.5281/zenodo.25831318}. 
 \href{https://github.com/positer/theoretical-physics/tree/47ed76d5816dda6e0ec426eed0b7347d92984c61/results/quartic-fixed-menu-noise-threshold}{Fixed predecessor sources}.
+
+\bibitem{vthree}
+Shi Pu (project maintainer and editor), same technical note, version 1.2.
+\href{https://doi.org/10.5281/zenodo.25837827}{doi:10.5281/zenodo.25837827}.
+\href{https://github.com/positer/theoretical-physics/tree/ddfc0407d01e72070eb51f9aa3c010288c28dbc2/results/quartic-fixed-menu-noise-threshold}{Fixed version 1.2 sources}.
 
 \bibitem{prior}
 Shi Pu (project maintainer and editor), \emph{One bounded quartic observation on a two-atom moment fibre: an exact minimax recovery curve}, project technical note, 29 December 2026.

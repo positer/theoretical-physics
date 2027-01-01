@@ -1,0 +1,4 @@
+'FixedMenuGap.coeff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedMenuGap.domain_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedMenuGap.menus_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedMenuGap.menu_retraction' depends on axioms: [propext, Classical.choice, Quot.sound]

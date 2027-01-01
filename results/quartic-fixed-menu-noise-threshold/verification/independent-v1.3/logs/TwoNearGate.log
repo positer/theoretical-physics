@@ -1,0 +1,7 @@
+TwoNearGate.lean:6:80: warning: Variable name `hsR` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsR
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'SACQTwoRead.FiniteNoise.TwoNear.twoGateClosed' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'SACQDecoder.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQDecoder.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]

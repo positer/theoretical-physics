@@ -1,3 +1,7 @@
+# Current version 1.3
+
+[Current proof map and 50-unit source replay](v1.3-proof-map.md). The following is the historical version 1.2 proof map.
+
 # Proof coverage and independent replay — version 1.2
 
 This is an update of the same project technical note, version 1.0 [DOI 10.5281/zenodo.25824767](https://doi.org/10.5281/zenodo.25824767), [fixed Git source](https://github.com/positer/theoretical-physics/tree/9326f3168ec15346ba182fb98f5bb78b75c7497f/results/quartic-fixed-menu-noise-threshold), not a new result partition. The literal two-atom moment model, true degree-at-most-four polynomials bounded on all of [-1,1], fixed labeled menus, coordinatewise deterministic closed error intervals and unrestricted real decoders are unchanged.

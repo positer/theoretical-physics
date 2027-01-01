@@ -1,0 +1,12 @@
+Design.lean:28:33: warning: Variable name `xp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _xp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'SACQOuter.widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.objectiveDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.slopeExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.mixExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQOuter.optimalDesign' depends on axioms: [propext, Classical.choice, Quot.sound]
