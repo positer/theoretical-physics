@@ -15,6 +15,7 @@ Version 1.0 established a precise noise threshold εc≈0.667417082034169: for 0
 **New in version 1.3.** At each positive noise an optimal pair of genuine interval-bounded quartic probes exists. At ε₀, its error exceeds all-probe risk by a single strictly positive gap valid for every pair. Neither its size nor an optimizer's coefficients are determined. For any fixed labeled menu, a pointwise probe change of at most δ changes risk at ε>0 by at most δ/[27(ε+δ)]; increasing noise from b to a (0≤b≤a, a>0) increases risk by at most (a−b)/(27a). No three-read optimality interval or adaptive prescription is asserted.
 
 - [v1.3 proof and source trace](verification/v1.3-proof-map.md) · [self-contained replay bundle](verification/v1.3-formal-checkpoint.zip).
+- Current v1.3 archive: [DOI 10.5281/zenodo.25857824](https://doi.org/10.5281/zenodo.25857824), [all versions](https://doi.org/10.5281/zenodo.25824766), [fixed Git source](https://github.com/positer/theoretical-physics/tree/b0c565ac341971fa1dfdb0b934a7ba0affa3b8d8/results/quartic-fixed-menu-noise-threshold).
 - Previous v1.2: [DOI 10.5281/zenodo.25837827](https://doi.org/10.5281/zenodo.25837827), [fixed predecessor](https://github.com/positer/theoretical-physics/tree/ddfc0407d01e72070eb51f9aa3c010288c28dbc2/results/quartic-fixed-menu-noise-threshold).
 - [Manuscript](manuscript/note.pdf) · [TeX](manuscript/note.tex).
 - [Proof map and reproducibility](verification/README.md) · [Lean sources](lean/) · [Checksums](verification/SHA256SUMS).
