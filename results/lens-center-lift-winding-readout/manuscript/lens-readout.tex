@@ -1,0 +1,438 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Reading a center-lift ambiguity in a local \(G_2\) gauge sector:\\
+two different winding budgets for ideal Wilson-line interference}
+\author{Pu Shi (project maintainer and editor)}
+\date{Technical note --- 2 January 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study an operational distinction suggested by the already calculated
+one-loop \(SU(5)\) gauge thresholds of Friedmann and Witten on lens spaces.
+On \(L(15;1)\), two explicit Wilson holonomies have identical adjoint action
+and the same gauge-sector threshold, although their fundamental holonomy
+orders differ. Ordinary fundamental conjugation channels are also identical.
+With a calibrated no-loop reference, their relative center phase can be read
+out. We compare two explicitly restricted coherent-path experiments:
+arbitrary joint detection (or a selectable neutral doublet with path-only
+detection), and a fixed neutral, uniformly populated fundamental probe whose
+entire internal state is discarded. The maximum nonnegative winding required
+for perfect binary discrimination is exactly \(2\) in the former model and
+\(9\) in the latter. The distinction follows from the actual holonomy
+eigenphases, not from a postulated abstract resource price. The construction
+assumes allowed center-charged line operators and coherent reference paths;
+it is not a global compactification, a laboratory proposal already
+realized, an empirical determination of a Wilson line, or a derivation of
+the Born rule.
+\end{abstract}
+
+\section{A physical source of indistinguishability}
+
+We use only the local gauge-sector threshold calculation of
+Friedmann and Witten~\cite{FW}, in particular their Eqs.\ (3.19)--(3.22)
+and (3.28)--(3.31). Fix the lens space
+\(Q=L(15;1)=S^3/(\mathbb Z/15)\), its metric, its volume \(V_Q\), and a
+marked generator \(\gamma\) of its fundamental group. The geometry and all
+other input to that gauge-sector computation are held fixed. Set
+\[
+ \xi=e^{2\pi i/15},\qquad
+ U_w=\operatorname{diag}(\xi^{2w} I_3,\xi^{-3w}I_2).
+\]
+Each \(U_w\) has determinant one and \(U_w^{15}=I\), so it defines a
+fundamental holonomy for the loop generator in \(SU(5)\).
+The original breaking condition is \(15\nmid 5w\); it makes the two blocks
+distinct, with centralizer \(S(U(3)\times U(2))\).
+
+\begin{proposition}[Specified gauge-sector equality]
+For \(w=5\) and \(w=8\),
+\[
+ U_5=\operatorname{diag}(\xi^{10}I_3,I_2),\qquad
+ U_8=\operatorname{diag}(\xi I_3,\xi^6 I_2)=zU_5,\qquad z=\xi^6.
+\]
+The two holonomies have orders \(3\) and \(15\), respectively, and are
+not identified even by conjugation together with a change of generator of
+\(\pi_1(Q)\). Their actions in the adjoint representation are identical.
+The gauge-sector torsions of~\cite{FW} agree, with
+\[
+ {\cal T}_0=-\log 15,\qquad {\cal T}_\omega=\log 3,\qquad
+ L(Q)=45,\qquad M_{\rm GUT}^{\,3}V_Q=45 .
+\]
+Here the last relation is in the one-loop approximation and convention of
+that reference. Its $M_{\rm GUT}$ is a scale parameter inferred from the
+renormalization-group fit, not necessarily the mass of a particle.
+\end{proposition}
+
+\begin{proof}
+The fundamental exponents of \(U_5\) are \(10,0\) modulo \(15\),
+whereas those of \(U_8\) are \(1,6\).
+Addition of \(6\) in both blocks yields the second holonomy from the
+first. This multiplication is central: \(z^5=1\) and \(z\ne1\).
+The stated orders follow because \(\xi\) has order \(15\);
+raising to a generator of \(\mathbb Z/15\) preserves the order of
+the image. Conjugation also preserves it. A central scalar cancels in
+the adjoint action. In the Friedmann--Witten gauge-sector formula the
+nontrivial flat character acquires phase \(\xi^{5w}\), and for both
+hypotheses
+\[
+ 4\sin^2(5\pi w/15)=3.
+\]
+Their torsion formula and \(M_{\rm GUT}^{3}V_Q=L(Q)\) then give the
+claimed equality. The analytic torsion and threshold formulas are
+inputs from~\cite{FW}, not a new derivation here.
+\end{proof}
+
+In fact the allowed \(w\) modulo \(15\) are
+\(\{1,2,4,5,7,8,10,11,13,14\}\); all have \(L(Q)=45\).
+In a fixed block marking the exact adjoint fibers are the two classes
+\(w=1,2\pmod3\), each with five central lifts. To see the
+marked-adjoint distinction, conjugation on an off-diagonal
+\(3\times2\) block multiplies it by \(\xi^{5w}\); on the diagonal
+blocks it acts trivially. Thus equality of the marked adjoint action
+is exactly congruence modulo \(3\).
+The two example lifts also give different dimensions of the flat
+fundamental test-bundle section space \(H^0(Q,E_{\mathbf5})\), namely
+\(2\) and \(0\), from their fixed eigenspaces. This last dimension is
+\emph{not} the multiplicity of physical chiral matter localized at
+singularities of a compactification.
+
+These calculations concern a local gauge sector with fixed geometric
+and matter inputs. Equality of these one-loop gauge terms does not
+give equality of every low-energy observable. In particular it does
+not fix localized matter data, quark phases, the spectrum of light
+loops, higher-order corrections, or a globally completed \(G_2\)
+geometry. We do not combine this example with a separate moduli
+stabilization benchmark.
+
+\section{The two operational resource models}
+
+Let the winding register have pairwise orthogonal subspaces indexed by
+integers \(0\le k\le m\). A subspace can have any finite multiplicity,
+including an untouched auxiliary path reference. On it the fundamental
+\(F=\C^5\) is transported around \(\gamma^k\) by \(U_w^k\).
+For normalized states the resulting operation is the controlled
+unitary
+\[
+ V_w=\sum_{k=0}^m \Pi_k\otimes U_w^k,
+\]
+with identity on any untouched reference. We assume a fixed coherent
+physical path experiment with a common endpoint and a calibrated
+no-loop phase standard, not a circuit for attaching a control wire to an
+unknown abstract unitary. This distinction matters
+for global-phase information~\cite{AFBC}. Phases common to both
+hypotheses can be included in preparation or measurement; arbitrary
+unknown hypothesis-dependent path phases are not permitted.
+
+Our cost \(m\) is the \emph{maximum nonnegative winding in one coherent
+superposition}, not the number of experiments, the number of calls
+in a general adaptive protocol, proper path length, or laboratory
+time. We distinguish the following models.
+\begin{enumerate}
+\item[\(\mathsf A\).] Preparation and detection may access the full
+joint register, internal system and untouched references. To represent
+a more restricted physical realization of its optimum, a neutral pair
+can instead be prepared in the common marked lower doublet and all
+internal degrees discarded. Preparation in that specified sector is an
+extra resource.
+\item[\(\mathsf B\).] The internal preparation is fixed to the uniform
+neutral fundamental--antifundamental singlet
+\[
+ \ket{\Omega}=\frac{1}{\sqrt5}\sum_{i=1}^5
+          \ket{i}_F\ket{\bar i}_{F^*}.
+\]
+Only \(F\) traverses the controlled paths; the conjugate charge stays
+at the basepoint. Both internal degrees of freedom are subsequently
+discarded. The path and untouched path auxiliary may be prepared in
+any state independent of \(\ket{\Omega}\), and measured by any
+path-only POVM. There is no pre-selection or readout of color, and
+no access to the retained conjugate.
+\end{enumerate}
+These are tools for studying observability in the particular local
+model, not assumptions that the required charged lines or interference
+apparatus exist in every \(G_2\) construction. The singlet makes the
+traced path observable gauge invariant: the path coherences contain
+\(5^{-1}\tr(U_w^k(U_w^\ell)^\dagger)\), invariant under gauge
+conjugation at the common endpoint. The marked-doublet realization of
+\(\mathsf A\) further assumes access to the common covariantly defined
+doublet; its neutral pair is proportional to
+\(\sum_{i=4}^5\ket{i}\ket{\bar i}\).
+For the global group \(PSU(5)\) the two lifts have the same quotient
+holonomy and the fundamental is not its representation. If the physical
+operator lattice forbids the required fundamental line, the stated
+center-sensitive experiments need not be available. A mere adjoint
+Wilson loop cannot replace them. Nothing here asserts real
+extra-dimensional trajectories under laboratory control.
+
+Throughout, the distinguishability of states is the absolute
+probability advantage
+\[
+ D(\rho,\sigma)=\sup_{0\le E\le I}
+       |\tr(E\rho)-\tr(E\sigma)|=\tfrac12\|\rho-\sigma\|_1 .
+\]
+An arbitrary contractive signed Hermitian detector
+\(-I\le A\le I\) is covered by \(E=(I+A)/2\), with raw
+expectation-value contrast \(2D\) at optimum. For equal priors the
+optimal error probability is \((1-D)/2\).
+For the executable operational class, a common finite contraction
+$K$ represents the accepted detector outcomes as one map, with
+event probability $\|K\psi\|^2$ on a normalized pure input.
+Classical finite ensembles use nonnegative weights summing to one.
+Finite-dimensional spectral decomposition and positive square roots
+identify these preparations and detectors with density matrices and
+effects $0\le E\le I$, $E=K^*K$. Replacing $E$ by $I-E$ shows
+the same optimum is obtained for the signed probability difference.
+A finite POVM with outcomes assigned to the two hypotheses gives an
+effect of this form; classical randomization or an allowed quantum
+post-processing before detection cannot improve the supremum.
+The paper proof also uses the standard two-pure-state and
+orthogonal-support criteria for binary state discrimination.
+
+\section{Joint access and the selectable neutral doublet}
+
+Without a coherent reference, a fixed fundamental traversal induces
+the channel \(\rho\mapsto U_w^k\rho(U_w^k)^\dagger\).
+The channel is the same for both hypotheses, including on joint input
+with any independent reference: the factor \(z^k\) cancels. A
+composition or adaptive use of these identical channels alone
+cannot distinguish them. The relative phase becomes accessible only
+because the controlled experiment is a stronger physical object.
+
+\begin{theorem}[One-winding optimum and joint-access threshold]
+For model \(\mathsf A\), at maximum nonnegative winding \(m=1\),
+\[
+ \max_{\text{allowed preparations and effects}} D
+       =|\sin(2\pi/5)|<1.
+\]
+The least \(m\) permitting perfect discrimination is \(2\).
+Both respective optima are attainable with a neutral state in the
+common marked doublet and a path-only measurement.
+\end{theorem}
+
+\begin{proof}
+Since \(U_8=zU_5\),
+\[
+ V_5^\dagger V_8=\sum_k z^k\Pi_k\otimes I .
+\]
+For any pure joint preparation \(\ket{\psi}\) (including untouched
+references), let \(p_k=\langle\psi|\Pi_k\otimes I|\psi\rangle\);
+these are nonnegative and sum to one. The overlap of the two
+hypothesized pure outputs is \(\sum_kp_k z^k\).
+At \(m=1\) it is \(1-p+pz\). Using
+\(D(\ket{a}\bra{a},\ket{b}\bra{b})=
+ \sqrt{1-|\langle a|b\rangle|^2}\) for normalized pure states,
+the corresponding contrast is
+\[
+  2\sqrt{p(1-p)}\,|\sin(2\pi/5)| .
+\]
+It is maximized at \(p=1/2\). A mixed preparation, written as a
+convex combination of pure preparations, cannot exceed this maximum:
+for a common effect the differences are linear in the state, and
+the absolute value is convex. The no-loop case \(m=0\)
+has zero contrast. For \(m=2\), set
+\[
+ h=\frac{5-\sqrt5}{10},\qquad h'=\frac1{\sqrt5},
+ \qquad (p_0,p_1,p_2)=(h,h',h).
+\]
+These are nonnegative and sum to one. The overlap
+\(h+h'z+hz^2=z(h'+2h\cos(4\pi/5))=0\).
+The two outputs are orthogonal, so a projective path/joint detector
+achieves probability difference one.
+
+To attain the same values without internal detection, select a neutral
+state in the common marked doublet. \(U_5\) acts there as \(I\)
+and \(U_8\) as \(zI\); the internal state factors out of the path
+outputs. The indicated probabilities are realized by coherent
+path amplitudes \(\sqrt{p_k}\). Thus the pure-state projectors
+on the path attain the one-winding optimum and the two-winding
+perfect discriminator, respectively (the one-winding optimum uses
+the Helstrom effect).
+\end{proof}
+
+The finite-use mathematics belongs to the established subject of
+unitary discrimination~\cite{Acin}; the content here is its
+instantiation in the specified geometric center-lift problem, not
+a general new quantum-control algorithm.
+
+\section{A strictly higher threshold when all color is ignored}
+
+\begin{theorem}[Uniform neutral probe, path-only threshold]
+In model \(\mathsf B\), perfect discrimination is impossible
+for \(m\le8\) and possible at \(m=9\). This remains true
+for arbitrary finite untouched path references, mixed path
+preparations, and all path-only POVMs.
+\end{theorem}
+
+\begin{proof}
+Given a pure path preparation
+\(\ket{\psi}=\sum_{k=0}^m\ket{\psi_k}\) on the orthogonal winding
+subspaces (including any path auxiliary), put
+\[
+ p_k=\|\psi_k\|^2,\quad P(X)=\sum_{k=0}^m p_k X^k,\quad
+ \ket{v_j}=\sum_{k=0}^m\xi^{jk}\ket{\psi_k}.
+\]
+Then \(p_k\ge0\), \(P(1)=1\), and
+\(\ip{v_i}{v_j}=P(\xi^{j-i})\). Tracing both internal factors of
+the neutral singlet gives the actual hypothesized path states
+\[
+ \rho_5=\tfrac35\ket{v_{10}}\bra{v_{10}}+
+         \tfrac25\ket{v_0}\bra{v_0},\qquad
+ \rho_8=\tfrac35\ket{v_1}\bra{v_1}+
+         \tfrac25\ket{v_6}\bra{v_6}.
+\]
+The multiplicities three and two are those of the fundamental
+Wilson holonomies; this is not a selectable color-eigenstate model.
+
+Perfect discrimination is possible precisely when their supports are
+orthogonal. With strictly positive weights each support is the span
+of its two indicated vectors. So orthogonality of all cross pairs
+is exactly
+\begin{equation}
+   P(\xi)=P(\xi^6)=P(\xi^{11})=0 .
+   \label{eq:three}
+\end{equation}
+Indeed the four cross phase differences are \(6,11,1,6\) modulo
+\(15\). Since the coefficients are real, their conjugate roots
+\(\xi^{14},\xi^9,\xi^4\) also occur. All six roots are distinct.
+Let
+\[
+ \eta=\xi^3,\qquad
+ a=\eta+\eta^{-1}=2\cos(2\pi/5)\in(0,1),\qquad
+ R(X)=(X^3-\eta)(X^3-\eta^{-1})=X^6-aX^3+1.
+\]
+The six roots above are precisely the roots of \(R\). By the
+factor theorem, \(R\) divides \(P\) over \(\R\).\footnote{One may
+first divide over \(\C\); the monic real divisor and the real dividend
+give a real quotient. The six roots are simple and the degree is
+six, so no factor multiplicities are assumed.}
+If \(\deg P\le 8\), then the normalized \(P\) is nonzero and
+\(P=R Q\) with \(\deg Q\le2\) (and if \(\deg P<6\) there is no
+such nonzero quotient). Write \(Q=q_0+q_1 X+q_2 X^2\), padding
+zero coefficients. The low coefficients of \(P\) are
+\(p_i=q_i\ge0\) for \(i=0,1,2\), whereas the next three are
+\(p_{i+3}=-a q_i\ge0\). Since \(a>0\), necessarily \(Q=0\),
+contradicting \(P(1)=1\). This lower bound is on all pure
+path preparations and all allowed measurements.
+
+It extends to mixed path preparations. If the two outputs of a
+convex mixture were perfectly distinguishable, their supports
+would be orthogonal. In a finite mixture of positive operators,
+the support of each nonzero-weight summand lies in the support
+of the sum. Thus even the two outputs of a single nonzero-weight
+pure preparation in that mixture would have orthogonal supports.
+This contradicts the preceding argument.
+
+For achievability at \(9\), use the three occupied arms
+$0,3,9$ with probabilities $h,h,h'$, as defined above. Since
+$a=(\sqrt5-1)/2$ and $a^2+a=1$,
+\[
+       P(X)=\frac{R(X)(a+X^3)}{1+2a}
+       =\frac{a+aX^3+X^9}{1+2a}.
+\]
+Its coefficients are nonnegative, normalized, and obey
+\eqref{eq:three}. A pure path input with those probabilities
+therefore produces orthogonal outputs. Explicitly \(U_5^3=I\)
+and \(U_8^3=\eta I\). As only multiples of \(3\) are occupied,
+the internal state factors out and both path outputs are pure.
+A projection onto the first output is a path-only detector
+distinguishing the hypotheses with certainty.
+\end{proof}
+
+There is an equivalent finite Fourier proof of the lower bound
+that does not require polynomial division. Pad by zeros through
+degree \(8\); set
+\(S_r=p_r+\eta p_{r+3}+\eta^2 p_{r+6}\) for \(r=0,1,2\).
+Write \(\omega=\xi^5\).
+The three expressions in \eqref{eq:three} are
+\(\sum_{r=0}^2\xi^r\omega^{jr}S_r\) for \(j=0,1,2\), so their
+vanishing implies \(S_r=0\) by the elementary order-three Fourier
+identity. But
+\[
+ \operatorname{Re}(\eta^{-1}S_r)
+    =p_{r+3}+\cos(2\pi/5)(p_r+p_{r+6}),
+\]
+and all coefficients are positive, contrary to
+\(\sum_{k=0}^8p_k=1\).
+
+\section{Interpretation and boundaries}
+
+The two thresholds \(2\) and \(9\) compare \emph{different allowed
+preparations/measurements for the same pair of Wilson lifts}. They do not
+measure the complexity of M theory, establish an optimal resource
+budget under other notions of winding or time, or prove emergence of a
+center-charged line from a realistic compactification. The thresholds
+use the specified nonnegative winding convention. In both cases the
+contrast is a prediction of standard quantum mechanics for a
+calibrated ideal experiment under explicit hypotheses. If fundamental
+center-charged transport is not accessible, the distinction need not
+be an operational one in the actual theory. In particular no
+one-loop gauge measurement in this example alone determines either
+which fundamental lift is present or whether the requisite quantum
+path reference exists.
+
+The local geometry is a known example of analytically calculable
+thresholds~\cite{FW}. The contribution of this note is the explicit
+resource comparison for those two lifts, with the uniform color
+trace and its three cross-phase constraints distinguished from
+a joint or color-selective test. We make no claim that the general
+method of coherent discrimination is new, that the example has
+not been discussed elsewhere, or that provenance or the
+accompanying verification constitutes peer review.
+
+\paragraph{Verification and attribution.}
+This is a project technical note. Pu Shi contributed the direction
+of technical integration and serves as project maintainer and editor.
+AI systems participated in and refined proposition construction,
+completed and integrated mathematical derivations, developed
+Lean~4 formalization, and were used for independent checking.
+The accompanying Lean 4.36.0 proof uses the actual exponential
+Wilson matrices over $\C$, the supplied one-loop threshold
+expression, finite amplitude arrays, their common contraction
+detectors and the traced neutral singlet. The source map identifies
+the geometry, actual two-arm optimum, three-arm selected-doublet
+witness, true color-blind trace and shared detector, and the minimum
+budget theorem (including all finite path/reference labels and
+ensembles). The executable proof of the color-blind lower bound uses
+the finite Fourier argument above; polynomial division is an
+alternative paper proof. The pinned Mathlib version and dated
+independent compilation, declaration audits and physical scope are
+recorded with the source. The analytic one-loop torsion formula,
+standard identification of invariant vectors with parallel sections,
+general density/effect/spectral discrimination equivalences, physical
+realization assumptions and applicability to any global
+compactification are not claimed to have been newly derived by Lean
+or tested experimentally.
+The preliminary nature of the note and its precise scope should
+be retained in any dissemination. 
+
+\begin{thebibliography}{9}
+\bibitem{FW}
+T. Friedmann and E. Witten,
+\emph{Unification Scale, Proton Decay, and Manifolds of \(G_2\) Holonomy},
+Adv. Theor. Math. Phys. \textbf{7} (2003), 577--617.
+arXiv:\href{https://arxiv.org/abs/hep-th/0211269v3}{hep-th/0211269v3}.
+See especially Eqs.\ (3.19)--(3.22) and (3.28)--(3.31).
+
+\bibitem{Acin}
+A. Ac\'in,
+\emph{Statistical Distinguishability between Unitary Operations},
+Phys. Rev. Lett. \textbf{87}, 177901 (2001).
+arXiv:\href{https://arxiv.org/abs/quant-ph/0102064}{quant-ph/0102064}.
+
+\bibitem{AFBC}
+M. Ara\'ujo, A. Feix, F. Costa and C. Brukner,
+\emph{Quantum circuits cannot control unknown operations},
+New J. Phys. \textbf{16}, 093026 (2014).
+arXiv:\href{https://arxiv.org/abs/1309.7976}{1309.7976}.
+\end{thebibliography}
+\end{document}

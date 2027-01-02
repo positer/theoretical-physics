@@ -1,0 +1,22 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+PASS FW/Base
+PASS FW/Detector
+PASS FW/Holonomy
+PASS FW/Optimal
+PASS FW/Fibers
+PASS FW/Paths
+PASS FW/Effects
+PASS FW/Blind
+PASS FW/Nine
+PASS FW/DFT
+PASS FW/Resource
+PASS FW/Uniform
+PASS FW/Endpoints
+PASS FW/TwoBudget
+PASS FW/Geometry
+PASS FW/Singlet
+PASS FW/Restricted
+PASS FW/Core
+182 explicit declarations checked; axioms: ['Classical.choice', 'Quot.sound', 'propext']
+PASS FW/Audit.lean
+CLEAN BUILD: [fresh portable object directory; local path omitted]
