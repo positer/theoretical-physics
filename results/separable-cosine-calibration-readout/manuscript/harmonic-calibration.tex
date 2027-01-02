@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\osc}{\operatorname{osc}}
+\DeclareMathOperator{\Rea}{Re}
+\title{Sharp relative-error thresholds for distinguishing two separable cosine profiles on Cartesian and cross-shaped angular scans}
+\author{Pu, Shi\\\small Project maintainer and editor}
+\date{January 2027 \qquad Project technical note}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider an angular scan whose noiseless profile is a sum of two independent first harmonics. The two possible models have different ordered amplitude fractions, but their gain, baseline, phase origins and assignment of axes are not calibrated. We give a necessary and sufficient condition for deterministic discrimination from the entire scan under pointwise errors bounded relative to the true continuous half-range. For amplitude fractions $1/2<q<p<1$ and the full two-torus, the critical relative error is $(p-q)/(p+q)$; equality already allows the same observations under both hypotheses. For a Cartesian square of identical angular sensor sets, the critical error is multiplied by the minimum directional half-width of the sensor set on the unit circle. This yields explicit, different factors for regular odd and even meshes. We also compute the exact threshold for an aligned cross using one row and one column, with only $2N-1$ distinct settings from an $N$-point sensor set.
+\end{abstract}
+
+\section{The observation and decision problem}
+Write $\T=\R/(2\pi\mathbb Z)$ and fix known candidates $h\in\{p,q\}$, with $1/2<q<p<1$. Choose an ordered pair $(h_1,h_2)$ equal to $(h,1-h)$ or to $(1-h,h)$. Given phase origins $\phi_1,\phi_2\in\T$, a gain $a>0$ and a baseline $b\in\R$, the noiseless trace is
+\begin{equation}
+T_h(x,y)=b+a\{h_1\cos(x+\phi_1)+h_2\cos(y+\phi_2)\}. \label{eq:trace}
+\end{equation}
+Independent axis reflections are already included: $\cos(-x+\phi)=\cos(x-\phi)$. The same native settings $(x,y)$ are queried in both models. Calibration is fixed across each experiment, but an alternative explanation of the same transcript may have different phases, gain, baseline and assignment of axes.
+
+Let $X\subseteq\T$ be a nonempty compact angular sensor set and take the \emph{entire} Cartesian product $X^2$. At each setting the reported value $Y$ obeys
+\begin{equation}
+ |Y(x,y)-T_h(x,y)|\le a\eta,\qquad (x,y)\in X^2,\quad \eta\ge0. \label{eq:noise}
+\end{equation}
+The error is deterministic; no independence, averaging or noise distribution is assumed. Since both cosine extrema can be attained independently on $\T^2$ and $h_1+h_2=1$, the gain $a$ is exactly the noiseless \emph{continuous} half-range. In particular, it is not replaced by half the range observed on $X^2$ or by a random estimate. A decoder receives all of $Y$ and must return the correct binary label for every admissible calibration and error. This is an identifiability question; computational efficiency is not part of the criterion.
+
+\section{The threshold}
+For a real function on a compact set where extrema exist let $\osc f=\max f-\min f$. Define
+\[
+ w_X(z)=\tfrac12\osc_{x\in X}\Rea(ze^{ix}),\qquad
+ \gamma_X=\min_{|u|=1}w_X(u).
+\]
+The minimum is attained since $|w_X(z)-w_X(z')|\le |z-z'|$. Geometrically, $2\gamma_X$ is the least supporting-line width of the convex hull of $\{e^{ix}:x\in X\}$.
+
+\begin{theorem}\label{thm}
+A decoder that always identifies the label under \eqref{eq:trace}--\eqref{eq:noise} exists if and only if
+\[
+                 \eta<\gamma_X\,\frac{p-q}{p+q}.
+\]
+At and above the critical value there are two differently labelled admissible traces and a \emph{single common transcript}. In particular, when $\gamma_X=0$ the noise-free problem need not merely be ill-conditioned: it is nonidentifiable.
+\end{theorem}
+
+\begin{proof}
+For fixed noiseless traces $T_p,T_q$ with gains $a_p,a_q$, a common transcript exists precisely when
+\begin{equation}
+ \|T_p-T_q\|_{\infty,X^2}\le (a_p+a_q)\eta. \label{eq:tube}
+\end{equation}
+Necessity follows by the triangle inequality. For sufficiency take
+$Y=(a_qT_p+a_pT_q)/(a_p+a_q)$, which meets both pointwise bounds. Therefore disjoint unions of feasible transcripts give a decoder (and impossible transcripts may be assigned either label). To prove the strict/non-strict boundary it remains to compute an \emph{attained} minimum of the left side of \eqref{eq:tube} divided by $a_p+a_q$.
+
+Divide trace differences by $a_p$ and put $s=a_q/a_p>0$. Before introducing their arbitrary difference of baselines, these differences are
+\[
+ F(x,y)=\Rea(z_1e^{ix})+\Rea(z_2e^{iy}).
+\]
+If $P_j$ and $Q_j$ are the amplitude fractions assigned to coordinate $j$ in the respective hypotheses, then $z_j=P_je^{i\phi_{p,j}}-sQ_je^{i\phi_{q,j}}$. Minimization over the baseline difference centers the range and gives
+\begin{equation}
+ \inf_{c\in\R}\|c+F\|_\infty=\tfrac12\osc_{X^2}F=w_X(z_1)+w_X(z_2).
+ \label{eq:width}
+\end{equation}
+The last equality is why a Cartesian product is assumed: the extrema of the two \emph{difference} sinusoids can be reached jointly. It does not require maxima in the two original hypotheses to coincide. Since $w_X(z)\ge\gamma_X|z|$, the right side of \eqref{eq:width} is at least $\gamma_X\sum_j|P_j-sQ_j|$. Equality is attainable: within each coordinate align the phases of both candidates, then rotate that phase pair together to a minimizing width direction. Negating a phasor does not change its half-width.
+
+It remains to minimize the sum of absolute differences of two ordered pairs. If $a\ge b$ and $c\ge d$, then
+\[
+ |a-c|+|b-d|\le |a-d|+|b-c|.
+\]
+Indeed $x\mapsto|x-d|-|x-c|$ is nondecreasing. Thus matching the larger fractions together is optimal even when independent swaps are permitted. For fixed $s$ the attained best normalized separation is consequently $\gamma_XR(s)$, where
+\[
+R(s)=\frac{|p-sq|+|1-p-s(1-q)|}{1+s}.
+\]
+Put $l=(1-p)/(1-q)<1$ and $u=p/q>1$. On $(0,l]$, $R(s)=(1-s)/(1+s)$; on $[l,u]$ it equals $[(2p-1)+(1-2q)s]/(1+s)$; on $[u,\infty)$ it equals $(s-1)/(1+s)$. The first and middle formulas decrease (in the middle the derivative is $2(1-p-q)/(1+s)^2<0$) and the last increases. The minimum is $R(p/q)=(p-q)/(p+q)$. The optimizer matches the stronger harmonic across the two explanations, leaving only the weaker-coordinate difference. The minimizing phase and the centering baseline in \eqref{eq:width} are attainable, so \eqref{eq:tube} holds at equality as well. This also covers $\gamma_X=0$.
+\end{proof}
+
+\begin{corollary}[Continuous scan and regular meshes]\label{grid}
+For $X=\T$ the width factor is $\gamma_X=1$. For $X_N=\{2\pi j/N:0\le j<N\}$, $N\ge2$,
+\[
+\gamma_{X_N}=
+ \begin{cases}
+ \cos(\pi/N),& N\text{ even},\\[2pt]
+ (1+\cos(\pi/N))/2,&N\text{ odd}.
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+The unit circle has diameter $2$ along every direction. For a regular mesh and a chosen positive direction, let $t\in[0,\pi/N]$ be its angular distance to the nearest vertex direction. If $N$ is even, the vertices occur in antipodal pairs; the projected half-width is $\cos t$, smallest at $t=\pi/N$. If $N$ is odd, the antipodal directions of the vertices occur halfway between neighboring vertices. The negative direction therefore has nearest-vertex distance $\pi/N-t$. The projected half-width is $(\cos t+\cos(\pi/N-t))/2$. Concavity on $[0,\pi/N]$ gives a minimum at either endpoint, and the endpoints are attainable. For $N=2$ the width vanishes. Indeed, with phase origins $\pi/2$ both harmonics vanish on that two-point mesh.
+\end{proof}
+
+The geometric factors in Corollary~\ref{grid} are classical regular-polygon width values, not new geometry. For example, Bingane and Audet \cite[Sec.~2]{bingane} give the widths for unit-diameter regular polygons. A unit-circumradius regular $N$-gon has diameter $2$ for even $N$ and $2\cos(\pi/(2N))$ for odd $N$; rescaling their formula and taking the half-width reproduces ours.
+
+For example, if $p=3/4$ and $q=2/3$, the continuous threshold is $1/17$. On $3\times3$ settings it is $3/68$, whereas on $4\times4$ it is $1/(17\sqrt2)$. The nine-point design happens to have the higher threshold. The meshes are not nested, so this does not imply that adding observations to a fixed design can hurt.
+
+\section{What five settings retain}\label{sec:cross}
+The Cartesian theorem uses all combinations of the settings in two one-dimensional scans. A less costly experiment keeps only one row and one column. Fix an anchor $x_0\in X$ and use
+\[
+ C(X,x_0)=(X\times\{x_0\})\cup(\{x_0\}\times X).
+\]
+The same sensor set and \emph{the same angular anchor} are used for both axes. In particular an $N$-point $X$ gives $2N-1$ distinct settings, rather than $N^2$.
+
+\begin{theorem}[Aligned cross]\label{thm:cross}
+For \eqref{eq:trace}--\eqref{eq:noise} restricted to $C(X,x_0)$ a decoder correct for both labels under every admissible calibration and error exists if and only if
+\[
+                       \eta<\gamma_X\,\frac{p-q}{2}.
+\]
+A common transcript is attained at equality. The noise is still relative to the true continuous half-range $a$, not to a range observed on either arm of the cross.
+\end{theorem}
+\begin{proof}
+The tube criterion \eqref{eq:tube} and range-centering argument apply to any fixed observation set. Normalize a difference by $a_p+a_q$ and write $t=a_q/(a_p+a_q)\in(0,1)$. Interchanging the two scan arms if needed, we may put the larger $p$-weight on the first arm. Let $r=q$ or $r=1-q$, according to the assignment in the other hypothesis. The two complex coefficients of the normalized difference are
+\[
+ z_1=(1-t)p e^{i\phi_{p,1}}-tr e^{i\phi_{q,1}},
+ \qquad
+ z_2=(1-t)(1-p)e^{i\phi_{p,2}}-t(1-r)e^{i\phi_{q,2}}.
+\]
+The half-oscillation over the union is at least that on either arm, independent of the additional constant on that arm. Hence it is at least
+\[
+ \max\{w_X(z_1),w_X(z_2)\}
+ \ \ge\ \gamma_X\max\{|p-t(p+r)|,\; |1-p-t(2-p-r)|\}.
+\]
+For $t\le1/2$ use $p-t(p+r)\ge(p-r)/2$. For $t\ge1/2$ use $t(2-p-r)-(1-p)\ge(p-r)/2$. Both $r=q$ and $r=1-q$ satisfy $p-r\ge p-q$, proving the uniform lower bound. No assertion that armwise extrema are attained simultaneously is used.
+
+For attainment choose equal gains ($t=1/2$) and match the larger weights on the same arm ($r=q$). Let $u$ attain $w_X(u)=\gamma_X$ with $|u|=1$. Within the first coordinate give both candidates phase $u$, and within the second give both candidates phase $-u$ (here a phase denotes its complex unit phasor). Because the signed amplitude differences on the two axes are opposite, both normalized \emph{difference} phasors are now the same: $z_1=z_2=(p-q)u/2$. The set of normalized difference values on the row is then identical to that on the column: on either arm it is $\{\Rea(z_1 e^{ix})+\Rea(z_1 e^{ix_0}):x\in X\}$. A single baseline difference centers both arms. Their joint half-range is exactly $\gamma_X(p-q)/2$, and the weighted midpoint transcript used in \eqref{eq:tube} proves ambiguity at equality.
+\end{proof}
+
+For the example $p=3/4$, $q=2/3$, take $X=\{0,2\pi/3,4\pi/3\}$ and $x_0=0$. The five settings $(0,0)$, $(\pm2\pi/3,0)$ and $(0,\pm2\pi/3)$ give critical relative error $1/32$, compared with $3/68$ for all nine Cartesian settings. Thus one can state exactly what noise tolerance is lost in exchange for four fewer readings. Neither this example nor Theorem~\ref{thm:cross} asserts global optimality among five-setting designs, minimal sample count, or a formula for nonsymmetry-related row and column anchors.
+
+\section{Interpretation and related work}
+Bounded-error experiment design and feasible-parameter sets have a long history \cite{pw,lf}; guaranteed estimation of biased sinusoids with unknown phase and amplitude is already treated in \cite{raissi}. Set-based discrimination by separating admissible output families is already used for guaranteed fault diagnosis in \cite{scott}. Universal experiment design for uncertain linear dynamical systems with bounded disturbances is investigated in \cite{shakouri}. Estimating the extrema of trigonometric polynomials from samples \cite{pfister} and studying directional widths of polygons \cite{akiyama} are also established topics. The present calculation is a narrow closed-form combination: exact binary thresholds after independently optimizing two gain/offset/phase calibrations, for this two-term separable profile and this relative error convention, with full Cartesian and aligned cross observations. No claim of priority for set membership, polygonal widths, trigonometric sampling, range centering or ordered matching is intended.
+
+The results do not claim optimality among all possible sets of a prescribed sample size, validate a laboratory detector, or certify any microscopic Hamiltonian.
+
+\paragraph{Contributions and verification.}
+Pu, Shi provided the technical integration direction and serves as project maintainer/editor. AI assistance was used to develop and refine the propositions, complete and organize the mathematical derivations, prepare Lean~4 formalization, and carry out a separate adversarial review. The separate review is AI-assisted, not independent human peer review. The accompanying Lean~4.36.0 source uses the fixed Mathlib revision \texttt{fc4f59e577fe}. In namespace \texttt{BandCal}, \texttt{extrema} and \texttt{exact\_decoder} certify the true half-range and continuous decision rule; \texttt{compact\_width}, \texttt{compact\_grid\_decoder} and \texttt{regular\_gamma\_actual} cover the attained directional width, compact Cartesian theorem and regular meshes. The aligned-cross result is certified by \texttt{compact\_cross\_decoder}, including \texttt{cross\_count} and the exact examples. All eleven compilation units (ten substantive modules and the audit) were checked with warnings treated as errors; the named-statement axiom audit uses only the three standard Lean axioms. The source and reproducibility record retain the full version and dependency information. This formal scope includes the mathematical readout model, not a microscopic Hamiltonian or laboratory apparatus.
+
+\begin{thebibliography}{9}
+\bibitem{pw} L.~Pronzato and E.~Walter, Experiment design for bounded-error models, \emph{Mathematics and Computers in Simulation} \textbf{32} (1990), 571--584. \href{https://doi.org/10.1016/0378-4754(90)90013-9}{doi:10.1016/0378-4754(90)90013-9}.
+\bibitem{raissi} T.~Ra\"issi, Reliable amplitude and frequency estimation for biased and noisy signals, \emph{Communications in Nonlinear Science and Numerical Simulation} \textbf{16} (2011), 4153--4157. \href{https://doi.org/10.1016/j.cnsns.2011.03.010}{doi:10.1016/j.cnsns.2011.03.010}.
+\bibitem{lf} M.~Lauricella and L.~Fagiano, Set membership identification of linear systems with guaranteed simulation accuracy, \href{https://arxiv.org/abs/2001.07628v2}{arXiv:2001.07628v2}. \href{https://doi.org/10.1109/TAC.2020.2970146}{doi:10.1109/TAC.2020.2970146}.
+\bibitem{scott} J.~K.~Scott, R.~Findeisen, R.~D.~Braatz and D.~M.~Raimondo, Input design for guaranteed fault diagnosis using zonotopes, \emph{Automatica} \textbf{50} (2014), 1580--1589. \href{https://doi.org/10.1016/j.automatica.2014.03.016}{doi:10.1016/j.automatica.2014.03.016}.
+\bibitem{shakouri} A.~Shakouri, H.~J. van Waarde and M.~K.~Camlibel, Experiment design for set-membership identification: From prior knowledge to universal inputs, \href{https://arxiv.org/abs/2607.00844}{arXiv:2607.00844} (2026).
+\bibitem{pfister} L.~Pfister and Y.~Bresler, Bounding multivariate trigonometric polynomials with applications to filter bank design, \href{https://arxiv.org/abs/1802.09588}{arXiv:1802.09588} (2018).
+\bibitem{bingane} C.~Bingane and C.~Audet, The equilateral small octagon of maximal width, Sec.~2 (2022). \href{https://optimization-online.org/wp-content/uploads/2021/09/8611-1.pdf}{Author manuscript}.
+\bibitem{akiyama} S.~Akiyama and T.~Kamae, Width deviation of convex polygons, \href{https://arxiv.org/abs/2201.06736}{arXiv:2201.06736} (2022).
+\end{thebibliography}
+\end{document}

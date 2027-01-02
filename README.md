@@ -45,6 +45,8 @@ Eleventh project technical note: [locating a translated band with a common quant
 
 Twelfth project technical note: [reading a center-lift ambiguity in a local G₂ gauge sector](results/lens-center-lift-winding-readout/README.md). The specified Friedmann–Witten lens-space gauge model has identical one-loop thresholds and ordinary conjugation channels; calibrated coherent paths give exact maximum nonnegative winding costs 2 versus 9 for selectable/joint versus uniformly color-blind access. 19 independently replayed Lean units. Conditional local model, not a global compactification or an experimental observation. DOI [10.5281/zenodo.25893441](https://doi.org/10.5281/zenodo.25893441); [fixed source](https://github.com/positer/theoretical-physics/tree/e559f7ca1b050743c1fe1c5b40cf03288cc9a569/results/lens-center-lift-winding-readout).
 
+Thirteenth project technical note: [sharp relative-error thresholds for separable cosine profiles](results/separable-cosine-calibration-readout/README.md). Exact full scan, compact Cartesian scan, regular odd/even grids and aligned cross, with independent calibration and bounded relative error. 11 independently clean-replayed Lean units, 62 theorems and 91 audited declarations. Not a physical band or instrumentation claim.
+
 ## 中文说明
 
 本仓库仅发布经过完整独立审查与 Lean 4 核验的理论物理手稿及对应形式化代码。按独立成果分区存放，每项成果的论文、Lean4 项目和核验记录集中于同一分区；尚未完成核验的材料不公开。
