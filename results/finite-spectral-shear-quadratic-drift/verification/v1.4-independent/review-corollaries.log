@@ -1,0 +1,4 @@
+'ColdReview.single_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColdReview.three_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColdReview.four_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColdReview.zero_least' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,159 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Cal40Factor.lean: OK
+Cal40Lower.lean: OK
+Cal40Risk.lean: OK
+Cal40Upper.lean: OK
+CalAudit.lean: OK
+CalAuthorModel.lean: OK
+CalBandUpper.lean: OK
+CalBlock.lean: OK
+CalBlockEnergy.lean: OK
+CalBlockRead.lean: OK
+CalBlockSpectrum.lean: OK
+CalDFTPhase.lean: OK
+CalDiskCore.lean: OK
+CalGeneral.lean: OK
+CalGeneralSpec.lean: OK
+CalObsSection.lean: OK
+CalPhaseBand.lean: OK
+CalRegWorld.lean: OK
+CalRegistered.lean: OK
+CalShearBase.lean: OK
+CalShearRecord.lean: OK
+CalStar.lean: OK
+CalWholeGap.lean: OK
+CalWholeSpectrum.lean: OK
+ClockEndpoint.lean: OK
+ClockGauge.lean: OK
+ClockGaugeRaw.lean: OK
+ClockOrigins.lean: OK
+Endpoint.lean: OK
+FiniteDevice.lean: OK
+PhaseLC.lean: OK
+PulseDecode.lean: OK
+PulseGauge.lean: OK
+PulseNoise.lean: OK
+PulseNoiseEndpoint.lean: OK
+PulseRaw.lean: OK
+PulseUpper.lean: OK
+PulseWitness.lean: OK
+QuadAlias.lean: OK
+QuadEndpoint.lean: OK
+QuadMatrix.lean: OK
+QuadNearest.lean: OK
+QuadNoise.lean: OK
+QuadRaw.lean: OK
+RawCarriers.lean: OK
+RawCircle.lean: OK
+RawDisk.lean: OK
+RawGrid.lean: OK
+RawInstrument.lean: OK
+RawPhysicalUpper.lean: OK
+RawRecord.lean: OK
+RawSchedule.lean: OK
+RawStar.lean: OK
+RawState.lean: OK
+Readback.lean: OK
+SignedLC.lean: OK
+SparseActive.lean: OK
+SparseAudit.lean: OK
+SparseFour.lean: OK
+SparseGauge.lean: OK
+SparseInterp.lean: OK
+SparseLower.lean: OK
+SparseThreshold.lean: OK
+SparseWeights.lean: OK
+SwitchLower.lean: OK
+SwitchModel.lean: OK
+SwitchPhysical.lean: OK
+TwirlModel.lean: OK
+TwirlRoot.lean: OK
+TwirlStates.lean: OK
+build.py: OK
+calibrated-v13-order.txt: OK
+new-order.txt: OK
+replay.sh: OK
+TwirlRoot 0 6.2
+PhaseLC 0 13.3
+SparseInterp 0 13.6
+FiniteDevice 0 3.4
+TwirlModel 0 3.4
+RawDisk 0 6.9
+CalDiskCore 0 3.8
+TwirlStates 0 4.4
+CalPhaseBand 0 3.2
+CalObsSection 0 3.4
+CalBlock 0 4.1
+SignedLC 0 10.7
+CalDFTPhase 0 11.1
+Readback 0 3.6
+Endpoint 0 2.7
+RawState 0 17.7
+ClockOrigins 0 4.0
+ClockEndpoint 0 4.0
+ClockGauge 0 6.4
+ClockGaugeRaw 0 3.4
+PulseRaw 0 7.1
+PulseGauge 0 5.4
+PulseDecode 0 6.9
+PulseNoise 0 6.5
+PulseWitness 0 12.1
+PulseNoiseEndpoint 0 6.0
+QuadRaw 0 4.1
+PulseUpper 0 8.7
+QuadNoise 0 7.3
+RawRecord 0 9.4
+QuadMatrix 0 6.3
+QuadAlias 0 4.4
+QuadEndpoint 0 4.2
+QuadNearest 0 13.4
+RawStar 0 40.1
+SwitchModel 0 17.8
+SwitchPhysical 0 10.8
+RawCircle 0 6.2
+RawPhysicalUpper 0 7.0
+SwitchLower 0 24.6
+SparseWeights 0 6.4
+RawGrid 0 39.8
+RawSchedule 0 14.1
+CalBlockEnergy 0 3.7
+RawCarriers 0 8.5
+CalBlockRead 0 8.2
+RawInstrument 0 7.3
+CalBlockSpectrum 0 6.4
+CalBandUpper 0 10.9
+CalWholeSpectrum 0 11.8
+CalGeneral 0 13.9
+CalWholeGap 0 17.1
+CalStar 0 34.1
+CalShearBase 0 3.7
+CalShearRecord 0 4.7
+Cal40Upper 0 3.5
+Cal40Factor 0 4.6
+CalGeneralSpec 0 5.8
+CalAuthorModel 0 1.9
+CalRegistered 0 2.8
+Cal40Lower 0 4.3
+CalRegWorld 0 3.5
+SparseGauge 0 8.9
+Cal40Risk 0 5.5
+CalAudit 0 2.4
+SparseLower 0 3.7
+SparseActive 0 7.1
+SparseFour 0 3.5
+SparseThreshold 0 7.8
+SparseAudit 0 3.3
+'Sparse.interp3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.shifted_truth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.cfun_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.sparse_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.three_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.genpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.lock_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.weighted_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.fine_refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.fine_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.registered_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.four_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.three_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.minimum_frames' depends on axioms: [propext, Classical.choice, Quot.sound]

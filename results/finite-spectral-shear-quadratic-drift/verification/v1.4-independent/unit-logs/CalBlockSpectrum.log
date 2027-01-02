@@ -1,0 +1,24 @@
+CalBlockSpectrum.lean:54:44: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [F, amplitude, Y, emb_at, kernel, ite_true, block, exactMask, sub_self, dotDisp, mul_zero, add_zero,
+    sub_zero, neg_zero, cz, mul_one, select, (eq_comm (a := (0 : ℤ)) (b := l)), filter]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CalBlockSpectrum.lean:60:70: warning: This simp argument is unused:
+  Prod.mk.eta
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [F, amplitude, Y, emb_at, kernel, ite_true, block, exactMask, rdiff, zero_sub, dotDisp, mul_zero,
+    add_zero, sub_zero, ite_false, Bool.false_eq_true, select, neg_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CalBlockSpectrum.lean:60:89: warning: This simp argument is unused:
+  neg_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [F, amplitude, Y, emb_at, kernel, ite_true, block, exactMask, rdiff, zero_sub, dotDisp, mul_zero,
+    add_zero, sub_zero, ite_false, Bool.false_eq_true, Prod.mk.eta, select]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

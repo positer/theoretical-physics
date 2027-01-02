@@ -1,0 +1,547 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=23mm]{geometry}
+\usepackage{microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}\lhead{\small Finite spectral shear}\rhead{\small Version 1.4 addendum}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\title{Sparse source-phase registration in finite spectral shear measurements\\
+\large Addendum for version 1.4}
+\author{Pu, Shi (project maintainer and editor)}
+\date{2 January 2027\\Project technical note, version 1.4}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the previously specified five-frame, forty-state finite spectral
+shear model, receiver origins are arbitrary quadratics and the
+post-DFT complex coefficients have independent deterministic error
+disks. We show that fixing exact intrinsic source phase on any at
+most three prescribed frames yields no improvement in the set of
+attainable uniform circular risk radii. The lower construction
+uses one static positive semidefinite density matrix per admissible
+world and preserves the complete observed tuple. For codes
+\(A=(++---)\) and \(B=(+++--)\), four suitably selected registered
+frames attain the fully registered minimax risk \(9\alpha/8\)
+and \(3\alpha/4\), respectively, for \(0<\alpha<\pi/60\),
+with \(\alpha=\arcsin(\eta/v)\).
+For a common window \(0<\alpha<\pi/400\), exact upper and lower
+integer certificates further resolve the risk for each possible
+omitted frame, including four-frame sets that provide no benefit.
+
+\end{abstract}
+\noindent\textbf{Status and contributions.}
+This is a project technical note. Pu, Shi (project maintainer/editor) provided the direction of technical integration. AI participated in and refined proposition construction, completed mathematical proof details and integrated derivations, constructed Lean 4 formalization, and performed independent checks. Existing source rights and original licenses are retained. No additional reuse license is granted. The pinned Mathlib dependency remains subject to its own upstream license. This note is not a claim of human peer review,
+experimental validation, or a general priority result.
+
+\section{Partial registration of the static source}\label{sec:partial-reg}
+This addendum extends the calibrated finite model of version 1.3
+\cite{SparsePrevious}. It asks how many distinct observation frames
+must carry exact registration of an intrinsic source phase in order to
+attain the fully registered minimax error. Registration is prior
+information on the static source, not knowledge of any of the unknown
+receiver origins. The result below concerns a fixed five-frame
+instrument and a single marked circular target, not an optimization
+over all quantum measurements or a statement about a laboratory
+implementation.
+
+\subsection{Experiment and admissible source classes}
+Use the same known parameters as in version 1.3:
+\(T>0\), \(b\in\mathbb N_{>0}\), \(G=gI\) with \(g>0\),
+\(\sigma=1/2\), angular sampling number \(J=3\), \(W_{ab}=1\),
+and known common electronic gain \(40v\) with \(v>0\).
+The frame index is \(j\in\{0,1,2,3,4\}\), the three controls
+are \(i=0,1,2\), and \(e_0=0\), with \(e_1,e_2\) the two
+coordinate unit vectors. The boost signs \(p_j\in\{-1,1\}\) are
+fixed in advance, and \(d_j=jp_j\).
+Write \(u=Gh\), where \(h\in\mathbb R^2\) is the unknown physical
+shear, \(u_i=e_i\cdot u\), and \(u_m=m\cdot u\).
+The target is the class
+\[
+       y=2Tb\,u_1\pmod{\pi},
+\]
+with distance given by the shorter arc on \(\mathbb R/\pi\mathbb Z\).
+There is no bounded prior on a real lift of \(y\).
+
+The source has 40 distinct internal labels, arranged in 20 disjoint
+pairs indexed by
+\((m,\ell,k)\in\{e_1,e_2\}\times\{-1,1\}\times\{0,\ldots,4\}\).
+In a pair with endpoint labels \(x,z\), the respective spatial labels
+are \(q_x=m,q_z=0\), the angular labels are
+\(n_x=(1+\ell)/2,n_z=(1-\ell)/2\), and the radial gap
+is \(r_x-r_z=2\pi k/(5T)\).
+The corresponding two-by-two density block is
+\[
+          \frac1{40}
+          \begin{pmatrix}1&c_{m\ell k}\\
+               \overline{c_{m\ell k}}&1\end{pmatrix},
+          \qquad |c_{m\ell k}|\leq 1.
+\]
+The direct sum is positive semidefinite and has trace one.
+It is a single static density matrix in each admissible world,
+used at all frames and all controls, not a source chosen independently
+at each frame. Its intrinsic spectra are
+\[
+    s_{m\ell}(j)=\sum_{k=0}^4 c_{m\ell k}e^{-2\pi\mathrm i jk/5},
+                 \qquad |s_{m\ell}(j)|\geq1.
+\]
+Use \(o_i(j)\in\mathbb R^2\) and \(\gamma_i(j)\in\mathbb R\) for the
+receiver's spatial and angular origins. Every coordinate is an
+arbitrary real polynomial of degree at most two in \(j\), separately
+for each receiver. The exact positive spatial sidebands of the
+complete post-DFT data, in the positive-target sign convention, are
+\begin{align}
+ Z_{ij}(m,\ell)&=v C_{ijm}s_{m\ell}(j)
+  \exp\!\big(\mathrm i[jT\ell u_m+m\cdot o_i(j)
+       -\ell\gamma_i(j)+2Tb\,d_j\ell u_i]\big),\label{eq:sparse-Z}\\
+ C_{ijm}&=\exp\!\big(-\mathrm i[jTg+2Tb\,d_jg\,e_i\cdot m]\big).
+\end{align}
+These are the actual sidebands of the fixed block model with the
+energy and sampling rule of version 1.3, not free complex variables.
+Negative spatial sidebands are their conjugate partners with both
+frequency signs reversed; the DC coefficient is \(40v\), and the
+remaining coefficients vanish. This description includes the other
+control, other axial direction and both angular sidebands.
+All coordinates in the complete observation have independent
+\emph{allowed} closed complex error disks of radius \(\eta\),
+where \(0\leq\eta<v\). Independence here means that the feasible set is
+a product of disks, not an assumption of statistical independence or
+a probability distribution. The proof also applies if DC is required
+to be exact. Define
+\[
+                 \alpha=\arcsin(\eta/v).
+\]
+In particular, each bright complex observation has a nonzero modulus,
+and its normalized phase differs from its true phase by a real angle
+of absolute value at most \(\alpha\).
+
+Let \(S\subseteq\{0,\ldots,4\}\) be fixed before observing the data.
+Consider two source priors:
+\begin{enumerate}
+\item The weak registration prior fixes only the intrinsic phase of
+\(s_{e_2,+1}(j)\) to zero for \(j\in S\), equivalently this spectrum
+is positive real there, with the same brightness lower bound.
+\item The strong registration prior fixes
+\(s_{m\ell}(j)=1\) for every \(m,\ell\) and each \(j\in S\).
+\end{enumerate}
+There is no intrinsic phase restriction on unregistered frames.
+These priors define two nested admissible classes. Our constructions
+give the same risk for both classes in all regimes asserted below:
+the upper estimators only use weak registration and the lower
+constructions satisfy strong registration. Exact registration of a
+phase is not registration of an unknown receiver phase.
+An estimator is any deterministic function of the complete noisy
+tuple to \(\mathbb R/\pi\mathbb Z\).
+We compare sets of guaranteed risk radii and define the optimal risk
+as the infimum of these radii. In the small-noise equalities below the
+displayed risk is attained.
+
+\subsection{Three or fewer registered frames: exact risk equivalence}
+\textbf{Theorem 1.}
+For any fixed five-frame sign code, any \(0\leq\eta<v\), and any
+prescribed \(S\) with \(|S|\leq3\), both partial-registration classes
+have exactly the same set of uniformly attainable circular risk radii
+as the unregistered class. This set is that of the reduced experiment
+\begin{equation}
+ z_j=\exp(\mathrm i[P(j)+d_j y+E_j]),\qquad
+       \deg P\leq2,\qquad |E_j|\leq 2\alpha .
+ \label{eq:sparse-reduced}
+\end{equation}
+The assertion is for uniform worst-case error in the target \(y\);
+it is not an equivalence of statistical experiments or of all
+parameter-estimation tasks.
+
+\emph{Proof.}
+The upper comparison needs no registration. Divide the carrier-corrected active \((i=1,m=e_2,\ell=+1)\) sideband by the carrier-corrected reference \((i=0,m=e_2,\ell=+1)\) sideband at the same frame and normalize the quotient to unit modulus.
+The intrinsic source phase cancels, as does the common linear
+\(jTu_2\). The remaining origin difference is a real quadratic
+\(P\), and the two disk errors contribute a phase error at most
+\(2\alpha\). This supplies a fixed map from the full observation to
+\eqref{eq:sparse-reduced}.
+
+For the reverse comparison, fix an arbitrary feasible reduced world
+\((y,P,E_j)\), using a real lift of \(y\).
+Put \(r=y/(2Tb)\), \(u=(r,r)\), \(h=u/g\), and
+\(B_j=E_j/2\).
+Since the nodes \(j\in S\) are distinct and at most three in number,
+choose a real polynomial \(Q\) of degree at most two satisfying
+\(Q(j)=B_j\) for \(j\in S\).
+For the empty set take \(Q=0\); the other cases follow from ordinary
+Lagrange interpolation. Choose the origins
+\[
+ o_i=0,\quad
+ \gamma_0(j)=jTr-Q(j),\qquad
+ \gamma_1(j)=\gamma_2(j)=jTr-P(j)-Q(j).
+\]
+They remain admissible quadratics. Use the single static source
+whose blocks have coefficients
+\[
+     c_{m\ell k}=\frac15\sum_{j=0}^4
+         \exp\!\big(\mathrm i\ell[B_j-Q(j)]+2\pi\mathrm i jk/5\big).
+\]
+Each coefficient has modulus at most one by the triangle inequality,
+and Fourier inversion gives
+\(s_{m\ell}(j)=e^{\mathrm i\ell[B_j-Q(j)]}\).
+All brightness values are one and all four spectra equal one on
+\(S\). Thus even the strong registration prior is satisfied.
+The source-phase shift by \(-Q\) is exactly compensated by the
+receiver-origin shift by \(-Q\) in \eqref{eq:sparse-Z}.
+The reference true residual phase is \(\ell B_j\), whereas the
+active true residual phase is
+\(\ell[P(j)+d_jy+B_j]\), for either active control and either axis.
+
+Define a full noisy tuple depending on \(z\) alone: its positive
+reference bands are \(vC_{0jm}\cos\alpha\); its positive active
+bands are \(vC_{ijm}\cos\alpha\,z_j^\ell\) for \(i=1,2\).
+Its negative frequencies are conjugate partners, DC is \(40v\),
+and all dark entries are zero.
+The reference residual and the difference between the active
+noisy and true phases have absolute value at most \(\alpha\).
+Indeed \(|B_j|\leq\alpha\) and \(|E_j-B_j|\leq\alpha\).
+The elementary inequality
+\[
+      |e^{\mathrm i t}-\cos\alpha|\leq\sin\alpha
+         \quad (|t|\leq\alpha<\pi/2)
+\]
+puts every such entry in its prescribed noise disk. This follows
+by expanding the squared distance
+\(1+\cos^2\alpha-2\cos\alpha\cos t\).
+The entire noisy tuple therefore depends only on the reduced
+observation, not on the choice of its feasible world.
+Composing any full-data estimator with this section proves the
+reverse comparison of attainable risk radii.
+\(\square\)
+
+The proof explains why substituting a narrower phase-error budget
+at just a few frames into a single-quadratic reduced experiment
+is not valid here. A direct active phase and a same-frame
+active/reference phase ratio involve \emph{different} receiver
+quadratics. The interpolation \(Q\) absorbs as many as three exact
+frame constraints without changing any observed coefficient.
+
+\subsection{Four suitably chosen frames suffice}
+Consider the two codes
+\[
+   A=(+,+,-,-,-),\qquad B=(+,+,+,-,-).
+\]
+Let \(C_A=9/8\), \(C_B=3/4\).
+The registered model of version 1.3 gives the exact small-noise
+risk \(C_X\alpha\) for code \(X\).
+In the unregistered experiment it gives \(2C_X\alpha\) when
+\(36\alpha<\pi\) for \(A\), respectively \(60\alpha<\pi\) for
+\(B\). Here and below these are sufficient strict windows, not
+assertions about the rest of the noise range.
+
+\textbf{Theorem 2.}
+For each \(X=A,B\) and \(0<\alpha<\pi/60\), the least cardinality of
+a prescribed frame set \(S\) whose exact source registration attains
+the fully registered optimal risk \(C_X\alpha\) is four.
+Such sets are
+\[
+          S_A=\{0,1,2,4\},\qquad S_B=\{0,2,3,4\}.
+\]
+The result holds for both priors described above.
+
+\emph{Proof.}
+Theorem 1 gives \(2C_X\alpha>C_X\alpha\) whenever \(|S|\leq3\).
+For sufficiency take the integral weights
+\[
+\begin{array}{c|rrrrr|r|r}
+ X &w_0&w_1&w_2&w_3&w_4& L=w\cdot d&\|w\|_1\\ \hline
+ A&-3&8&-6&0&1&16&18\\
+ B&-1&0&6&-8&3&24&18
+\end{array}
+\]
+Both annihilate \(1,j,j^2\), and each is supported on its displayed
+registered frame set. Multiply the normalized direct active phases,
+with their known carrier removed, to the indicated integer powers.
+No phase-unwrapping choice is needed in this product. The result is
+\(\exp(\mathrm i[Ly+\varepsilon])\) with
+\(|\varepsilon|\leq18\alpha\); the unregistered frame has weight zero.
+Thus among the evenly spaced circular candidate values modulo
+\(\pi\) obtained by dividing the observed angle by \(L\), a candidate
+lies within \(18\alpha/L=C_X\alpha\) of the true target. \(L\) is even,
+so these candidates are well-defined on the target circle, with
+spacing \(2\pi/L\).
+
+Use the unregistered estimator on the reference ratios to obtain a
+coarse estimate within \(2C_X\alpha\) of the target. Select the nearest
+candidate to the coarse estimate using circular distance.
+The candidate within \(C_X\alpha\) of the target is the unique
+nearest one: its distance to the coarse estimate is at most
+\(3C_X\alpha<\pi/L\), half the grid spacing. The last strict
+inequality follows for both codes from \(54\alpha<\pi\), implied
+by the hypothesis. The selected value has error at most
+\(C_X\alpha\). The fully registered source
+\(c_{m\ell k}=\mathbf 1_{k=0}\) belongs to even the strong class on
+every \(S\), and its exact lower bound from version 1.3 excludes
+any smaller uniform radius. This proves the claimed equality and
+minimal cardinality.
+\(\square\)
+
+At the endpoint \(\alpha=0\) the two unregistered small-noise
+estimators already recover the circular target exactly; the minimum
+cardinality statement is intentionally for positive noise.
+It does not quantify the number of state copies, arbitrary
+calibration measurements, adaptive strategies, or the cost of
+physically arranging the registration. It only counts fixed frame
+indices subject to the specified exact intrinsic-source prior.
+No part of the proof resolves the unbounded real-lift alias
+described in the earlier version.
+
+\subsection{Relation to earlier work and scope}
+Quadratic drift cancellation, polynomial-phase estimation, Fourier
+inversion, and ambiguities in blind gain/phase calibration are
+established tools \cite{SparseDrift,SparsePhase,SparseBlind,SparseDFT}.
+The present calculation uses these tools in a particular finite
+source/instrument class. Its specific role is to show that the
+apparently independent registration information at up to three
+frames can be absorbed by an unknown origin polynomial even when
+one insists on a single positive semidefinite density matrix
+and the complete collection of sidebands. No general novelty,
+priority, continuum Penrose correspondence, or experimental
+feasibility is claimed. In particular, the exact radial gaps are
+parameters of this finite model, not a measured disk spectrum.
+The post-DFT bounded-error model, exact gain, and exact registration
+assumptions must not be replaced by noisy pre-DFT samples or a
+statistical error channel without a separate proof.
+
+\section{Dependence on the omitted frame}\label{sec:sparse-omitted}
+Theorems 1--2 give the optimal number of registrations for the fixed
+codes. We next give an exact comparison of all fixed four-frame
+sets in a common, narrower small-noise window. The notation and
+physical assumptions are exactly those of Section~\ref{sec:partial-reg};
+in particular, the receivers have independent unknown quadratics.
+
+\textbf{Theorem 3.}
+For \(0<\alpha<\pi/400\), every fixed frame set \(S\) and code
+\(X\in\{A,B\}\) has optimal circular risk \(\alpha C_X(S)\).
+For at most three registered frames \(C_A(S)=9/4\) and
+\(C_B(S)=3/2\).
+All five registered frames give \(C_A(S)=9/8\) and \(C_B(S)=3/4\).
+If exactly four frames are registered, write \(m\) for the omitted
+frame; the values are
+\[
+\begin{array}{c|ccccc}
+  m &0&1&2&3&4\\ \hline
+ C_A(S)&9/4&9/4&3/2&9/8&4/3\\
+ C_B(S)&4/5&3/4&17/12&59/40&4/3
+\end{array}
+\]
+The equalities hold for both the weak and strong registration
+priors.
+
+\emph{Upper bounds.}
+The cases of zero through three and of five registered frames
+are already covered. For the four-frame sets, let \(a(j),r(j)\)
+denote the unknown total quadratic phase contributions of the
+same active/reference axial band used above, with the known
+carrier removed. Let \(s_j\) be any real lift of the intrinsic
+phase of this band, using \(s_j=0\) on \(S\).
+The exact bright normalized phases are
+\[
+    e^{\mathrm i[a(j)+d_jy+s_j]},\qquad e^{\mathrm i[r(j)+s_j]}.
+\]
+Let \(\mathbf U,\mathbf V\) be integral vectors each annihilating
+all quadratics in \(j\), and choose a positive even integer \(L\)
+such that
+\begin{equation}
+  \mathbf U\cdot d=L,\qquad U_m+V_m=0.
+  \label{eq:sparse-weights}
+\end{equation}
+The active and reference normalized noisy phases raised to
+these respective integer powers have product
+\(\exp(\mathrm i[Ly+\varepsilon])\), where
+\[
+       |\varepsilon|\leq\alpha
+               (\|\mathbf U\|_1+\|\mathbf V\|_1).
+\]
+The cancellation of \(s_j\) on the omitted frame is essential:
+this is a combined estimator, not a piecewise substitution of
+one receiver's quadratic for another. The last condition of
+\eqref{eq:sparse-weights} removes that phase without assuming
+that it is small.
+
+The following explicit integer weights give the upper bounds
+in the table. Zero denotes the zero vector.
+\begin{center}
+\small
+\begin{tabular}{ccr|l|l}
+ \(X\)&\(m\)&\(L\)&\multicolumn{1}{c|}{\(\mathbf U\)}
+   &\multicolumn{1}{c}{\(\mathbf V\)}\\ \hline
+ A&0,1&16&\multicolumn{1}{c|}{\((-3,8,-6,0,1)\)}
+        &\multicolumn{1}{c}{\((3,-8,6,0,-1)\)}\\
+ A&2&4&\multicolumn{1}{c|}{\((-1,2,0,-2,1)\)}
+        &\multicolumn{1}{c}{\(0\)}\\
+ A&3&16&\multicolumn{1}{c|}{\((-3,8,-6,0,1)\)}
+        &\multicolumn{1}{c}{\(0\)}\\
+ A&4&6&\multicolumn{1}{c|}{\((-1,3,-3,1,0)\)}
+        &\multicolumn{1}{c}{\(0\)}\\
+ B&0&10&\multicolumn{1}{c|}{\((0,-1,3,-3,1)\)}
+        &\multicolumn{1}{c}{\(0\)}\\
+ B&1&24&\multicolumn{1}{c|}{\((-1,0,6,-8,3)\)}
+        &\multicolumn{1}{c}{\(0\)}\\
+ B&2&24&\multicolumn{1}{c|}{\((-1,0,6,-8,3)\)}
+        &\multicolumn{1}{c}{\((0,2,-6,6,-2)\)}\\
+ B&3&80&\multicolumn{1}{c|}{\((0,-8,24,-24,8)\)}
+        &\multicolumn{1}{c}{\((3,0,-18,24,-9)\)}\\
+ B&4&6&\multicolumn{1}{c|}{\((1,-3,3,-1,0)\)}
+        &\multicolumn{1}{c}{\(0\)}
+\end{tabular}
+\end{center}
+For each row, direct evaluation of the three moment sums,
+the code product and the omitted coordinate verifies
+\eqref{eq:sparse-weights}; its ratio
+\((\|\mathbf U\|_1+\|\mathbf V\|_1)/L\) equals the stated value
+\(C_X(S)\). The full unregistered coarse estimator is within
+\(2C_X\alpha\leq(9/4)\alpha\); a candidate from each displayed
+product is within \(C_X(S)\alpha\leq(9/4)\alpha\).
+All \(L\leq80\), and the sum of these bounds is at most
+\((9/2)\alpha<\pi/80\leq\pi/L\).
+The nearest-candidate argument of Theorem 2 thus gives the desired
+global circular error, avoiding an assumption of an already
+unwrapped angle.
+
+\emph{Lower bounds in the complete physical data.}
+It is enough to exhibit two admissible physical worlds sharing
+a full noisy tuple and attaining symmetric lifted targets
+\(\pm \alpha C_X(S)\).
+Let \(n\) be a positive integer and let
+\(A_0,A_1,A_2,R_0,R_1,R_2,H,Y\) be integers.
+Write
+\[
+ \begin{split}
+       A(j)&=(A_0+A_1j+A_2j^2)/n,\\
+       R(j)&=(R_0+R_1j+R_2j^2)/n,\\
+       B_j&=(H/n)\mathbf1_{j=m},\qquad y_0=Y/n.
+ \end{split}
+\]
+For every row of the following table the integer identities imply
+\(|A(j)+d_jy_0+B_j|\leq1\) and
+\(|R(j)+B_j|\leq1\) at all five frames.
+Moreover \(y_0=C_X(S)\).
+\begin{center}
+\small
+\begin{tabular}{ccr|rrr|rrr|rr}
+ \(X\)&\(m\)&\(n\)&\(A_0\)&\(A_1\)&\(A_2\)&
+   \(R_0\)&\(R_1\)&\(R_2\)&\(H\)&\(Y\)\\ \hline
+ A&0&4&-28&25&-2&-20&20&-4&24&9\\
+ A&1&4&-4&7&1&4&2&-1&-9&9\\
+ A&2&2&-2&0&1&-2&0&0&4&3\\
+ A&3&8&-8&5&2&-8&0&0&0&9\\
+ A&4&3&-3&0&2&3&-9&3&-12&4\\ \hline
+ B&0&5&-11&0&2&-5&0&0&10&4\\
+ B&1&4&-4&-3&2&4&-8&2&-2&3\\
+ B&2&12&-12&-1&6&-12&32&-8&-32&17\\
+ B&3&40&-16&-135&52&40&-60&10&90&59\\
+ B&4&3&3&-16&6&3&-9&3&-18&4
+\end{tabular}
+\end{center}
+The verification requires only substitution of the five integer
+indices into these inequalities after multiplication by \(n\);
+in particular it need not use a numerical optimizer or a
+strong-duality theorem.
+
+For signs \(\epsilon=\pm1\) define the physical targets
+\(y_{\epsilon}=\epsilon\alpha y_0\) as real lifts,
+\(t_{\epsilon}=y_{\epsilon}/(2Tb)\),
+and \(h_{\epsilon}=(t_{\epsilon},t_{\epsilon})/g\).
+Use the origins
+\[
+ o_i=0,\quad
+ \gamma_0=jTt_\epsilon-\epsilon\alpha R(j),\quad
+ \gamma_1=\gamma_2=jTt_\epsilon-\epsilon\alpha A(j).
+\]
+Choose one static density matrix in each world by inverse DFT of
+the unit phases
+\(s_{m'\ell}(j)=\exp(\mathrm i\ell\epsilon\alpha B_j)\)
+for both spatial directions \(m'\) and both angular sidebands.
+The coefficient moduli are at most one, and hence the density
+is positive semidefinite with trace one.
+Every intrinsic spectrum equals one on all registered frames,
+and every spectrum has modulus one on every frame. These worlds
+therefore satisfy the strong prior, regardless of any large lift of
+\(B_m\) on the omitted frame.
+
+By the definition of \(h_\epsilon\) and the receiver origins,
+the residual true phases in \eqref{eq:sparse-Z} are
+\(\ell\epsilon\alpha(R+B)\) on the reference, and
+\(\ell\epsilon\alpha(A+d y_0+B)\) on both active controls.
+The tabulated inequalities bound their absolute values by \(\alpha\).
+For both worlds the \emph{same complete noisy tuple} can be
+\(v\cos\alpha\, C_{ijm'}\) on every positive bright band,
+with the negative-frequency partners conjugate, exact DC \(40v\),
+and all dark entries zero. The cosine-centred disk inequality from
+Theorem 1 applies to every one of these true phases. This explicitly
+realizes the lower bound in the full device, including all data
+that the upper estimator chose not to use.
+The circular distance of the two targets is
+\(2\alpha C_X(S)\), since this number is smaller than \(\pi/2\)
+throughout the common window. The triangle inequality then forces
+one of the two errors to be at least \(\alpha C_X(S)\) for any
+estimator of the shared tuple. This completes the lower bounds and
+hence the equalities.
+\(\square\)
+
+The result has two cautionary consequences: for code \(A\), even four
+registered frames may give no improvement (omit frame 0 or 1);
+and the full-registration rate is attained by a unique four-frame
+set for each code in the stated common window. The assertion of
+uniqueness is not extended to other noise regimes. The finite
+integer certificates instantiate a particular calibration problem;
+they are not a new general linear-Chebyshev optimization method.
+
+
+\section{Formal verification and reproducibility}
+The source-only archive accompanying this version retains the exact
+62-unit dependency closure of version 1.3 and adds 15 Lean~4 compilation
+units for the results in this addendum. The pinned toolchain is Lean
+4.36.0 and Mathlib revision \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.
+The complete 77-unit closure compiled successfully. The 54 new named declarations, including 29 theorems, apply the inherited static-source Fourier reconstruction to real interpolation, physical observation maps, wrapped-phase localization, and both sets of exact integer certificates.
+The theorem \texttt{Sparse.three\_exact} proves the full-record risk
+equivalence; \texttt{Sparse.four\_exact} and \texttt{Sparse.minimum\_frames}
+prove the selected four-frame accuracy and strict minimum;
+\texttt{Sparse.full\_mask\_table} proves the sharp risk-radius equivalence
+for all 32 fixed frame sets in each code under the stated common noise
+condition. In particular, \texttt{Sparse.physical\_primal} and
+\texttt{Sparse.primal\_lower} construct common complete observations from
+two actual source worlds, and \texttt{Sparse.joint\_read},
+\texttt{Sparse.joint\_quotient} and
+\texttt{Sparse.missing\_four\_exact} connect the integer certificate
+to the physical two-channel decoder. The source-level axiom audit of
+these theorems uses only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. No compiler cache is distributed.
+An independent clean replay also passed all 77 units. Its source-named declaration audit covers 590 declarations, including 307 theorems, with only the standard axioms. Three separate independent modules verify another 16 distinct theorems for the stronger unit-amplitude prior, the single-central-DC convention, and zero-noise minimal cardinality. These are additional to the 77-unit formal closure and its 29 new theorems. The accompanying verification record provides the exact source hashes and these scope checks. The artifact does not claim formal verification of a laboratory
+implementation, infinite-dimensional geometry, or a general Penrose
+correspondence.
+
+\begin{thebibliography}{9}
+\bibitem{SparsePrevious}
+\emph{Five-frame recovery of a marked finite spectral shear under quadratic receiver drift}, technical note,
+version 1.3 (2027).
+\href{https://doi.org/10.5281/zenodo.25868740}{doi:10.5281/zenodo.25868740}.
+Fixed source revision
+\href{https://github.com/positer/theoretical-physics/tree/9a02f773d55061b9e1072c8a6fac69075a7030f1/results/finite-spectral-shear-quadratic-drift}{9a02f77}.
+\bibitem{SparseDrift}
+H. Erik Swanson and S. Schlamminger,
+\emph{Removal of zero-point drift from AB data and the statistical cost},
+Meas. Sci. Technol. 21, 115104 (2010),
+\href{https://arxiv.org/abs/1009.1894}{arXiv:1009.1894}.
+\bibitem{SparsePhase}
+R. G. McKilliam et al.,
+\emph{Polynomial phase estimation by phase unwrapping},
+\href{https://arxiv.org/abs/1211.0374}{arXiv:1211.0374}.
+\bibitem{SparseBlind}
+Y. Li, K. Lee and Y. Bresler,
+\emph{Optimal Sample Complexity for Blind Gain and Phase Calibration},
+\href{https://arxiv.org/abs/1512.07293}{arXiv:1512.07293}.
+\bibitem{SparseDFT}
+NIST Digital Library of Mathematical Functions, Sec.~3.11(v),
+\href{https://dlmf.nist.gov/3.11#v}{Discrete Fourier Transform}.
+\end{thebibliography}
+\end{document}

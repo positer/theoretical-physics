@@ -1,0 +1,20 @@
+{
+  "exact_rows": [
+    "9/4",
+    "9/4",
+    "3/2",
+    "9/8",
+    "4/3",
+    "4/5",
+    "3/4",
+    "17/12",
+    "59/40",
+    "4/3"
+  ],
+  "all_product_disk_coordinate_checks": 22680,
+  "masks_card_le_3_checked": 26,
+  "worlds_per_section": 2,
+  "primal_lower_worlds": 20,
+  "maximum_disk_excess_floating": 7.202571872255703e-15,
+  "physical_method": "separate energies at each endpoint; all three pre-DFT angles and explicit post-DFT; 7 spatial modes incl DC and dark (all remaining modes formally dark). Numeric cross-check, not proof."
+}

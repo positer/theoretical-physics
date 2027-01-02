@@ -1,5 +1,13 @@
 # Five-frame recovery of a marked finite spectral shear under quadratic receiver drift
 
+**Version 1.4 — project technical note (2 January 2027).** Maintainer/editor: Pu, Shi.
+
+[Complete cumulative PDF](manuscript/finite-spectral-shear-v1.4.pdf) · [six-page new addendum](manuscript/sparse-calibration-v1.4.pdf) · [addendum TeX](manuscript/sparse-calibration-v1.4.tex).
+
+In the same specified static forty-state source and known-gain, quadratic receiver-origin device, the set of attainable uniform circular risk radii cannot improve when at most three distinct preselected frames have exact intrinsic source-phase registration, even if all four intrinsic spectra are locked to unit amplitude. For the two fixed codes, four suitably chosen frames attain the entirely registered rate (A: 9 alpha/8, B: 3 alpha/4, where alpha = arcsin(eta/v)) under 0 < alpha < pi/60. For 0 < alpha < pi/400 the complete 64-mask table is sharp; some four-frame choices for A give no improvement. These are specific calibration constraints on a fixed device, not arbitrary measurement resources, statistical sufficiency, general Penrose or laboratory claims.
+
+Full exact Lean4.36.0 source closure 77/77 (62 byte-identical prior source units, 15 new), 29 new named theorems / 54 named declarations. Separate independent clean replay matched every one of the 77 compiler logs byte-for-byte and audited all 590 source-named declarations (307 theorems), only the standard three axioms. Three additional independent units, 16 distinct theorems, validate the stronger unit-amplitude prior, single-central-DC convention, and zero-noise endpoint. [Proof map](verification/PROOF-MAP-V14.md) · [source package](verification/finite-spectral-shear-v1.4-Lean4-source.zip) · [independent gate](verification/v1.4-independent/FINAL-GATE.json) · [scope review](verification/v1.4-independent/SCOPE.md). No human peer review or originality claim. Prior versions and existing rights remain unchanged.
+
 **Version 1.3 — project technical note.** Maintainer/editor: Pu, Shi.
 
 **Zenodo archive (version 1.3):** [DOI 10.5281/zenodo.25868740](https://doi.org/10.5281/zenodo.25868740); [all versions](https://doi.org/10.5281/zenodo.25829998); [fixed v1.3 publication commit](https://github.com/positer/theoretical-physics/tree/9a02f773d55061b9e1072c8a6fac69075a7030f1/results/finite-spectral-shear-quadratic-drift). The public cumulative PDF and source ZIP were re-downloaded byte-for-byte and all 183 outer, 132 inner hashes matched.

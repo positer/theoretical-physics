@@ -1,0 +1,5 @@
+'Sparse.dual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.dual_ann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.dot5_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.erase_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.alias_refine' depends on axioms: [propext, Classical.choice, Quot.sound]

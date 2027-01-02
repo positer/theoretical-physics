@@ -1,0 +1,19 @@
+SparseActive.lean:12:1: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SparseActive.lean:12:5: warning: Unused tactic linter: `congr 3` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SparseActive.lean:12:13: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SparseActive.lean:12:17: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SparseActive.lean:12:5: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+SparseActive.lean:12:17: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'Sparse.lock_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
