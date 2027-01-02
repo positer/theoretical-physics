@@ -2,6 +2,8 @@
 
 **Version 1.5 — project technical note (2 January 2027).** Maintainer/editor: Pu, Shi.
 
+**Zenodo archive (version 1.5):** [DOI 10.5281/zenodo.25894799](https://doi.org/10.5281/zenodo.25894799); [all versions](https://doi.org/10.5281/zenodo.25829998); [fixed v1.5 publication commit](https://github.com/positer/theoretical-physics/tree/67dc30370be2e8b29acad65a8022e9d5982c8154/results/finite-spectral-shear-quadratic-drift). The public 1,450,834-byte PDF SHA256 902db12bd15c2fedea8fcd58696895a431030fc2cfa621324a9c59222d58e818 and 6,109,771-byte source ZIP SHA256 a0c1456c8166497f3ad1934147c790e8073e4a17d09ab263be24f7b53674a604 were independently re-downloaded and match exactly (463 files, 462 outer hashes and 225/117 inner hashes).
+
 [Complete cumulative 28-page PDF](manuscript/finite-spectral-shear-v1.5.pdf) · [six-page addendum](manuscript/phase-preparation-v1.5.pdf) · [addendum TeX](manuscript/phase-preparation-v1.5.tex).
 
 In the same fixed forty-state static source, exact preparation costs (trace distance to the registered state) are determined for all 32 masks and all principal phase angles. If the complement is registered in complex amplitude, the cost is a known five-point Fourier indicator norm times the phase chord length. For phase-only registration the costs coincide except for two slipped frames: the unique optimum increases brightness only at their affine cyclic midpoint, admits a single-variable convex minimization, and has explicit opposite-phase cost (1+3/sqrt(5))/10 across the four bands instead of (4+4sqrt(5))/50. This is preparation cost, not a marked-target minimax-risk or general Penrose or experimental claim.
