@@ -2,6 +2,8 @@
 
 **Version 1.4 — project technical note (2 January 2027).** Maintainer/editor: Pu, Shi.
 
+**Zenodo archive (version 1.4):** [DOI 10.5281/zenodo.25890151](https://doi.org/10.5281/zenodo.25890151); [all versions](https://doi.org/10.5281/zenodo.25829998); [fixed v1.4 publication commit](https://github.com/positer/theoretical-physics/tree/53e31b5663c6686489f04aa44ecef89531661653/results/finite-spectral-shear-quadratic-drift). The cumulative public PDF (1,257,923 bytes, SHA256 dad29389ac9a5b7568b736bf4e5bf9e4c947c74b56f5abb0cfadb3554372387c) and source ZIP (3,972,829 bytes, SHA256 47e460ae09305e43f550369e82b4f053373ff1e87d0f48718b5732ad4e91eaa7) were re-downloaded and match exactly; 311 outer files, 85 and 102 inner manifest items verified.
+
 [Complete cumulative PDF](manuscript/finite-spectral-shear-v1.4.pdf) · [six-page new addendum](manuscript/sparse-calibration-v1.4.pdf) · [addendum TeX](manuscript/sparse-calibration-v1.4.tex).
 
 In the same specified static forty-state source and known-gain, quadratic receiver-origin device, the set of attainable uniform circular risk radii cannot improve when at most three distinct preselected frames have exact intrinsic source-phase registration, even if all four intrinsic spectra are locked to unit amplitude. For the two fixed codes, four suitably chosen frames attain the entirely registered rate (A: 9 alpha/8, B: 3 alpha/4, where alpha = arcsin(eta/v)) under 0 < alpha < pi/60. For 0 < alpha < pi/400 the complete 64-mask table is sharp; some four-frame choices for A give no improvement. These are specific calibration constraints on a fixed device, not arbitrary measurement resources, statistical sufficiency, general Penrose or laboratory claims.
