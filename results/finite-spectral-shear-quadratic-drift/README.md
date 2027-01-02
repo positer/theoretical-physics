@@ -1,5 +1,13 @@
 # Five-frame recovery of a marked finite spectral shear under quadratic receiver drift
 
+**Version 1.5 — project technical note (2 January 2027).** Maintainer/editor: Pu, Shi.
+
+[Complete cumulative 28-page PDF](manuscript/finite-spectral-shear-v1.5.pdf) · [six-page addendum](manuscript/phase-preparation-v1.5.pdf) · [addendum TeX](manuscript/phase-preparation-v1.5.tex).
+
+In the same fixed forty-state static source, exact preparation costs (trace distance to the registered state) are determined for all 32 masks and all principal phase angles. If the complement is registered in complex amplitude, the cost is a known five-point Fourier indicator norm times the phase chord length. For phase-only registration the costs coincide except for two slipped frames: the unique optimum increases brightness only at their affine cyclic midpoint, admits a single-variable convex minimization, and has explicit opposite-phase cost (1+3/sqrt(5))/10 across the four bands instead of (4+4sqrt(5))/50. This is preparation cost, not a marked-target minimax-risk or general Penrose or experimental claim.
+
+The 99-unit cumulative Lean4.36.0 replay contains 77 preceding byte-identical units, 21 new substantive units, and one new audit. The immediate new-claim closure is 74 units; all 99 independently clean-rebuilt compiler objects and logs match byte-for-byte. 829 named declarations (458 theorems), including 239 new names and 151 new theorems, audited only the standard three axioms. Four independent extra theorems validate the raw-factorization and physical Gram-square-root trace bridge. [Proof scope](verification/PROOF-MAP-V15.md) · [replay](verification/REPLAY-V15.md) · [source ZIP](verification/finite-spectral-shear-v1.5-Lean4-source.zip) · [independent gate](verification/v1.5-independent/FINAL-GATE.json). No human peer review or originality claim. Prior records and source versions remain preserved.
+
 **Version 1.4 — project technical note (2 January 2027).** Maintainer/editor: Pu, Shi.
 
 **Zenodo archive (version 1.4):** [DOI 10.5281/zenodo.25890151](https://doi.org/10.5281/zenodo.25890151); [all versions](https://doi.org/10.5281/zenodo.25829998); [fixed v1.4 publication commit](https://github.com/positer/theoretical-physics/tree/53e31b5663c6686489f04aa44ecef89531661653/results/finite-spectral-shear-quadratic-drift). The cumulative public PDF (1,257,923 bytes, SHA256 dad29389ac9a5b7568b736bf4e5bf9e4c947c74b56f5abb0cfadb3554372387c) and source ZIP (3,972,829 bytes, SHA256 47e460ae09305e43f550369e82b4f053373ff1e87d0f48718b5732ad4e91eaa7) were re-downloaded and match exactly; 311 outer files, 85 and 102 inner manifest items verified.

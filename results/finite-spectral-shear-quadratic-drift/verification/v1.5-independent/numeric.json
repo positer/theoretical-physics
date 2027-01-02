@@ -1,0 +1,13 @@
+{
+  "all_masks": 32,
+  "angles": 17,
+  "constraint_types": 2,
+  "nonsymmetrized_per_vertex_KKT_tests": 1088,
+  "affine_transform_tests": 640,
+  "explicit_40x40_eigenspectra_and_trace_norms": 1088,
+  "max_indicator_error": 2.220446049250313e-16,
+  "max_closed_form_error": 1.1102230246251565e-15,
+  "min_gradient_roundoff": -1.9290125052862095e-15,
+  "min_state_eigenvalue_roundoff": -5.204170427930421e-18,
+  "min_two_frame_coefficient_slack_on_grid": 0.0009985503803398021
+}

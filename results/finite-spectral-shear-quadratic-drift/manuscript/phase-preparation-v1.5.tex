@@ -1,0 +1,355 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=21mm]{geometry}
+\usepackage{microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}\lhead{\small Finite spectral shear}\rhead{\small Version 1.5 addendum}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb Z/5\mathbb Z}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_{\mathcal F}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newtheorem{theorem}{Theorem}
+\title{Sharp trace-distance costs of prescribed phase preparation\\
+\large Addendum for version 1.5 of the finite spectral shear note}
+\author{Pu, Shi (project maintainer and editor)}
+\date{2 January 2027\\Project technical note}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the fixed five-frame, forty-internal-label spectral shear model, we determine the smallest trace distance from a registered static source needed to prescribe a nonzero common phase change on any chosen subset of frames. The answer depends on whether the remaining frames must be registered in complex amplitude or only in phase with the original brightness floor. With complex-amplitude registration the cost is exactly a five-point Fourier algebra norm times the phase chord length. With phase-only registration, every subset size except two has exactly the same sharp cost as complex-amplitude registration for that mask. The two-frame exception has a unique optimal brightness adjustment at the affine midpoint of the changed frames and admits a scalar convex minimization formula for all interior phase angles; its value at opposite phase is explicit. All minima are attained by genuine positive semidefinite trace-one densities of the stated finite model. The result concerns preparation costs, not a minimax measurement risk, continuous Penrose correspondence, or experimental validation.
+\end{abstract}
+
+\noindent\textbf{Status and contributions.}
+This is a project technical note, not a claim of peer review, experimental validation, or general priority. Pu, Shi (project maintainer/editor) provided the direction of technical integration. AI participated in and refined proposition construction, completed mathematical proof details and integrated derivations, constructed the Lean~4 formalization, and performed independent mathematical and formal review. The accompanying verification record gives the fixed dependencies, complete proof scope, build and axiom audits; independent formal review is not human peer review. Existing source rights and licenses are retained. The pinned Mathlib dependency remains subject to its own upstream license.
+
+\section{A correlated static source, not independent phase choices}\label{sec:model}
+The finite spectral-shear model and its five-frame measurement protocol were specified in versions 1.3--1.4 of the preceding note \cite{Prev}. We retain the same source class, brightness floor, known gain, and registered reference state. Here we study a different mathematical object: the cost of a prescribed preparation relative to that reference state. The measurement uncertainty and the receiver's unknown origins do not enter this cost definition.
+
+For completeness, fix \(T,g,v>0\), an integral positive boost \(b\), a five-frame sign code \(p_j\in\{-1,1\}\), and \(d_j=jp_j\). The frames \(j=0,\ldots,4\) have controls \(i=0,1,2\), with \(e_0=0\) and \(e_1,e_2\) the coordinate unit vectors. Set \(G=gI\), \(u=Gh\), \(u_i=e_i\cdot u\) for an unknown \(h\in\mathbb R^2\). The previous observation model used \(\sigma=1/2,\ J=3,\ W_{ab}=1\) and known common gain \(40v\).
+The forty internal labels form twenty disjoint pairs indexed by
+\((m,\ell,k)\in\{e_1,e_2\}\times\{-1,1\}\times\F\).
+The two endpoints have spatial labels \(m,0\), angular labels \((1+\ell)/2,(1-\ell)/2\), and radial gap \(2\pi k/(5T)\), with \(k=0,1,2,3,4\) the canonical integer representative of its cyclic label.
+The exact density and reference density are
+\begin{equation}
+ \rho=\bigoplus_{m,\ell,k}\frac1{40}
+       \begin{pmatrix}1&c_{m\ell k}\\
+       \overline{c_{m\ell k}}&1\end{pmatrix},
+ \qquad
+ \rho_*:\ c_{m\ell k}=\mathbf1_{k=0},
+ \qquad |c_{m\ell k}|\leq1 .
+ \label{eq:rho}
+\end{equation}
+A single \(\rho\) is used at all frames and controls. Its two-dimensional blocks have eigenvalues \((1\pm |c|)/40\). Equivalently, each unscaled block is the Gram matrix of unit vectors \((1,0)\) and \((c,\sqrt{1-|c|^2})\) in the convention conjugate-linear in the first argument. Thus \(\rho\) and \(\rho_*\) are positive semidefinite and have trace one. Their difference has trace-zero blocks with eigenvalues \(\pm |c_{m\ell k}-\mathbf1_{k=0}|/40\); with \(D_{\rm tr}(\rho,\rho_*)=\tfrac12\operatorname{Tr}|\rho-\rho_*|\) this yields
+\begin{equation}
+ D_{\rm tr}(\rho,\rho_*)=
+       \frac1{40}\sum_{m,\ell,k}|c_{m\ell k}-\mathbf1_{k=0}|.
+ \label{eq:dist}
+\end{equation}
+
+Let \(\omega=e^{2\pi\mathrm i/5}\). For each of the four bands the intrinsic five-frame spectrum is
+\[
+   s_{m\ell}(j)=\sum_{k\in\F}c_{m\ell k}\omega^{-jk},
+           \qquad |s_{m\ell}(j)|\geq1 .
+\]
+In the inherited positive-target convention, the exact positive-spatial post-DFT sidebands were
+\begin{align*}
+ Z_{ij}(m,\ell)&=v C_{ijm}s_{m\ell}(j)
+    \exp\!\left(\mathrm i\left[jT\ell u_m+
+      m\cdot o_i(j)-\ell\gamma_i(j)+2Tb\,d_j\ell u_i\right]\right),\\
+ C_{ijm}&=\exp\!\left(-\mathrm i[jTg+
+                      2Tb\,d_jg\,e_i\cdot m]\right),
+ \qquad u_m=m\cdot u.
+\end{align*}
+Each coordinate of each \(o_i,\gamma_i\) is an arbitrary real quadratic in the frame, negative-spatial sidebands are conjugate partners, the DC coefficient is \(40v\), and all remaining bins vanish. The old measurement model allowed a product of deterministic complex error disks after the DFT. This addendum imposes constraints on the intrinsic \(s_{m\ell}\), \emph{not} the total or noisy phase in \(Z\). In particular the states realizing our formulas are physical states of this finite mathematical model, without asserting a laboratory source with exactly these prescribed radial gaps.
+
+For one band, write
+\[
+ \widehat f(k)=\frac15\sum_{j\in\F}f(j)\omega^{jk},
+ \qquad \norm{f}=\sum_{k\in\F}|\widehat f(k)| .
+\]
+This is the normalized-inverse-DFT Fourier algebra norm; the Fourier expansion is \(f(j)=\sum_k\widehat f(k)\omega^{-jk}\).
+Since the registered spectrum is \(s\equiv 1\), that band's contribution to \(40D_{\rm tr}\) is precisely
+\begin{equation}
+  \norm{s-1}=\sum_k|c_k-\mathbf1_{k=0}|.
+ \label{eq:norm}
+\end{equation}
+In what follows \emph{admissible} means both \(|\widehat s(k)|\leq1\) for all \(k\) and \(|s(j)|\geq1\) for all \(j\). In particular, spectra with unit modulus at every frame are automatically admissible by the triangle inequality for the normalized inverse DFT. Arbitrary brightness increases do not automatically preserve the coefficient constraint; that constraint will be verified for the optimizer.
+
+\section{Two distinct preparation constraints}
+Choose a fixed subset \(A\subseteq\F\), set \(r=|A|\), and choose \(\theta\in[-\pi,\pi]\). The slipped phase on \(A\) is required to be exactly \(e^{\mathrm i\theta}\); the opposite phase is represented by either endpoint \(\theta=\pm\pi\). Write \(e=e^{\mathrm i\theta}\), \(D=e-1\), \(\Lambda=|D|=2|\sin(\theta/2)|\).
+For every \(j\in A\), require \(s(j)=R_j e\) with \(R_j\geq1\).
+Compare the following two feasible classes on \(A^c\):
+\begin{enumerate}
+ \item complex registration: \(s(j)=1\);
+ \item phase-only registration: \(s(j)=R_j\) for some \(R_j\geq1\).
+\end{enumerate}
+All of these constraints are on a single static spectrum. Define \(L_{\rm c}(A,\theta)\) and \(L_{\rm p}(A,\theta)\) as the infima of \eqref{eq:norm} over the corresponding admissible classes. Both feasible sets are closed and bounded in this finite-dimensional setting, and are nonempty because \(s=1+D\mathbf1_A\) belongs to both. Thus the minima are attained.
+
+The cyclic group in this calculation is the frame label group, not a physical gauge group. For an affine bijection \(\Phi(j)=aj+b\) on \(\F\), with \(a\neq0\),
+\[
+  \widehat{s\circ\Phi}(k)=
+     \omega^{-a^{-1}bk}\widehat s(a^{-1}k).
+\]
+This transformation preserves the coefficient constraints, the brightness and phase constraints with the corresponding inverse-permuted mask, and the norm of \(s-1\). Hence the minimum depends only on \(r\): all one- and two-point subsets are in single affine orbits, and so are their complements, while the empty and full masks are unique. This is a symmetry of the \emph{preparation} problem; it need not preserve the temporal sign code or the marked-target measurement risk.
+
+\begin{theorem}[Exact complex registration]\label{thm:complex}
+For every \(0\leq r\leq5\), every mask of size \(r\), and every \(\theta\in[-\pi,\pi]\),
+\[
+  L_{\rm c}(A,\theta)=\Lambda K_r,\qquad
+  (K_0,\ldots,K_5)=
+   \left(0,1,\frac{2+2\sqrt5}{5},
+               \frac{3+2\sqrt5}{5},\frac85,1\right).
+\]
+The spectrum \(s(j)=1+D\mathbf1_A(j)\) realizes the minimum.
+\end{theorem}
+
+\begin{theorem}[Exact phase-only registration]\label{thm:phase}
+For \(r\in\{0,1,3,4,5\}\), \(L_{\rm p}(A,\theta)=\Lambda K_r\).
+For \(r=2\) and \(\theta=0\) the minimum is zero.
+For \(r=2\) and \(0<|\theta|<\pi\) put
+\[
+ p=\frac{\sqrt5-1}{2},\qquad
+ \varphi=\frac{\sqrt5+1}{2},\qquad
+ (\lambda_0,\lambda_1,\lambda_2)=(2,p,-\varphi),\qquad
+ (w_0,w_1,w_2)=(1,2,2),\qquad d=1-\cos\theta.
+\]
+Then the sharp cost is
+\begin{equation}
+ L_{\rm p}(A,\theta)=
+  \min_{x\geq0}\frac15\sum_{\nu=0}^2
+                 w_\nu|x+\lambda_\nu(e-1)| .
+ \label{eq:one-variable}
+\end{equation}
+The scalar minimizer \(x_\theta\) is unique and satisfies \(0<x_\theta<pd\), with the exact stationarity equation
+\begin{equation}
+ \sum_{\nu=0}^2 w_\nu
+  \frac{x_\theta-\lambda_\nu d}
+       {\sqrt{(x_\theta-\lambda_\nu d)^2+
+                    \lambda_\nu^2\sin^2\theta}}=0.
+ \label{eq:station}
+\end{equation}
+At the endpoint,
+\[
+            L_{\rm p}(A,\pi)=L_{\rm p}(A,-\pi)
+                 =1+\frac3{\sqrt5}.
+\]
+In every nonzero-angle two-frame case the cost is strictly smaller than \(\Lambda K_2\). The optimal spectrum is unit-brightness \(e\) at the two changed frames, equals \(1+x_\theta\) at their affine midpoint (computed in \(\mathbb Z/5\mathbb Z\), not as an arithmetic midpoint of the physical time stamps), and equals 1 at the other two unchanged frames. Here \(x_{\pm\pi}=2p\).
+\end{theorem}
+
+\section{The Fourier indicator certificates}\label{sec:dual}
+We prove Theorem~\ref{thm:complex} together with the nonexceptional sizes in Theorem~\ref{thm:phase}. The cases \(r=0\) and \(\theta=0\) follow from nonnegativity and the unchanged source. For \(r=5\) and nonzero angle, for every \(j\) Fourier inversion and the triangle inequality give
+\[
+     \norm{s-1}\geq |s(j)-1|
+       =|R_j e-1|\geq |e-1|.
+\]
+Indeed \(|R e-1|^2-\Lambda^2=(R-1)(R+1-2\cos\theta)\geq0\) when \(R\geq1\). The constant \(s=e\) realizes this bound.
+
+For \(1\leq r\leq4\), \(\theta\neq0\), let
+\[
+       h_k=\sum_{j\in A}\omega^{jk}.
+\]
+All \(h_k\) are nonzero. For \(k=0\) this is \(h_0=r\); for \(k\neq0\) the display below follows from the primitive fifth roots, or by translating a contiguous representative and summing the geometric progression. Define the real certificate
+\begin{equation}
+         g_j=\frac15\sum_{k\in\F}
+                    \frac{\overline{h_k}}{|h_k|}\omega^{jk}.
+ \label{eq:g}
+\end{equation}
+Conjugate pairing of \(k\) with \(-k\) makes this quantity real. Write \(G=(1+\sqrt5)/5\) and \(H=(1-\sqrt5)/5\); the capital \(G\) in this local table is a scalar certificate value, not the matrix \(gI\) of Section~\ref{sec:model}.
+For \(A=\{0,\ldots,r-1\}\) the entries of \(g\), in the order \(j=0,\ldots,4\), are
+\[
+\begin{array}{c|ccccc|c}
+ r&0&1&2&3&4&\sum_{j\in A}g_j\\\hline
+ 1&1&0&0&0&0&1\\
+ 2&G&G&H&1/5&H&2G\\
+ 3&G&1/5&G&H&H&2G+1/5\\
+ 4&2/5&2/5&2/5&2/5&-3/5&8/5 .
+\end{array}
+\]
+The column headings \(0,\ldots,4\) refer to the frame labels. To evaluate \eqref{eq:g}, the needed trigonometric values are
+\(2\cos(2\pi/5)=p\) and \(2\cos(4\pi/5)=-\varphi\).
+For a centered pair \(A=\{-1,1\}\), \(h_0=2\), \(h_{\pm1}=p\), and \(h_{\pm2}=-\varphi\). Its certificate equals
+\(\frac15[1+2\cos(2\pi j/5)-2\cos(4\pi j/5)]\); translating and multiplying the frame coordinate gives the \(r=2\) row. For the complement of any such pair, its nonzero-frequency \(h_k\) have reversed signs while \(h_0\) stays positive, so that the certificate is \(2/5-g_j\), giving the \(r=3\) row after relabeling. The singleton certificate is its indicator by Fourier inversion; the same complement argument gives the \(r=4\) row. Furthermore
+\[
+  \sum_{j\in A}g_j=\frac15\sum_k|h_k|
+                    =\norm{\mathbf1_A}=K_r
+\]
+by multiplying \eqref{eq:g} by \(\mathbf1_A(j)\) and summing.
+
+The unit-brightness pattern \(s_*=1+D\mathbf1_A\) has cost \(\Lambda K_r\) and is admissible. For an arbitrary feasible spectrum let \(a_j=R_j-1\geq0\) at every allowed radial coordinate, setting \(a_j=0\) on \(A^c\) in the complex-registration class. Then
+\[
+ s-s_*=\begin{cases}e\,a_j&j\in A,\\ a_j&j\notin A.\end{cases}
+\]
+The Fourier coefficients of \(s_*-1\) are \(Dh_k/5\), all nonzero. The supporting functional of the complex \(\ell^1\) norm at these coefficients gives
+\begin{align}
+ \norm{s-1}
+ &\geq \Lambda K_r+
+   \sum_{k}\operatorname{Re}\!\left[
+     \frac{\overline{Dh_k}}{|Dh_k|}\,
+           \widehat{s-s_*}(k)\right]\nonumber\\
+ &=\Lambda K_r+\frac{\Lambda}{2}
+                  \left(\sum_{j\in A}g_j a_j
+                      -\sum_{j\notin A}g_j a_j\right).
+ \label{eq:dualbound}
+\end{align}
+For the last equality, use \(\operatorname{Re}(\overline D e)=d\), \(\operatorname{Re}(\overline D)=-d\), and \(d/\Lambda=\Lambda/2\), with \(\sum_k(\overline h_k/|h_k|)\omega^{jk}/5=g_j\) real. The supporting inequality follows term by term from \(|z|\geq\operatorname{Re}(\overline w z)/|w|\) for \(w\ne0\), where equality at \(z=w\) gives the displayed affine bound.
+For complex registration there is no complement increment, and the displayed \(g_j\) are strictly positive on \(A\). For phase-only registration and \(r=1,3,4\) all complement \(g_j\leq0\), so \eqref{eq:dualbound} also proves the sharp result. The two-frame certificate uniquely fails this sign condition at the affine midpoint on the complement, and the next section resolves the resulting optimization.
+
+\section{The two-frame exception}\label{sec:pair}
+By the affine invariance, take \(A=\{-1,1\}\). As in the theorem let \(p,\varphi,d,e,D\) denote the indicated constants; \(p^2=1-p\), \(\varphi=p+1\), and \(p\varphi=1\). Reflection \(j\mapsto-j\) preserves both phase rays and the admissible set. Averaging a spectrum with its reflection leaves it on the corresponding closed ray, preserves the lower brightness bound (the two values on each reflected pair lie on the same ray), preserves \(|\widehat s(k)|\leq1\) by convexity, and cannot increase the norm. Thus an optimum may be found among the symmetric spectra
+\[
+    s(0)=1+x,\qquad
+    s(\pm1)=(1+t)e,\qquad s(\pm2)=1+z,\qquad x,t,z\geq0.
+\]
+Let
+\[
+   \lambda=(2,p,-\varphi),\qquad
+   \mu=(2,-\varphi,p),\qquad
+   w=(1,2,2).
+\]
+The coefficients of \(s-1\) at \(k=0,\ \pm1,\ \pm2\), respectively, are
+\[
+       \frac15\big[x+\lambda_\nu(D+te)+\mu_\nu z\big],
+          \quad \nu=0,1,2.
+\]
+Thus the norm is the convex function
+\begin{equation}
+ F(x,t,z)=\frac15\sum_{\nu=0}^2
+            w_\nu|x+\lambda_\nu(D+te)+\mu_\nu z|.
+ \label{eq:full}
+\end{equation}
+We first minimize this larger problem over \(x,t,z\geq0\), omitting the coefficient constraint. We will prove that its minimizer obeys that constraint, so it is also the physical minimum.
+
+\subsection{Interior angles and the complete convex certificate}
+Assume \(0<|\theta|<\pi\). When \(t=z=0\), all three vectors \(x+\lambda_\nu D\) have nonzero imaginary parts \(\lambda_\nu\sin\theta\). The function \(x\mapsto F(x,0,0)\) is smooth and strictly convex: each summand has positive second derivative
+\[
+     \frac{\lambda_\nu^2\sin^2\theta}
+      {((x-\lambda_\nu d)^2+\lambda_\nu^2\sin^2\theta)^{3/2}} .
+\]
+It diverges as \(x\to+\infty\), and
+\[
+             \partial_x F(0,0,0)=-\frac{|\sin(\theta/2)|}{5}<0
+\]
+since \(\sum_\nu w_\nu\operatorname{sgn}(\lambda_\nu)=1\).
+There is a unique positive minimizer \(x=x_\theta\) of this one-dimensional problem; at that point \(\partial_x F=0\) gives \eqref{eq:station}.
+
+We now show that the boundary choices \(t=z=0\) are optimal in the full nonnegative orthant. All quantities in the following calculation are evaluated at \((x,0,0)\). Define
+\[
+   V_\nu=x+\lambda_\nu D,\qquad
+   \beta_\nu=\frac{\operatorname{Re}V_\nu}{|V_\nu|}.
+\]
+The stationarity condition reads \(\beta_0+2\beta_1+2\beta_2=0\).
+We have \(\beta_2>0\), because \(\operatorname{Re}V_2=x+\varphi d>0\).
+Moreover, \(\beta_0\geq-\beta_2\). Indeed
+\[
+     \beta_0=\frac{x/2-d}{\sqrt{(x/2-d)^2+\sin^2\theta}},
+ \qquad
+    -\beta_2=
+       \frac{-x/\varphi-d}{\sqrt{(-x/\varphi-d)^2+\sin^2\theta}},
+\]
+and the common function \(u\mapsto u/\sqrt{u^2+\sin^2\theta}\) is increasing on \(\mathbb R\).
+Using the relations among \(p,\varphi\) and stationarity,
+\begin{align*}
+  5\partial_z F
+      &=2\beta_0-2\varphi\beta_1+2p\beta_2\\
+      &=(2+\varphi)(\beta_0+2p\beta_2)>0.
+\end{align*}
+The strict sign follows from \(2p>1\) and \(\beta_2>0\).
+Eliminating \(\beta_0\) instead, the same expression is
+\[
+       5\partial_z F=-(4+2\varphi)\beta_1-(4-2p)\beta_2 .
+\]
+It follows that \(\beta_1<0\), hence \(x_\theta<pd\).
+
+For the \(t\)-direction, put \(V=\sum_\nu w_\nu/|V_\nu|>0\) and \(Q=\sum_\nu w_\nu\lambda_\nu^2/|V_\nu|\). The stationarity relation can be rewritten as
+\[
+            \sum_\nu\frac{w_\nu\lambda_\nu}{|V_\nu|}
+                       =\frac{xV}{d}.
+\]
+Cauchy--Schwarz with the positive weights \(w_\nu/|V_\nu|\) yields \(Q\geq x^2V/d^2\).
+Since \(\operatorname{Re}(e\,\overline D)=d\), direct differentiation gives
+\[
+    5\partial_t F
+          = dQ+(\cos\theta)\frac{x^2 V}{d}
+          \geq (1+\cos\theta)\frac{x^2V}{d}>0.
+\]
+These inequalities are valid also when \(\cos\theta<0\): the substituted lower bound is for the positively weighted \(dQ\) alone.
+Together with \(\partial_x F=0\), the supporting inequality for the convex differentiable \(F\) proves
+\[
+ F(x',t',z')\ \geq\ F(x,0,0)+
+       (\partial_t F)t'+(\partial_z F)z'
+       \qquad (x',t',z'\geq0).
+\]
+This is a global convex-optimality certificate, not merely a local stationarity calculation. Its strict positive coefficients force \(t'=z'=0\) at equality, and strict convexity in \(x'\) then forces \(x'=x\).
+
+It remains essential to check the actual source constraints. At this optimizer the zero-frequency coefficient \(c_0\) of \(s\) satisfies
+\begin{align*}
+ 25(|c_0|^2-1)
+      &=|3+x+2e|^2-25\\
+      &=x^2+(10-4d)x-12d\\
+      &\leq(p^2-4p)d^2+(10p-12)d<0 .
+\end{align*}
+The substitution \(x\leq pd\) uses \(0<d<2\) and \(10-4d>0\); both coefficients in the last expression are negative. For the nonzero frequencies, \(c_k\) equals the corresponding coefficient of \(s-1\), with numerator \(x+\lambda_\nu D\) for \(\nu=1,2\). Consequently
+\[
+       5|c_k|\leq x+2\varphi
+                   <2p+2\varphi=2\sqrt5<5 .
+\]
+Thus every block of \eqref{eq:rho} is admissible. The optimizer is the same for the relaxed and true problems. Negative derivative at \(x=0\) establishes the claimed strict gain over unit brightness, whose value is \(\Lambda K_2\).
+
+\subsection{Opposite phase and the exact endpoint}
+For \(\theta=\pm\pi\), let \(y=2+t\geq2\), so the slipped pair has real deviation \(-y\) from the registered spectrum. The real Fourier numerators in \eqref{eq:full} become
+\[
+    H_0=x-2y+2z,\qquad
+    H_1=x-py-\varphi z,\qquad
+    H_2=x+\varphi y+pz .
+\]
+The explicit linear supporting certificate is
+\begin{align*}
+ 5F &= |H_0|+2|H_1|+2|H_2|\\
+    &\geq -H_0-H_1+2H_2\\
+    &=(2+p+2\varphi)y+(\varphi+2p-2)z\\
+    &\geq 2(2+p+2\varphi).
+\end{align*}
+Here \(\varphi+2p-2=3p-1>0\). The weights \((-1,-1,2)\) have absolute values no larger than \((1,2,2)\), so this is a valid bound for any \(x\geq0,y\geq2,z\geq0\).
+At \(x=2p,\ y=2,\ z=0\), we have \(H_1=0,\ H_2=2\sqrt5<5,\ H_0=2p-4\in(-5,0)\), proving equality and verifying the Gram coefficient bounds \(|c_0|=|1+H_0/5|<1,\ |c_{\pm1}|=0,\ |c_{\pm2}|=2\sqrt5/5<1\).
+Dividing the lower bound by five gives
+\(L_{\rm p}(A,\pi)=1+3/\sqrt5\).
+This is strictly less than \(2K_2=4(1+\sqrt5)/5\), their difference being \((\sqrt5-1)/5>0\).
+Equality in the lower bound forces \(y=2,z=0\), and because \(2|H_1|\geq-H_1\) is an equality only at \(H_1=0\), it forces \(x=2p\).
+
+Finally there is no distinct nonsymmetric optimizer hidden by the averaging argument. Given such an optimum, its reflection average must be an optimum of \eqref{eq:full}, so the average of the two nonnegative radial excesses at each nonmidpoint pair must be zero. Both then vanish separately. The only remaining adjustable coordinate is the midpoint and strict convexity (or the endpoint certificate) fixes it. This proves the stated uniqueness for the nonzero-angle pair and completes Theorem~\ref{thm:phase}.
+
+\section{Normalization, examples, and limitations}
+For one selected band and the other three bands registered, the minimum trace distance in \eqref{eq:dist} is \(L_{\rm c}/40\) or \(L_{\rm p}/40\). If all four bands are required to slip on the same set, with angle \(\ell\theta\) on band \((m,\ell)\), the exact minima are \(L_{\rm c}/10\) and \(L_{\rm p}/10\): the four block costs are additive, conjugate phases have equal minima, and the independent band optimizers give one static density by direct sum, with no compatibility conflict among the blocks. These are not four independent preparations at different times.
+
+For example, in the all-four-band two-frame case at \(\theta=\pi\), exact complex registration of the other frames costs
+\[
+    \frac{4+4\sqrt5}{50}\approx0.2588854 ,
+\]
+whereas phase-only registration costs
+\[
+    \frac{1+3/\sqrt5}{10}\approx0.2341641 .
+\]
+The latter is a legal source because only the midpoint becomes brighter (\(1+2p=\sqrt5\)); every other intrinsic brightness remains one. Both amplitudes are normalized relative to the same \(\rho_*\) and the unchanged electronic gain.
+
+The Fourier algebra norm of an indicator, the character calculation on a cyclic group, and convex supporting planes are established mathematical tools; see, e.g., \cite{GreenSanders} for Fourier algebra norms of idempotents in a much more general setting. In particular Mudge and Pham \cite[Eq.~(1.1)]{MudgePham}, citing Rudin, give the odd-order two-element indicator norm \(2/[q\sin(\pi/(2q))]\); at \(q=5\) this is exactly our \(K_2\). The three-element value follows by complementation. These established indicator norms do not address the phase-ray optimization with the physical coefficient constraints here. The relevant calculation here is their exact normalization and the constrained phase-only optimum in a particular positive semidefinite static finite source class. We do not assert novelty of the Fourier indicator norm, a general classification of optimal phase profiles for arbitrary angles or a larger number of frames, or general equivalence between trace distance and calibration cost. In particular a prescribed phase profile is not the set of all profiles capable of hiding the marked shear; neither theorem computes the new optimal target risk under an aggregate trace-distance uncertainty ball. Affine relabeling used in the preparation proof does not permit relabeling an arbitrary receiver drift or changing the time stamps of a fixed measurement. Nor do the source constraints establish an implementation that prepares these states in an actual apparatus.
+
+\begin{thebibliography}{9}
+\bibitem{Prev}
+Pu, Shi (project maintainer/editor), \emph{Sparse source-phase registration in finite spectral shear measurements, Addendum for version 1.4} (project technical note, 2027).
+\href{https://doi.org/10.5281/zenodo.25890151}{doi:10.5281/zenodo.25890151}.
+\bibitem{GreenSanders}
+B. Green and T. Sanders, \emph{A quantitative version of the idempotent theorem in harmonic analysis}, Ann. of Math. \textbf{168} (2008), 1025--1054.
+\href{https://doi.org/10.4007/annals.2008.168.1025}{doi:10.4007/annals.2008.168.1025}.
+\bibitem{MudgePham}
+J. Mudge and H. L. Pham, \emph{Idempotents with small norms}, J. Funct. Anal. \textbf{270} (2016), 4597--4603.
+\href{https://doi.org/10.1016/j.jfa.2016.02.011}{doi:10.1016/j.jfa.2016.02.011}.
+\end{thebibliography}
+\end{document}

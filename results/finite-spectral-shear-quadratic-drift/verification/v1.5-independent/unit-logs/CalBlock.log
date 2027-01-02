@@ -1,0 +1,25 @@
+CalBlock.lean:46:12: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [add_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CalBlock.lean:61:72: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+CalBlock.lean:61:37: warning: This simp argument is unused:
+  Function.Embedding.coeFn_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [supp, Finset.sum_map, emb, kernel, if_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CalBlock.lean:64:11: warning: This simp argument is unused:
+  Label
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hb, Blocks]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

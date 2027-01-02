@@ -1,0 +1,8 @@
+SparseWeights.lean:23:37: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SparseWeights.lean:34:37: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Sparse.weighted_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.fine_refine' depends on axioms: [propext, Classical.choice, Quot.sound]

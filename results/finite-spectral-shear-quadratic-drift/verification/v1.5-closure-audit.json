@@ -1,0 +1,27 @@
+{
+  "scope": "actual fixed five-frame PSD preparation theorem; not minimax marked-target risk or experimental validation",
+  "lean": "4.36.0",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "replay": "new-claim closure",
+  "exit": 0,
+  "units": 74,
+  "unchanged_v14_units": 52,
+  "new_substantive_units": 21,
+  "audit_unit": 1,
+  "new_named_declarations": 239,
+  "new_named_theorems": 151,
+  "axiom_queries": 241,
+  "axioms_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "inherited_v14_public_zip_sha256": "47e460ae09305e43f550369e82b4f053373ff1e87d0f48718b5732ad4e91eaa7",
+  "historical_units_digest_byte_matched": 77,
+  "new_sources_and_target_checksum": "5b2fd23094097fe3e83037a3d1a1c935b10f2e3cdc6fadda6f63cf4830bf1404",
+  "unverified_scope": [
+    "aggregate-radius minimax derivative",
+    "general Penrose correspondence",
+    "laboratory implementation"
+  ]
+}

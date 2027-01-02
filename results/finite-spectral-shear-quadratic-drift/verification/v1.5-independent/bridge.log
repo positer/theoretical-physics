@@ -1,0 +1,4 @@
+'Independent15.general_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent15.abs_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent15.abs_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent15.trace_of_abs' depends on axioms: [propext, Classical.choice, Quot.sound]

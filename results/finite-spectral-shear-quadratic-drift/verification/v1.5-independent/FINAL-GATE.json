@@ -1,0 +1,41 @@
+{
+  "frozen_sha256": "8981b08b34b98db132ff3e5e0ce75866dcf3c24d854ff4c2a450d61cf46774ce",
+  "clean_verified": 99,
+  "byte_identical_old": 77,
+  "unchanged_prior_modules_outside_this_closure": [],
+  "new_units": 22,
+  "all_named": 829,
+  "all_theorems": 458,
+  "new_named": 239,
+  "new_theorems": 151,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "current_closure_rebuilt": 74,
+  "additional_prior_units_rebuilt": 25,
+  "independent_byte_identical_oleans": 99,
+  "independent_byte_identical_logs": 99,
+  "final_tex_sha256": "86d059a5ee94c2688224aca505b602371e5698a296bb829db3d73c043b51817d",
+  "formalizer_manifest_sha256": "d7945b228e42e43b5e3da85cffc2f2c6444de3ca265f7b6d23175efe5493eadd",
+  "decision": "PASS for the finite v1.5 prescribed static source preparation theorems only",
+  "official_lean_source_zip_sha256": "29ce3f6a8ba22a87a80efcb4582b378fa575dd684283235899f207ec9b110d4e",
+  "prior_zenodo_source_sha256": "47e460ae09305e43f550369e82b4f053373ff1e87d0f48718b5732ad4e91eaa7",
+  "additional_referee_theorems_separate": 4,
+  "named_supplemental_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "paper_scope_excludes": [
+    "marked target risk over a trace-distance ball",
+    "continuous Penrose correspondence",
+    "experimental validation",
+    "general priority"
+  ],
+  "cold_numerical_instances": 1088,
+  "affine_identity_tests": 640,
+  "lean": "4.36.0 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+}

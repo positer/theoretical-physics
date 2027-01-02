@@ -1,0 +1,24 @@
+CalGeneralSpec.lean:20:13: warning: Variable name `hj` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hj
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CalGeneralSpec.lean:80:1: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CalGeneralSpec.lean:80:5: warning: Unused tactic linter: `congr 3` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CalGeneralSpec.lean:80:13: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CalGeneralSpec.lean:80:17: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CalGeneralSpec.lean:80:5: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CalGeneralSpec.lean:80:17: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`

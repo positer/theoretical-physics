@@ -1,0 +1,6 @@
+The manuscript was read against the exact finite mathematical model, not against a new physical implementation.
+
+* Prior published record: https://zenodo.org/api/records/25890151 (version 1.4, concept record 25829998). The two artifacts were downloaded, their lengths/MD5 checked against its metadata, and their SHA-256 recorded in the gate note. Comparing to the v1.4 Git commit uses exactly 53e31b5663c6686489f04aa44ecef89531661653 in https://github.com/positer/theoretical-physics/tree/53e31b5663c6686489f04aa44ecef89531661653/results/finite-spectral-shear-quadratic-drift.
+* Ben Green and Tom Sanders, A quantitative version of the idempotent theorem in harmonic analysis: https://annals.math.princeton.edu/2008/168-3/p09 and https://arxiv.org/abs/math/0611286.
+* Jayden Mudge and Hung Le Pham, Idempotents with small norms: https://doi.org/10.1016/j.jfa.2016.02.011 and https://arxiv.org/pdf/1510.03535 (p. 1, Eq. 1.1, cites W. Rudin, Fourier Analysis on Groups, p. 73). For a two-element set with odd relative order q one obtains 2/[q sin(pi/2q)]. Its q=5 evaluation is the unit indicator norm, not the new phase-ray preparation optimum.
+* No statistical equivalence, aggregate distance ball minimax risk, continuous Penrose result, new general harmonic analysis principle, or experimental implementation was checked or asserted.

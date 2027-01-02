@@ -1,0 +1,3 @@
+'Sparse.fine_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.fine_refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.four_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
