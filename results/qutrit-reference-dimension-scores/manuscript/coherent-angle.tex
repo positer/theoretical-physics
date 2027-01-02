@@ -1,0 +1,93 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newtheorem{theorem}{Theorem}
+\title{Angular thresholds for a finite qutrit instrument with a coherent target}
+\author{Pu Shi (project maintainer and editor)}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+A single use of a known diagonal qutrit unitary is compared with a fixed, setting-discarded Fourier instrument. We compute the optimal contrast at every rotation angle with a full reference and determine exactly when a two-level reference attains it. On an entire angular sector, including its endpoints, all three reference scores have closed forms. In particular an unassisted detector has a nonzero interval of unchanged optimal contrast while a two-level reference already responds to the rotation. These are properties of this finite known-channel experiment, not a general ancillary advantage or an angle-estimation protocol.
+\end{abstract}
+
+\section{Instrument and scores}
+Let $E_{ij}=|i\rangle\langle j|$ for $0\le i,j\le2$, $\omega=e^{2\pi i/3}$, $D=\operatorname{diag}(1,\omega,\omega^2)$ and $H=\operatorname{diag}(-1,0,1)$. Compare the target $\mathcal V_R=\Ad(V)$, $V=e^{iRH}$, to
+\[
+ \Phi(X)=\tfrac13 DXD^*+\tfrac13\sum_{i\ne j}E_{ij}XE_{ij}^* .
+\]
+This is the same instrument as in the previous note \cite{base}, now with a purely coherent target at \emph{arbitrary} known $R$, not a variable identity/rotation mixture at one fixed resonance. In particular, with $F_{ij}=\omega^{ij}/\sqrt3$, $U_{ij}=\omega^{i-i^2}F_{ij}$, marks $m=(0,1,4)$ and $S_k=\operatorname{diag}(e^{2\pi ik m_j/21})$, averaging $\Ad(S_kUS_k^*)$ over $k=0,\dots,20$ gives $\Phi$. The six nonzero ordered mark differences are distinct modulo $21$, whereas all diagonal entries have mark difference zero. An untouched maximally mixed two-level spectator subsequently traced out has no effect. No setting label is retained.
+For an unchanged reference of dimension at most $r$, let $e_r$ be the maximum of $\Pr_{\mathcal V_R}(M)-\Pr_\Phi(M)$ over input states and a common detector event $0\le M\le I$. The experiment is single-use; the optimizing input and detector may depend on $R$. Classical mixing with a common effect cannot improve the score. In finite dimension the optimum is attained. Equal-prior discrimination success is $(1+e_r)/2$, not $e_r$ itself.
+Write $\theta=2\pi/3-R$ and $c=\cos\theta$.
+\begin{theorem}
+The full-reference value at every angle is
+\[
+ e_3=\frac{1+\sqrt{4-3(\max\{c,0\})^2}}{3}.
+\]
+A two-level reference attains $e_3$ exactly when $c\ge0$ or $c=-1$. Thus for $-1<c<0$ the three-level reference is perfect and the two-level reference is not. The unassisted value satisfies $e_1\leq5/6$ on the full circle, with equality exactly at $c=0$ or $c=-1$. In particular, it never gives perfect discrimination.
+On $0\le c\le1$, put $b=2\sqrt{4-3c^2}/3$. Then
+\[
+ e_1=\max\{2/3,\ 1/6+b/2\},\qquad e_2=e_3=1/3+b/2 .
+\]
+On the full circle, $e_1=2/3$ if and only if $c\ge\sqrt{7/12}$. At $c=1$ all three values agree; at $c=0$ their values are $5/6,1,1$. No formula for the general imperfect two-level value on $-1<c<0$ is asserted.
+\end{theorem}
+
+\section{A reference that labels the occupied levels}
+Pure inputs suffice, with $\psi=\sum_i|i\rangle\otimes u_i$ and $\pi_i=\|u_i\|^2$. The output difference is $|V\psi\rangle\langle V\psi|-|D\psi\rangle\langle D\psi|/3$ minus six positive jump terms. It has at most one positive eigenvalue. Dropping the jump terms bounds the greatest signed event by the positive eigenvalue of the two-vector difference. For normalized vectors $u,w$ with overlap modulus $t$, the trace and the product of the two eigenvalues on their span are $2/3$ and $-(1-t^2)/3$; at collinearity the extra eigenvalue is taken as zero. This gives the bound
+\[
+ \frac{1+\sqrt{4-3t^2}}{3},\qquad
+ t=|\langle V\psi,D\psi\rangle|
+   =|\pi_0 e^{-i\theta}+\pi_1+\pi_2 e^{i\theta}|.
+\]
+If the nonzero $u_i$ are orthogonal reference labels, all jump vectors are perpendicular to the span of the two unjumped vectors. The spectral projector onto the positive eigenvector attains the bound. The minimal $t$ is the distance to the triangle spanned by $e^{-i\theta},1,e^{i\theta}$, hence $\max\{c,0\}$. For $c\ge0$ the two outer weights $1/2,1/2$ realize $t=c$, and suffice with just two reference labels. For $c<0$ take outer weights $1/[2(1-c)]$ and middle weight $-c/(1-c)$. At $c=-1$ one can instead use equal weights on the middle and one outer level.
+
+Conversely, to reach unit contrast the event must accept the pure target with certainty and reject each of the seven instrument outputs. This requires $V\psi$ perpendicular to $D\psi$ and every $E_{ij}\psi$; the former forces $t=0$ and the latter forces $\langle u_i,u_j\rangle=0$ for all $i\ne j$. For $-1<c<0$, the imaginary part of the zero-overlap equation forces $\pi_0=\pi_2$; the real part gives the three strictly positive weights above. Thus three orthogonal reference labels are necessary. At every angle a single reference label would leave at most one system population and could never give $t=0$. This argument concerns a single coherent target and this instrument's actual jump operators.
+
+\section{Unassisted plateau and acute-angle optimum}
+For an unassisted pure input $\psi$ and a unit test vector $\varphi$, set $z_i=\overline{\varphi_i}V_{ii}\psi_i$ and $t_i=D_{ii}/V_{ii}$. The score is
+\[
+  \left|\sum_i z_i\right|^2-\tfrac13\left|\sum_i t_i z_i\right|^2+
+  \tfrac13\sum_i|z_i|^2-\tfrac13 .
+\]
+It suffices to use a test vector since the output difference has at most one positive eigenvalue and a basis preparation already attains $2/3$. Cauchy--Schwarz gives $\sum_i|z_i|\le1$. Every vector on the unit $\ell^1$ sphere is physically realized by splitting its moduli equally between preparation and test and choosing their phases accordingly. The maximal quadratic part is positive (it is $1$ on a coordinate), so its maximum on the ball occurs on the sphere.
+
+The quadratic part has diagonal one and off-diagonal moduli
+\[
+ a=|1-e^{i\theta}/3|=\sqrt{10-6c}/3,\qquad
+ b=|1-e^{2i\theta}/3|=2\sqrt{4-3c^2}/3
+\]
+on adjacent and outer pairs respectively. If all off-diagonal moduli are at most one, the quadratic part is at most $(\sum|z_i|)^2=1$ and the basis achieves equality. Conversely if an edge has modulus $m>1$, a phased equal superposition on that edge attains $(1+m)/2>1$. Thus the plateau is precisely $a,b\le1$, or $c\ge\sqrt{7/12}$. This is not all-angle insensitivity of individual input states.
+
+For $0\le c\le1$ one has $a\le b$. If $b\le1$ the preceding argument already finishes the proof. If $b>1$, then $2a\le1+b$: for $c\ge1/6$ use $a\le1$; otherwise use $a\le\sqrt{10}/3$ and $b\ge\sqrt{47/3}/3$. Write $y=|z_1|$. Since $|z_0z_2|\le(1-y)^2/4$, the quadratic part is bounded above by
+\[
+ 1+2(a-1)y(1-y)+(b-1)(1-y)^2/2
+ \ \le\ 1+(b-1)(1-y^2)/2
+ \ \le\ (1+b)/2 .
+\]
+The equal outer pair with aligned phase attains the last bound. Subtract $1/3$ to obtain the stated score. In the acute sector the extra reference never needs a third level, but its advantage over no reference is positive except at $c=1$. The constant advantage $1/6$ applies on $0\le c\le\sqrt{7/12}$, not throughout the blind interval.
+
+\section{Sharp unassisted cap on the full circle}
+The same $\ell^1$ representation also gives the global sharp cap, independently of the acute-sector formula. Normalize $\sum_i |z_i|=1$ and put $m=\max_i|z_i|$. If $m\le1/2$, then $\sum_i |z_i|^2\le1/2$. If $m>1/2$, the reverse triangle inequality gives $|\sum_i t_i z_i|\ge2m-1$, while $\sum_i|z_i|^2\le m^2+(1-m)^2$. Consequently,
+\[
+ \sum_i|z_i|^2-\left|\sum_i t_i z_i\right|^2
+ \le 2m(1-m)<1/2.
+\]
+Together with $|\sum_i z_i|^2\le1$, this bounds the score by $5/6$. Equality requires exactly two nonzero moduli $1/2$, aligned $z_i$ phases, and zero weighted sum of the two $t_i$; equivalently, the two occupied relative phases are antipodal. Such a pair exists exactly if $\cos\theta=0$ (the outer pair) or $\cos\theta=-1$ (an adjacent pair). The balanced input and test construction above realizes the equality. Compactness of the normalized pure inputs and effects ensures strict inequality off those angles, rather than just nonattainment of $5/6$.
+
+\paragraph{Relation and scope.}
+General ancillary dimension effects and tester optimality are known \cite{pw,jp}. The distance from zero to the numerical range is standard in unitary-channel discrimination \cite{watrous}; here one competing channel has \emph{six jumps}, and their rejection determines the required number of occupied reference labels. Generalized Pauli discrimination \cite{sacchi} concerns a different (Weyl-diagonal) simplification. The present result treats one finite experiment, not optimal universal gate synthesis, repeated uses, an unknown angle, an actual laboratory device or general Nielsen complexity geometry.
+\paragraph{Contributions and verification.}
+Pu Shi supplied the technical integration direction and serves as project maintainer and editor. AI tools participated in refining the propositions, completing and integrating the mathematical proofs, constructing the Lean 4 formalization, and independent verification. This project technical note is not human peer review. See the versioned verification record for the exact scope of kernel checks and fixed dependencies.
+
+\begin{thebibliography}{9}
+\bibitem{base} P. Shi (project maintainer/editor), \emph{Qutrit reference dimension scores}, technical-note series, preceding version: \href{https://doi.org/10.5281/zenodo.25892330}{Zenodo (v1.1)}.
+\bibitem{pw} D. Puzzuoli and J. Watrous, \emph{Ancilla dimension in quantum channel discrimination}, Ann. Henri Poincar\'e \textbf{18}, 1153--1184 (2017); \href{https://arxiv.org/abs/1604.08197}{arXiv:1604.08197}.
+\bibitem{jp} A. Jen\v{c}ov\'a and M. Pl\'avala, \emph{Conditions for optimal input states for discrimination of quantum channels}, \href{https://arxiv.org/abs/1603.01437}{arXiv:1603.01437}.
+\bibitem{watrous} J. Watrous, \emph{The Theory of Quantum Information}, Cambridge University Press (2018), Theorem 3.55.
+\bibitem{sacchi} M. F. Sacchi, \emph{Optimal discrimination of quantum operations}, Phys. Rev. A \textbf{71}, 062340 (2005); \href{https://arxiv.org/abs/quant-ph/0505183}{arXiv:quant-ph/0505183}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,4 @@
+checked-declarations.tsv: 148 declarations, 89 public theorems; dependency union: ['Classical.choice', 'Quot.sound', 'propext']
+resonance-declarations.tsv: 76 declarations, 51 public theorems; dependency union: ['Classical.choice', 'Quot.sound', 'propext']
+coherent-declarations.tsv: 121 declarations, 98 public theorems; dependency union: ['Classical.choice', 'Quot.sound', 'propext']
+PASS: 47/47 kernel compile units; original unchanged v1.0 linter warnings 75, v1.1 addendum warnings 0, v1.2 ancillary lints counted separately.

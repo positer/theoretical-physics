@@ -1,0 +1,71 @@
+Frozen ZIP SHA256 0bb831c047c9ba7dcf1821a889fc95f6cb13b545e5ae9b3ff3486ceb66ae3c95
+SHA256SUMS 22 hashes validated
+SHA256SUMS-coherent 69 hashes validated
+SHA256SUMS-resonance 47 hashes validated
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+dependency plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+dependency LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+dependency importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+dependency proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+dependency aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+dependency Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+dependency batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+dependency Cli 50810f72af7618bee62fe9800dc26e806c188703
+baseline exact: all 32 Lean units match v1.1 archive a2763686e5b5859bbd94b399eacb855621148b5be1dce7916bad318cfb4d59ca
+source graph 47 units; no project oleans in search path; own empty output
+PASS NTag.Qutrit sec 4.6
+PASS NTag.Flag sec 6.7
+PASS NTag.NResAlg sec 4.4
+PASS NTag.QutritRoot sec 10.9
+PASS NTag.QutritDefect sec 11.4
+PASS NTag.NResPoly sec 14.8
+PASS NTag.NResSwitch sec 15.4
+PASS NTag.NResSpectrum sec 3.5
+PASS NTag.NAngleLinear sec 10.2
+PASS NTag.QutritPhysical sec 5.5
+PASS NTag.QutritWitness sec 8.5
+PASS NTag.QutritRank sec 7.7
+PASS NTag.QutritGate sec 7.7
+PASS NTag.QutritReadout sec 3.2
+PASS NTag.QutritPhase sec 5.9
+PASS NTag.QutritEffect sec 9.4
+PASS NTag.QutritPOVM sec 1.9
+PASS NTag.QutritHardware sec 13.9
+PASS NTag.QutritRawGate sec 2.7
+PASS AuditQutrit sec 2.2
+PASS NTag.NResPhysical sec 8.8
+PASS NTag.NResQuad sec 3.5
+PASS NTag.NResPairCore sec 9.2
+PASS NTag.NResRotation sec 6.2
+PASS NTag.NResFilter sec 10.5
+PASS NTag.NResLift sec 2.3
+PASS NTag.NAnglePhase sec 6.4
+PASS NTag.NResTwo sec 7.7
+PASS NTag.NResAttain sec 3.9
+PASS NTag.NResGate sec 9.1
+PASS NTag.NResRange sec 4.9
+PASS NTag.NResEnd sec 3.9
+PASS NTag.NAngleFilter sec 3.4
+PASS NTag.NResBranches sec 7.4
+PASS NTag.NAngleAttain sec 6.9
+PASS AuditResAll sec 4.3
+PASS NTag.NAngleGate sec 4.9
+PASS NTag.NAnglePerfect sec 13.1
+PASS NTag.NAngleRank sec 6.9
+PASS NTag.NAngleCompact sec 6.3
+PASS NTag.NAngleCap sec 3.3
+PASS NTag.NAngleCapEq sec 11.9
+PASS NTag.NAngleForm sec 4.8
+PASS NTag.NAngleEdges sec 6.1
+PASS NTag.NAngleAcute sec 8.0
+PASS NTag.NAngleCoherent sec 3.7
+PASS AuditCohAll sec 4.8
+independent clean modules: 47
+checked-declarations.tsv 148 named; 89 theorems
+coherent-declarations.tsv 121 named; 98 theorems
+resonance-declarations.tsv 76 named; 51 theorems
+advertised axiom reports verified: 345
+Auxiliary reviewer bridge needs inspection; separate from authors source.
+Every imported constant: 612 including 345 advertised names. Standard three only.
+INDEPENDENT REPLAY EXIT 0
+Standalone reviewer bridge rerun after removing a redundant dsimp in reviewer-only code: 3/3 PASS; no changes to any of the 47 frozen author units. See reviewer-endpoints.log.

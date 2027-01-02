@@ -1,6 +1,17 @@
 # Three exact reference-dimension scores for a finite qutrit channel
 
-Project technical note, v1.1 addendum (2 January 2027); previous v1.0 (1 January 2027). Prior public archival DOI: [10.5281/zenodo.25865823](https://doi.org/10.5281/zenodo.25865823). The v1.0 archived source is the fixed commit 4c15579f0ffcd71ef41dffc48e4abd8300cfe7f9.
+Project technical note, v1.2 addendum (2 January 2027). The concept DOI is [10.5281/zenodo.25865822](https://doi.org/10.5281/zenodo.25865822). Earlier versions are retained. Pu Shi is the project maintainer and editor.
+
+## v1.2: all-angle coherent target and reference dimension
+
+For p=1 and arbitrary real R, write θ=2π/3−R and c=cos θ. The exact full-reference contrast is e3=(1+√(4−3[max(c,0)]²))/3. A two-dimensional reference attains that value iff c≥0 or c=−1. A single reference level has e1≤5/6, with equality iff c=0 or c=−1. The full-circle blind plateau is e1=2/3 iff c≥√(7/12); for c≥0, b=2√(4−3c²)/3 gives e1=max(2/3,1/6+b/2) and e2=e3=1/3+b/2. The true finite 21-setting instrument, normalized finite mixed preparations, common contraction detector, attained maxima and strict two-reference gaps are all included. This is not a general quantum-information theorem, laboratory test or unknown-angle estimation result. No new general mixed-target claim is included in v1.2.
+
+- [Cumulative ten-page PDF](manuscript/qutrit-reference-v1.2.pdf)
+- [Coherent-angle addendum](manuscript/coherent-angle.pdf) and [exact TeX](manuscript/coherent-angle.tex)
+- [Lean scope and replay](lean/COHERENT-CORE.md), [source manifest](lean/SHA256SUMS-coherent), [cloud proof log](lean/fresh-coherent.log)
+- [Independent publication gate](verification/SCOPE-coherent.md), [fresh reviewer log](verification/coherent-independent-replay.log), [complete gate archive](verification/independent-coherent-gate.zip)
+
+47/47 compilation units independently passed in fixed Lean 4.36.0 and Mathlib fc4f59e, 345 named declarations and 238 public theorems (121/98 new). All 612 project-owned imported constants use only the three standard axioms. All 48 prior source archive members are byte identical. Independent reviewer verified three additional strict physical statements. Warning-line counts v1.0 35, v1.1 0, v1.2 41 (76 total); the helper legacy grouping is not a per-version count. The exact addendum PDF and TeX were independently visually checked. This is AI-assisted technical-note verification, not human peer review or priority certification. The previous record archive DOI is [10.5281/zenodo.25892330](https://doi.org/10.5281/zenodo.25892330).
 
 ## v1.1: exact positive-resonance scores
 
