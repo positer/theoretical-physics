@@ -1,0 +1,31 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+v 0.2501 n 2 all-interior True cover_checks 4 all_pairs 1 margin >= 1e-17
+v 0.2544 n 4 all-interior True cover_checks 8 all_pairs 6 margin >= 1e-21
+v 0.25447121 n 8 all-interior True cover_checks 16 all_pairs 28 margin >= 1e-30
+v 0.254471211239 n 10 all-interior True cover_checks 20 all_pairs 45 margin >= 1e-37
+v 0.25447121123985764803 n 18 all-interior True cover_checks 36 all_pairs 153 margin >= 1e-55
+PASS Radius EXIT0 1.19s
+PASS RealAdapter EXIT0 2.37s
+PASS QuarticStrip EXIT0 7.02s
+PASS Quartic EXIT0 13.38s
+PASS MenuCount EXIT0 10.98s
+PASS VariableChain EXIT0 12.11s
+PASS Hardware EXIT0 8.62s
+PASS Double EXIT0 23.89s
+PASS PhysicalGate EXIT0 24.90s
+PASS Sharp EXIT0 19.13s
+PASS ExactPair EXIT0 23.88s
+PASS ZSupport EXIT0 25.39s
+PASS Contact EXIT0 31.74s
+PASS Adaptive EXIT0 15.05s
+PASS TrueSupport EXIT0 16.17s
+PASS TwoStage EXIT0 13.21s
+PASS Cells EXIT0 15.38s
+PASS GateGeometry EXIT0 22.15s
+PASS ZLocal EXIT0 17.88s
+PASS MenuActual EXIT0 7.28s
+PASS FiniteNoiseChord EXIT0 11.04s
+PASS Critical EXIT0 60.49s
+PASS GateDecision EXIT0 17.99s
+PASS FiniteCertificate EXIT0 5.86s
+PASS RationalVerifier EXIT0 34.30s

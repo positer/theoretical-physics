@@ -1,0 +1,10 @@
+v 0.2501 n 2 all-interior True cover_checks 4 all_pairs 1 margin >= 1e-17
+v 0.2544 n 4 all-interior True cover_checks 8 all_pairs 6 margin >= 1e-21
+v 0.25447121 n 8 all-interior True cover_checks 16 all_pairs 28 margin >= 1e-30
+v 0.254471211239 n 10 all-interior True cover_checks 20 all_pairs 45 margin >= 1e-37
+v 0.25447121123985764803 n 18 all-interior True cover_checks 36 all_pairs 153 margin >= 1e-55
+PASS Case10.lean byte-exact regenerated
+PASS Case18.lean byte-exact regenerated
+PASS Case2.lean byte-exact regenerated
+PASS Case4.lean byte-exact regenerated
+PASS Case8.lean byte-exact regenerated

@@ -1,0 +1,3 @@
+'IndependentCold.simultaneous_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentCold.all_probe_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentCold.full_five' depends on axioms: [propext, Classical.choice, Quot.sound]

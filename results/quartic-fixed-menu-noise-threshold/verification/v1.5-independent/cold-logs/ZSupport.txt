@@ -1,0 +1,5 @@
+'SACQHardware.zFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.zContinuousHardware' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.zRawAlternates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.fourPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQHardware.zSupports' depends on axioms: [propext, Classical.choice, Quot.sound]

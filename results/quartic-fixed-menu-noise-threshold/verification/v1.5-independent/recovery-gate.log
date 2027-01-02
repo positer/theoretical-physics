@@ -1,0 +1,38 @@
+Frozen SHA256 51b7bd4f9ac7add49dc614bcb4a6d08816e8af06e3279003a10f1e4c780074c8 manifest 43 all PASS
+PASS Radius
+PASS RealAdapter
+PASS QuarticStrip
+PASS Quartic
+PASS Hardware
+PASS VariableChain
+PASS MenuCount
+PASS Double
+PASS Sharp
+PASS ExactPair
+PASS ZSupport
+PASS PhysicalGate
+PASS Adaptive
+PASS TwoStage
+PASS Contact
+PASS Cells
+PASS TrueSupport
+PASS ZLocal
+PASS GateGeometry
+PASS MenuActual
+PASS FiniteNoiseChord
+PASS Critical
+PASS GateDecision
+PASS FiniteCertificate
+PASS RationalVerifier
+PASS Case2
+PASS Case4
+PASS Case10
+PASS Case8
+PASS Case18
+PASS ExactFive
+PASS AllFive
+PASS ColdAll
+PASS FullAudit
+FullAudit 153 named declarations verified ['Classical.choice', 'Quot.sound', 'propext']
+ColdAll 3 named declarations verified ['Classical.choice', 'Quot.sound', 'propext']
+Fresh source-only 33/33 kernel replay and extra independent universal-index module 1/1: PASS

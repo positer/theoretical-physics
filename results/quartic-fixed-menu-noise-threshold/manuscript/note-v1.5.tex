@@ -1,0 +1,1105 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{254960}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+  pdftitle={When one bounded quartic observation is as informative as all of them: an exact fixed-menu noise threshold},
+  pdfauthor={Shi Pu},pdfsubject={Project technical note: bounded polynomial minimax recovery}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Q}{\mathcal Q}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\title{\Large\bfseries When one bounded quartic observation\\ is as informative as all of them:\\ an exact fixed-menu noise threshold}
+\author{Shi Pu \quad {\small (project maintainer and editor)}}
+\date{\small Project technical note, version 1.5 \enspace|\enspace 2 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an unknown two-atom law on $[-1,1]$ of mean zero and second moment $1/4$, consider estimation of its Stieltjes transform at $2$. Each observation is the expectation of a freely chosen real polynomial of degree at most four, bounded by one on the full interval, plus arbitrary error in $[-\eps,\eps]$. We show that there is a sharp change in the value of additional information, at $\eps_c\simeq 0.6674170820$. For $0<\eps<\eps_c$, two fixed observations strictly improve on the best single observation; for $\eps\ge\eps_c$, a single observation attains the same minimax error as the collection of all admissible observations. The threshold is expressed algebraically using the established single-observation separation curve. The comparison, including threshold equality, has a Lean~4 formalization. We also exhibit explicit two-probe menus attaining the all-probe minimax error on a closed noise window that extends below $\eps_c$ to $\eps_*\simeq0.663372387451989$. Thus exactly two fixed probes are needed there for $\eps_*\le\eps<\eps_c$; no globally sharp two-read boundary is claimed. At one smaller, explicitly rational noise level ($\eps\simeq0.6601929224$), three preselected bounded probes attain the all-probe error, while the best pair exists and exceeds that error by a strictly positive uniform gap. At that noise we bound the excess risk of the best pair between $3.71954\cdot10^{-9}$ (strict) and $3.71956\cdot10^{-9}$; an explicit pair certifies the upper endpoint. We also bound the change in error under perturbations of the probes or the noise level.
+ Five additional rational parameter points have exact minimum attaining cardinalities $2,4,8,10,18$; these are separate pointwise statements, not an interval phase diagram.
+\end{abstract}
+
+\section{Experiment, risks and main result}
+Let $\mu$ range over probability measures on $[-1,1]$ supported on at most two points, with $\mathbb E_\mu X=0$ and $\mathbb E_\mu X^2=1/4$. Such a law has precisely two atoms, $-u$ and $z$, with $u,z>0$ and $uz=1/4$. Its masses are determined by the mean. Writing $\tau=z-u$, the laws correspond bijectively to $\tau\in\I=[-3/4,3/4]$; the atom relation is $X^2=\tau X+1/4$.
+
+The set $\Q$ of admissible probes consists of
+\[
+ q(X)=c+dX+eX^2+BX^3+AX^4,\qquad
+ |q(X)|\le1\quad(-1\le X\le1).
+\]
+The target is $F(\tau)=\mathbb E_\mu[(2-X)^{-1}]$. The measured mean and target, by the atom relation, are
+\begin{equation}
+ g_q(\tau)=c+e/4+A/16+(B\tau+A\tau^2)/4,\qquad
+ F(\tau)=\tfrac12+\frac{1}{16(b-\tau)},\quad b=\tfrac{15}{8}.
+ \label{eq:model}
+\end{equation}
+For a fixed labeled menu $\mathcal M=(q_i)_{i\in J}$ the data are $y_i=g_{q_i}(\tau)+\eta_i$, with each $\eta_i\in[-\eps,\eps]$ chosen freely. In particular, repeated measurements need not have equal errors. Define its minimax radius
+\[
+ R(\mathcal M,\eps)=\inf_{f:\R^J\to\R}
+   \sup_{\tau\in\I,\;\eta\in[-\eps,\eps]^J}
+   |f((g_{q_i}(\tau)+\eta_i)_{i\in J})-F(\tau)|.
+\]
+Let $R_1$ and $R_2$ be the infima of $R(\mathcal M,\eps)$ over one- and two-element labeled menus, respectively, and let $R_{\mathrm{all}}$ denote the radius of the menu indexed by $\Q$ itself. The choices may depend on the known $\eps$, not on the data. Since repetitions are permitted, $R_{\mathrm{all}}\le R_2\le R_1$.
+
+The single-observation risk and its separation curve $M(t)$, $0\le t\le1$, were established in the earlier project note~\cite{prior}. Section~\ref{sec:baseline} recalls their exact definitions. The main result is a comparison of menus, not a new derivation of that single-observation risk. Version 1.0~\cite{vone} established the complete single-versus-all threshold; version 1.1~\cite{vtwo} gives an exact two-read window. Version 1.2 adds a single noise level with minimum attaining cardinality three (Section~\ref{sec:three}). Version 1.3 proves attainment and a uniform gap, and gives stability bounds for the same model (Section~\ref{sec:gap}). Version 1.4 quantifies that gap at the same noise level (Section~\ref{sec:quantgap}). Version 1.5 establishes five further exact minimum attaining cardinalities, at individually specified rational parameters (Section~\ref{sec:fiveexact}).
+
+\begin{theorem}[Noise threshold]\label{thm:main}
+Define $t_c$ as the unique root on $[0,1]$ of
+\begin{align*}
+ P(t)={}&132489728t^7+42571648t^6-1189426656t^5\\
+       &+185413000t^4+3421116740t^3-1584701094t^2\\
+       &-3220032879t+2193495633,
+\end{align*}
+and set $\eps_c=M(t_c)/2$. Then
+\[
+ 0.92609680840303<t_c<0.92609680840304,
+ \qquad \eps_c\simeq0.667417082034169.
+\]
+For every $\eps\ge0$,
+\[
+ R_2(\eps)<R_1(\eps)\quad\Longleftrightarrow\quad 0<\eps<\eps_c.
+\]
+If $\eps=0$ or $\eps\ge\eps_c$, one fixed admissible probe attains
+$R_1(\eps)=R_2(\eps)=R_{\mathrm{all}}(\eps)$. For $\eps_c\le\eps<3/4$ the common radius is $t/63$ where $M(t)=2\eps$; for $\eps\ge3/4$ it is $1/63$.
+\end{theorem}
+
+\noindent
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Noise range & What additional fixed reads can achieve\\
+\midrule
+$\eps=0$ & All radii zero\\
+$0<\eps<\eps_*$ & $R_{\mathrm{all}}\le R_2<R_1$\\
+$\eps_*\le\eps<\eps_c$ & $R_{\mathrm{all}}=R_2<R_1$\\
+$\eps_c\le\eps<3/4$ & $R_1=R_2=R_{\mathrm{all}}>0$\\
+$\eps\ge3/4$ & $R_1=R_2=R_{\mathrm{all}}=1/63$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $\eps_*=E_{6/25}$ is defined in Section~\ref{sec:twoexact}, where Theorem~\ref{thm:window} proves the two-read equality. Within the second row, at the single noise $\eps_0$ in Theorem~\ref{thm:three}, $R_2>R_{\mathrm{all}}$ by Theorem~\ref{thm:gap}, although a specified triple attains $R_{\mathrm{all}}$. Equality refers to a scalar worst-case estimation error, not to equality of the data sets, statistical sufficiency, or invertibility of the physical information map.
+
+\section{Pair test and the established one-read curve}\label{sec:baseline}
+
+\begin{lemma}[Common data criterion]\label{lem:pairs}
+A radius $r\ge0$ is achievable with the fixed menu $\mathcal M$ if and only if
+\begin{equation}
+ |g_{q_i}(s)-g_{q_i}(s')|\le 2\eps\ \ (\forall i\in J)
+ \quad\Longrightarrow\quad |F(s)-F(s')|\le2r
+ \qquad(s,s'\in\I).
+ \label{eq:pairtest}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The hypothesis says the two closed intervals of possible readings overlap at each index. The coordinatewise mean of the two exact readings is one record compatible with both parameters, even when $J$ is infinite. Every decoder on this record makes error at least half the target difference on one of them.
+
+Conversely, for a possible record the compatible set in $\I$ is an intersection of closed sets and is compact. The midpoint between the largest and smallest compatible target values achieves half their difference. Condition \eqref{eq:pairtest} bounds that difference by $2r$. The decoder may be assigned arbitrarily on impossible records.
+\end{proof}
+
+For the formulas used below write $w=3/2$. The endpoint target span is $2/63$. Fix a normalized span $t\in(0,1)$, so the target difference of interest is $2t/63$. The two ordered chords with exactly this span that touch the respective endpoints of $\I$ have parameter lengths
+\begin{equation}
+ \ell=\frac{21t}{2(3+4t)},\qquad
+ d_r=\frac{9t}{2(7-4t)},\qquad \beta=w-d_r.
+ \label{eq:lengths}
+\end{equation}
+Direct use of (\ref{eq:model}) gives the signed observation differences
+\[
+ C_l(B,A)=\frac{\ell}{4}\big[B+(\ell-w)A\big],
+ \qquad
+ C_r(B,A)=\frac{d_r}{4}\big[B+\beta A\big].
+\]
+
+For $v\in[0,1/3]$ put
+\begin{align}
+ W(v)&=v+v^3, & U(v)&=(1+v^2)(1-3v^2),\nonumber\\
+ K(v)&=(1-v^2)(1-v^4)^2, &
+ B_v&=4U(v)/K(v),\qquad A_v=8v/K(v).\label{eq:family}
+\end{align}
+The classical alternating quartic $Z_v$ is given explicitly by
+\begin{align}
+ K(v)(1-Z_v(X))&=(1-X)(X-p)^2[8vX+4(1+2v^3-v^4)],\nonumber\\
+ p&=\big(W(v)-1+v^2\big)/2. \label{eq:z}
+\end{align}
+Indeed, for $j=(W(v)+1-v^2)/2$ expansion gives
+\[
+ K(v)(1+Z_v(X))=(1+X)(X-j)^2[8vX+4(1-2v^3-v^4)].
+\]
+Both right-hand sides are nonnegative on $[-1,1]$. The leading coefficients are $A_v,B_v$, and $Z_v$ alternates $-1,1,-1,1$ at $-1,p,j,1$. Here we use the quartic family from the classical Markov extremal problem, as presented by Shadrin~\cite{shadrin}; see also Gusev~\cite{gusev}. Taking the third divided difference at the four displayed nodes shows that, for every admissible coefficient pair $(B,A)$,
+\begin{equation}
+ |B+W(v)A|\le B_v+W(v)A_v. \label{eq:support}
+\end{equation}
+The functional has alternating signed node weights, annihilates degree at most two, and maps $X^3$ to one and $X^4$ to the sum of the nodes $W(v)$. Thus both bounds are attained by $Z_v$ and its negative, respectively.
+
+The following explicit curve is inherited from~\cite{prior}, with the same boundedness condition on the entire physical interval:
+\begin{equation}
+ M(t)=\max_{0\le v\le1/3}\min\{C_l(B_v,A_v),C_r(B_v,A_v)\}. \label{eq:M}
+\end{equation}
+For convenience set
+\[
+ \sigma(t)=\frac{40[21+16t(1-t)]}{63[29-16t(1-t)]}.
+\]
+There is a unique $x=x(t)\in(0,1/3)$ satisfying $2x=\sigma(t)U(x)$. The maximizing probe in (\ref{eq:M}) is
+\begin{equation}
+ v=\begin{cases}
+ x,&W(x)\le\beta,\\[2pt]
+ W^{-1}(\beta),&W(x)>\beta .
+ \end{cases} \label{eq:optimizer}
+\end{equation}
+It satisfies $B_v>3A_v/2$ and $A_v\ge0$. In both branches the minimum in (\ref{eq:M}) is $C_r(B_v,A_v)$, with equality to the left chord on the first branch. The function $M$ is continuous and strictly increasing, with $M(0)=0$ and $M(1)=3/2$. The established single-read result is
+\begin{equation}
+ R_1(\eps)=t/63,\quad M(t)=2\eps,\quad 0<\eps<3/4. \label{eq:prior}
+\end{equation}
+We give a short explanation of the ingredients of this earlier result to specify precisely what is reused. In the coordinate $\xi=(b-\tau)^{-1}$ the target is affine and its endpoint interval is $[\alpha,\omega]=[8/21,8/9]$. For each $A\ge0$, $B>3A/2$,
+\begin{equation}
+ \frac{d}{d\xi}g_q(b-1/\xi)=
+ \frac{(B+2bA)\xi^{-2}-2A\xi^{-3}}4>0. \label{eq:density}
+\end{equation}
+Its derivative has the sign of $6A-2(B+2bA)\xi$, so the density is either strictly monotone or increases and then decreases. The corresponding sliding integral over an interval of fixed length has its minimum on any closed interval of starting positions at an endpoint. In fact, it strictly exceeds the smaller endpoint value at interior positions: the derivative of the sliding integral is positive when both endpoints lie on the increasing side, negative when both are on the decreasing side, and strictly decreasing while they straddle the peak. A longer target chord has strictly larger observation difference than any of its subchords.
+
+For an arbitrary signed competitor, a necessary condition for a single-read radius $t/63$ is $\min(C_l,C_r)\ge 2\eps$ after an overall change of sign if needed. To see why this is valid even for nonmonotone $g_q$, use the connected region of ordered pairs in target coordinates whose target difference exceeds $2t/63$. The signed observation difference cannot cross zero there and is made positive by its sign at the full endpoint pair. Limits then include the two endpoint chords of length $2t/63$. For the attaining monotone probes, the same condition is sufficient by (\ref{eq:density}) and Lemma~\ref{lem:pairs}.
+
+With $J_0=\ell(w-\ell)+d_r(w-d_r)>0$, one has
+\[
+ 4(C_l-C_r)=J_0[\sigma(t)B-A].
+\]
+The ratio $A_v/B_v=2v/U(v)$ increases on $[0,1/3]$. At $v=x$ both chords consequently tie. If $\beta\ge W(x)$, a nonnegative convex combination of the two chord functionals is proportional to the supporting direction $B+W(x)A$; its maximum bounds the smaller chord and is attained at $Z_x$ (at $\beta=W(x)$ the right chord alone suffices). If $\beta<W(x)$, the right chord itself is proportional to the supporting direction indexed by $v=W^{-1}(\beta)<x$ and is the smaller chord. This gives (\ref{eq:optimizer}); $0<\sigma\le40/63<2/3$ ensures monotonicity of the attaining probe. Compact maximization gives continuity of $M$, and strict increase follows by using one optimal monotone probe for a smaller span on a larger span, since both its endpoint chord differences then strictly increase. The endpoint values follow from $Z_0(X)=4X^3-3X$ and (\ref{eq:support}) at $v=0$. These are the single-read ingredients of~\cite{prior}, not the increment claimed here.
+
+\section{Why the branch changes precisely once}
+
+The branch comparison in (\ref{eq:optimizer}) is equivalent to the sign of the seventh-degree polynomial in Theorem~\ref{thm:main}:
+\begin{equation}
+ \operatorname{sign}P(t)=\operatorname{sign}\big(\beta(t)-W(x(t))\big).
+ \label{eq:sign}
+\end{equation}
+For example, one way to verify this without numerical optimization is to use
+\[
+ \beta=\frac{B_n}{B_e},\quad
+ C=\frac{K_n}{K_e}=\frac{2}{\sigma}+3\beta,\qquad
+ \begin{array}{ll}
+ B_n=21(1-t),& B_e=2(7-4t),\\
+ K_n=63(59-6t-24t^2),& K_e=20(7-4t)(4t+3).
+ \end{array}
+\]
+The polynomial identity
+\[
+ B_nK_n^3B_e-(K_nB_e+B_nK_e)^2K_e
+   =882(7-4t)P(t)
+\]
+is obtained by expansion. Using $Cx=U(x)+3\beta x$, the left-hand comparison reduces, by positive rescaling, to
+\[
+ x^3[\beta C^3-(C+\beta)^2]=(\beta-W(x))\,T(\beta,x),
+\]
+where
+\begin{align*}
+ T(B,x)={}&27B^3x^3+27B^2x^2(1+x^2)(1-2x^2)\\
+   &+Bx(1-3x^2)[9(1-x^6)+2x^2(1-6x^2)]\\
+   &+(1+x^2)(1-3x^2)^2>0
+\end{align*}
+for $B\ge0$ and $0<x\le1/3$. This proves (\ref{eq:sign}).
+
+Setting $y=(1-t)/t$ gives $P(t)=t^7Y(y)$ with
+\begin{align*}
+ Y(y)={}&-19073880+15190983y+1809416952y^2
+          +10394558595y^3\\
+        &+23969465240y^4+25158509925y^5
+          +12134436552y^6+2193495633y^7.
+\end{align*}
+The polynomial $Y$ is strictly increasing for $y\ge0$. Thus $P$ changes sign only once for $0<t\le1$; $P(0)>0$, and $P(1)<0$. Evaluation at the stated rational brackets certifies the root interval. Since $M$ is strictly increasing, the two branches are equivalent to the corresponding intervals of $\eps$. The decimal approximation for $\eps_c$ uses rational bisection, as documented with the source bundle.
+
+\section{One read is sufficient on the upper branch}\label{sec:upper}
+
+Assume $\eps_c\le\eps<3/4$ and let $M(t)=2\eps$. Here $\beta\le W(x)$, including equality, so (\ref{eq:optimizer}) furnishes $v$ with $W(v)=\beta$. The right endpoint chord is
+\[
+  s=3/4-d_r,\qquad s'=3/4.
+\]
+Its target difference is $2t/63$ by construction. For \emph{every} admissible $q$, not just the optimizing family, (\ref{eq:support}) gives
+\[
+ |g_q(s')-g_q(s)|=\frac{d_r}{4}|B+\beta A|
+ \ \le\ C_r(B_v,A_v)=M(t)=2\eps.
+\]
+Thus Lemma~\ref{lem:pairs} supplies an all-probe lower bound $R_{\mathrm{all}}\ge t/63$. But $Z_v$ is a single admissible probe attaining $R_1=t/63$ by (\ref{eq:prior}). This proves equality, and the same lower bound applies to any fixed menu. The endpoint equality $\eps=\eps_c$ has not been excluded.
+
+At $\eps=0$, the probe $Z_0$ reads $\tau$ exactly. If $\eps\ge3/4$, the entire endpoint pair of $\I$ has observation difference $w|B|/4\le 3/2\le2\eps$ for all probes, by (\ref{eq:support}) with $v=0$. Its target span is $2/63$. The constant midpoint decoder attains the resulting lower bound $1/63$, even without data.
+
+\section{Two fixed reads strictly improve the lower branch}\label{sec:lower}
+
+Assume $0<\eps<\eps_c$, so $0<t<t_c$ and $W(x)<\beta$. The one-read optimizer $Z_x$ ties both endpoint chord differences at $2\eps$. We show that two nearby true quartics separate a strictly shorter family of chords. In the $\xi$ coordinate let
+\[
+ k_0=\frac{32t}{63},\qquad m(k)=\frac{\alpha+\omega-k}{2},\qquad
+ H_v(k,a)=g_{Z_v}(b-1/(a+k))-g_{Z_v}(b-1/a).
+\]
+The allowable starting interval for length $k_0$ is
+$[\alpha,\omega-k_0]$. In particular
+\begin{equation}
+ H_x(k_0,\alpha)=H_x(k_0,\omega-k_0)=2\eps,
+ \qquad H_x(k_0,m(k_0))>2\eps.
+ \label{eq:threepositions}
+\end{equation}
+The strict interior inequality follows from (\ref{eq:density}) and $k_0<\omega-\alpha$.
+
+To move both endpoint observations above $2\eps$, use the supporting family itself. The derivative $A'_v=8(K-vK')/K^2$ is positive for $0\le v\le1/3$. At fixed $v\in(0,1/3)$, the smooth function of $u$ given by $B_u+W(v)A_u$ is maximized at $u=v$ by (\ref{eq:support}). Hence $B'_v=-W(v)A'_v$. The derivatives of the two endpoint differences at $x$ are therefore
+\[
+ \frac{\ell A'_x}{4}\big(\ell-w-W(x)\big)<0,\qquad
+ \frac{d_r A'_x}{4}\big(\beta-W(x)\big)>0.
+\]
+Choose $v_-<x<v_+$ sufficiently close to $x$; equivalently, one can use the strictly ordered slopes of the supporting lines to prove these two improvements without derivatives. Keep $v_\pm$ in $(0,1/3)$ and $B_{v_\pm}>3A_{v_\pm}/2$. Continuity in $v$ preserves the strict inequality at the midpoint in \eqref{eq:threepositions}. We obtain four strict inequalities:
+\begin{align*}
+ H_{v_-}(k_0,\alpha)&>2\eps,&
+ H_{v_-}(k_0,m(k_0))&>2\eps,\\
+ H_{v_+}(k_0,m(k_0))&>2\eps,&
+ H_{v_+}(k_0,\omega-k_0)&>2\eps.
+\end{align*}
+By continuity in the width and starting positions there exists $0<k<k_0$ such that all four inequalities still hold with $k$ in place of $k_0$.
+
+Apply the endpoint-minimum property of (\ref{eq:density}) on each half of the interval of starting positions. Every chord of length $k$ beginning in $[\alpha,m(k)]$ has difference greater than $2\eps$ under $Z_{v_-}$. Every such chord beginning in $[m(k),\omega-k]$ has difference greater than $2\eps$ under $Z_{v_+}$. Any longer chord contains an initial subchord of length $k$, and both measured means increase strictly. Consequently the entire menu of two probes separates every parameter pair with target difference greater than $k/16$. Lemma~\ref{lem:pairs} gives
+\[
+ R_2(\eps)\le R((Z_{v_-},Z_{v_+}),\eps)
+ \le \frac{k}{32}<\frac{k_0}{32}=\frac{t}{63}=R_1(\eps).
+\]
+The pair depends on the prescribed noise and can be chosen before either observation. This proof does not rely on a decoder that adapts the next probe to a first reading. Combined with the upper branch and the two saturation endpoints, this proves Theorem~\ref{thm:main}.
+
+
+\section{An explicit two-read region reaching all probes}\label{sec:twoexact}
+
+Version 1.1 adds exact equality with the all-probe radius on a region extending
+strictly below the one-read threshold. For $11/50\le v\le6/25$ define
+\begin{equation}
+ D_v=w-W(v),\qquad s_v=\frac{14D_v}{9+8D_v},\qquad
+ E_v=\frac{D_v(B_v+W(v)A_v)}8
+     =\frac{3-2v-2v^3}{4(1-v^2)^2(1+v^2)} .
+ \label{eq:Ewindow}
+\end{equation}
+The subscript $v$ is kept to distinguish $E_v$, a noise value, from an observation.
+In (\ref{eq:lengths}) with $t=s_v$, the right chord has length $D_v$ and
+endpoint sum $W(v)$. Set $\eps_*=E_{6/25}$ and $\eps^*=E_{11/50}$.
+
+\begin{theorem}[Exact two-read window]\label{thm:window}
+The function $v\mapsto E_v$ is continuous and strictly decreasing on
+$[11/50,6/25]$, so that every $\eps\in[\eps_*,\eps^*]$ has one and only
+one representation $\eps=E_v$ there. For every such $\eps$,
+\begin{equation}
+ R((T_3,Z_v),\eps)=R_2(\eps)=R_{\mathrm{all}}(\eps)=s_v/63,
+ \qquad T_3(X)=4X^3-3X.
+ \label{eq:exactwindow}
+\end{equation}
+The endpoint noise values obey the rational strict bounds
+\begin{align*}
+ .663372387451988&<\eps_*<.663372387451990,\\
+ .668522759172414&<\eps^*<.668522759172416.
+\end{align*}
+In particular $\eps_*<\eps_c<\eps^*$. Combining with
+Theorem~\ref{thm:main} gives the following two conclusions:
+\begin{align*}
+ R_{\mathrm{all}}(\eps)=R_2(\eps)<R_1(\eps)
+       &&(\eps_*\le\eps<\eps_c),\\
+ R_2(\eps)=R_{\mathrm{all}}(\eps)
+       &&(\eps\ge\eps_*).
+\end{align*}
+The left endpoint is sufficient; no global sharp two-read threshold is
+asserted. The stated pair of probes can depend on the known noise bound.
+\end{theorem}
+
+\begin{proof}
+\emph{All-probe lower bound.} Let $11/50\le v\le6/25$. The right chord
+$[3/4-D_v,3/4]$ has target difference $2s_v/63$. Every physical probe
+has observation difference in magnitude at most
+$D_v(B_v+W(v)A_v)/4=2E_v$, by (\ref{eq:support}). Thus
+Lemma~\ref{lem:pairs} yields $R_{\mathrm{all}}(E_v)\ge s_v/63$,
+with the same lower bound for every fixed menu.
+
+\emph{Matching two-read upper bound.} Both $T_3=Z_0$ and $Z_v$ are
+admissible by (\ref{eq:z}) and its companion factorization. The former
+reads $\tau$ exactly before additive error, by (\ref{eq:model}).
+Use the notation $H_v(k,a)$ of Section~\ref{sec:lower}, with the target
+coordinate endpoints $\alpha=8/21$, $\omega=8/9$. For the target
+width corresponding to $s_v$, set
+\[
+ k_v=\frac{32s_v}{63},\qquad u_v=\frac{377+113v}{1000}.
+\]
+There are fixed-interval inequalities
+\begin{equation}\label{eq:closedfour}
+\begin{aligned}
+ \alpha\le u_v\le\omega-k_v,\qquad &B_v>3A_v/2,\\
+ H_0(k_v,\alpha)>2E_v,\qquad &H_0(k_v,u_v)>2E_v,\\
+ H_v(k_v,u_v)>2E_v,\qquad &H_v(k_v,\omega-k_v)=2E_v.
+\end{aligned}
+\end{equation}
+A rational certificate for the strict inequalities is given below;
+the equality comes directly from right-chord calibration.
+
+By the sliding-integral endpoint property in (\ref{eq:density}),
+every chord of length $k_v$ in $\xi$ has an increment at least $2E_v$
+under $T_3$ if its starting position lies in $[\alpha,u_v]$,
+and at least $2E_v$ under $Z_v$ if it lies in
+$[u_v,\omega-k_v]$. Both measured means are strictly increasing on
+$\I$. Every longer chord has strictly greater increment under at
+least one of these two probes, since its initial subchord of length
+$k_v$ has that property with a weak inequality. We emphasize that the
+right endpoint equality is intentional, not strict separation at the
+claimed optimum radius. Only longer chords must be separated strictly.
+Since $F$ is affine in $\xi$ with slope $1/16$, the midpoint decoder of
+Lemma~\ref{lem:pairs} achieves $k_v/32=s_v/63$ for the actual two
+observations. This proves (\ref{eq:exactwindow}) and attainment.
+
+\emph{Noise index.} Write $h(v)=(1-v^2)(1-v^4)$.
+Equation~(\ref{eq:Ewindow}) gives $E_v=D_v/[2h(v)]$.
+For $11/50\le a<b\le6/25$, one has
+\[
+ D_a-D_b\ge b-a,\qquad 0<D_a<3/2,\qquad h(a)>9/10,\qquad
+ h(a)-h(b)\le(9/16)(b-a).
+\]
+For the last estimate, factor the difference as
+\[
+ h(a)-h(b)=(b^2-a^2)[1-a^4+(1-b^2)(a^2+b^2)]
+\]
+and use $a+b\le1/2$, $a^2,b^2\le1/16$. Consequently
+$D_a[h(a)-h(b)]\le(27/32)(b-a)<(D_a-D_b)h(a)$,
+which implies $E_b<E_a$. The denominator is positive and continuity
+is immediate; the inverse in the closed interval exists and is
+unique.
+
+The bounds for $\eps_*,\eps^*$ follow by substituting the rational
+endpoints in (\ref{eq:Ewindow}) and clearing positive denominators.
+For the strict overlap with the old threshold, the rational root
+bracket of Theorem~\ref{thm:main} gives
+\[
+ W(11/50)<\beta(t_c)<W(6/25),
+\]
+where $\beta$ is from (\ref{eq:lengths}). At the switch
+$W(v_c)=\beta(t_c)$ and $C_r(B_{v_c},A_{v_c})=M(t_c)$
+by (\ref{eq:optimizer}). Thus $v_c\in(11/50,6/25)$ and
+$\eps_c=E_{v_c}$. The asserted combined-region conclusions now follow
+from (\ref{eq:exactwindow}) and Theorem~\ref{thm:main}.
+\end{proof}
+
+\paragraph{Exact interval certificate.}
+The following gives explicit expressions for reproducing the five
+strict inequalities in (\ref{eq:closedfour}), without sampling $v$ or
+assuming monotonicity in $v$ for the two observed gaps. Put
+\[
+ n=64D_v,\quad d=9(9+8D_v),\quad C=K(v),\quad
+ a_4=8v,\quad a_3=4U(v),\quad S=a_3+W(v)a_4 .
+\]
+In particular $k_v=n/d$, $A_v=a_4/C$, $B_v=a_3/C$.
+For a starting coordinate $g>0$ let $y=gd+n$. Clearing positive
+denominators in the two observation differences at width $k_v$ gives
+the polynomials
+\begin{align*}
+ P_v(g)&=4Cn-D_v S g y,\\
+ Q_v(g)&=n[(a_3+\tfrac{15}{4}a_4)g y-a_4(y+gd)]
+             -D_vS(gy)^2.
+\end{align*}
+Specifically $H_0(k_v,g)-2E_v$ has sign $P_v(g)$,
+and $H_v(k_v,g)-2E_v$ has sign $Q_v(g)$.
+The exact certificates check these five expressions:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Polynomial strictly positive throughout $[11/50,6/25]$ & Consequence\\
+\midrule
+$P_v(\alpha)$ & Left cubic gap\\
+$P_v(u_v)$ & Cubic gap at split\\
+$Q_v(u_v)$ & Quartic gap at split\\
+$(\omega-u_v)d-n$ & Room for the split chord\\
+$a_3-3a_4/2$ & Monotonicity of the quartic read\\
+\bottomrule
+\end{tabular}
+\end{center}
+The easy inequalities $\alpha<u_v$, $D_v>0$, $d>0$, $C>0$ and
+$a_4\ge0$ hold on the same interval. For each of the five table
+entries, the supplied module \texttt{TwoNearInterval.lean} contains
+an identity of the form
+\[
+ cP(v)=c_0+\sum_{j=0}^{N} c_j'
+              (v-11/50)^j(6/25-v)^{N-j},
+ \qquad c,c_0>0,\quad c_j'\ge0.
+\]
+The identities use rational constants and are checked by polynomial
+normalization; the inequalities then follow term by term. This is a
+Bernstein-basis positivity check, not reliance on a numerical optimizer
+or on independently assumed interval margins. The source provides all
+coefficients. The matching Lean proof uses this explicit split and
+the weak-endpoint gate; in particular it verifies the full two-read
+minimax and the all-probe lower bound, not merely a comparison on
+the four sample chords.
+
+\noindent As a numerical illustration, at $v=23/100$ one obtains
+$E_v\simeq0.665907934907601$ and
+$R_2(E_v)=R_{\mathrm{all}}(E_v)\simeq0.014663136508331$,
+strictly smaller than $R_1(E_v)$. Rounded numbers do not enter
+the certificate.
+
+\section{At one smaller noise level, exactly three reads are necessary}
+\label{sec:three}
+The previous window shows when two prescribed reads can match the information
+in all the reads. It does not say that two always suffice. We now exhibit
+one noise level at which a third read is indispensable.
+
+\begin{theorem}[A minimum attaining menu of size three]\label{thm:three}
+Set $v=253/1000$ and
+\[
+  \eps_0=\frac{87914694500000000}{133165157503793247},
+  \qquad r_0=\frac{1230805723}{84809006028}.
+\]
+For the experiment in \eqref{eq:model}, the preselected menu
+$\mathcal M_3=(Z_{4/25},Z_{6/25},Z_v)$ satisfies
+\[
+ R(\mathcal M_3,\eps_0)=R_{\mathrm{all}}(\eps_0)=r_0.
+\]
+For \emph{every} fixed menu $\mathcal M$ of size zero, one, or two,
+$R(\mathcal M,\eps_0)>r_0$. This pointwise assertion is the version 1.2 result. Section~\ref{sec:gap} strengthens it to a gap uniform over all fixed pairs, without locating a new noise transition.
+\end{theorem}
+
+\begin{proof}
+Write $a=3/4$ and keep $b=15/8$. For a probe $q$ let
+$s_q(t)=(B+2At)/4$. Two parameters $t\pm d$ with $0\le d\le a-|t|$
+have a common data record precisely when $d|s_q(t)|\le\eps_0$ for every
+probe in the menu. Their target half-separation is
+\[
+ c(t,d)=\frac{d}{16((b-t)^2-d^2)} .
+\]
+Lemma~\ref{lem:pairs} identifies the worst such half-separation with
+the exact minimax risk, since a midpoint decoder achieves it.
+
+\emph{A chord no physical probe can distinguish.}
+Put $T(u)=(u+u^3)/2$, $D(u)=1/[(1-u^2)(1-u^4)]$, and
+\[
+ L_u(t)=s_{Z_u}(t)=\frac{1-2u^2-3u^4+4ut}{K(u)}.
+\]
+The support inequality in \eqref{eq:support} says
+$|s_q(T(u))|\le D(u)=L_u(T(u))$. We use it for $0\le u\le2/5$:
+the two factorizations in \eqref{eq:z} and the alternating-node
+argument remain valid there. Indeed both brackets have lower bound
+$4(1-2u-2u^3-u^4)>0$ even at $u=2/5$,
+and $-1<p<j<1$ throughout. Set $T=T(v)$ and $h=a-T$.
+Substitution gives $hD(v)=\eps_0$ and $c(T,h)=r_0$. Thus the two laws
+$T\pm h$ prove the lower bound even with all admissible probes.
+
+\emph{Three reads cover all chords.}
+For a positive response $y=L_u(t)$ define
+\[
+ G(t,y)=16r_0\bigl((b-t)^2 y^2-\eps_0^2\bigr)-\eps_0 y .
+\]
+If $G(t,y)\ge0$ and $dy\le\eps_0$, then $c(t,d)\le r_0$:
+use $d^2y^2\le\eps_0^2$, $dy^2\le\eps_0y$ and the positive denominator
+of $c$. The following splits are rational sufficient cuts, not fitted
+crossings. On each interval the indicated probe has positive response
+and $G(t,L_u(t))\ge0$.
+\[
+\begin{array}{c|ccc}
+t & [L,M]&[M,N]&[N,T]\\ \hline
+u & 4/25&6/25&253/1000
+\end{array}
+\qquad
+\begin{aligned}
+ L&=-3/100, & M&=1046/10000,\\
+ N&=13076/100000, & T&=269194277/2000000000 .
+\end{aligned}
+\]
+To verify this without discretizing $t$, on a piece $[A',B']$ put
+$x=(t-A')/(B'-A')$. If $G(t,L_u(t))=\sum_{j=0}^4p_j x^j$,
+the Bernstein coefficients are
+$\beta_k=\sum_{j=0}^{k}p_j\binom{k}{j}/\binom{4}{j}$.
+Direct substitution gives positive coefficients on all three pieces
+except $\beta_4=0$ on the third (contact at $T$).
+The Bernstein basis functions are nonnegative and sum to one, so the polynomials
+are nonnegative everywhere on the respective intervals.
+The exact rational arithmetic is reproduced in the accompanying
+certificate; the three polynomial identities are also proved in Lean.
+For $t\le L$ use the geometric cap $d\le a+t$, and for $t\ge T$ use
+$d\le a-t$. At the cap, the required inequality
+$d\le16r_0((b-t)^2-d^2)$ is affine in $t$ on each side and holds at
+both endpoints of each outer interval. This proves the upper bound for
+$\mathcal M_3$ and hence for the all-probe menu.
+
+\emph{One of any two candidate reads is forced.}
+Suppose a fixed pair achieves risk at most $r_0$. At $T$ some read $p$
+must satisfy $|s_p(T)|=D(v)$. Otherwise, by continuity and finiteness,
+all budgets would still be satisfied at $d=a-t$ for $t<T$ sufficiently
+near $T$, where $c(t,a-t)>c(T,a-T)=r_0$.
+Choose $\sigma=\pm1$ attaining $\sigma s_p(T)=D(v)$.
+The function $D(u)-\sigma s_p(T(u))$ is nonnegative near $v$ and
+vanishes at $v$. Its derivative there is zero, so
+$\sigma A_p/2=D'(v)/T'(v)=4v/K(v)$. Equality at one point and equality
+of slopes yield $\sigma s_p(t)=L_v(t)$ at every $t$.
+This does \emph{not} require the whole polynomial $p$ to be unique.
+
+\emph{No remaining read can supply the missing information.}
+Write $f=s_q$ for the remaining affine response and put
+\[
+\begin{gathered}
+ t_0=-181/6250,\qquad t_b=127/1000,\qquad w=9/40,\\
+ y_0=\eps_0/(a+t_0),\qquad y_b=L_v(t_b)+1/200000 .
+\end{gathered}
+\]
+At $t_0$ use $d=a+t_0$; at $t_b$ use $d=\eps_0/y_b$. In each case
+$0<d\le a-|t|$, $d|L_v(t)|\le\eps_0$, yet $c(t,d)>r_0$.
+Hence $|f(t_0)|>y_0$ and $|f(t_b)|>y_b$. Consider the two possibilities.
+If these values have the same sign, put $t_w=T(w)$, which lies strictly
+between $t_0$ and $t_b$. Linear interpolation gives
+\[
+ |f(t_w)|>
+ \frac{(t_b-t_w)y_0+(t_w-t_0)y_b}{t_b-t_0}
+ >D(w)+\frac1{20000}.
+\]
+This violates the support bound at $w$. If the signs differ, the affine
+slope must have magnitude greater than $(y_0+y_b)/(t_b-t_0)$. But
+$|f(T(0))|\le1$ and $|f(T(2/5))|\le D(2/5)$ imply
+\[
+ |f'|\le\frac{1+D(2/5)}{T(2/5)}
+   <\frac{y_0+y_b}{t_b-t_0}-3 .
+\]
+Both strict numerical margins here are rational inequalities, not
+floating-point tolerances. The bounds apply to arbitrary nonextremal
+probes as well. Fewer reads cannot do better than a pair obtained by
+padding the menu and ignoring the extra reading.
+\end{proof}
+
+\section{Why the best pair exists and has a positive excess}\label{sec:gap}
+
+The pointwise obstruction in Theorem~\ref{thm:three} leaves a logical
+possibility: a sequence of different pairs could approach the all-probe
+risk without ever attaining it. Compactness rules this out here, but only
+after we check continuity for the actual observation and decoder problem.
+
+\begin{theorem}[Attainment and a uniform gap]\label{thm:gap}
+For each $\eps>0$, the infimum $R_2(\eps)$ is attained by a physical
+pair of probes. At the precise $\eps_0$ of Theorem~\ref{thm:three}, there
+are a fixed pair $\mathcal P_\star$ and a number $\gamma>0$ such that,
+for every admissible fixed pair $\mathcal Q_2$,
+\[
+ R(\mathcal Q_2,\eps_0)\ \ge\
+ R(\mathcal P_\star,\eps_0)=R_2(\eps_0)
+ =R_{\rm all}(\eps_0)+\gamma=r_0+\gamma .
+\]
+This existence argument does not specify an exact optimizing pair or numerical bounds on its excess; Section~\ref{sec:quantgap} supplies the latter.
+\end{theorem}
+\begin{proof}
+Keep all five polynomial coefficients, not just the two that affect
+the slope. The admissible coefficient vectors in $\mathbb R^5$ form a
+closed set: for each $x\in[-1,1]$, evaluation imposes a closed inequality.
+Evaluation at $0,\pm1,\pm1/2$ gives five independent linear constraints
+on coefficient size (the corresponding evaluation matrix is invertible).
+The formal certificate uses the coarse cube $[-100,100]^5$. Thus the
+set of physical pairs is compact and nonempty; it includes the zero pair.
+
+For $\mathcal P=(p_1,p_2)$ and midpoint $m\in\I$, put
+$E(m)=3/4-|m|$ and
+$D_{\mathcal P}(m)=\max_{i=1,2}|(B_i+2A_i m)/4|$.
+By \eqref{eq:model}, the largest indistinguishable half-chord at $m$ is
+\[
+ h_{\mathcal P}(m;\eps)=
+ \frac{E(m)}{\max\{1,E(m)D_{\mathcal P}(m)/\eps\}} .
+\]
+This is continuous jointly in the pair and $m$ for fixed $\eps>0$,
+including at zero response. Since $F$ is increasing, the largest
+half-separation at that midpoint is $c(m,h_{\mathcal P})$ from the
+proof of Theorem~\ref{thm:three}. Its denominator is bounded away from
+zero on the physical domain: $(b-m)^2-h^2\ge(9/8)^2-(3/4)^2>1/2$.
+Lemma~\ref{lem:pairs} therefore gives the physical minimax error as the
+maximum of a jointly continuous function over the compact interval
+$\I$. This maximum varies continuously with the pair, and hence has
+a minimizing pair. At $\eps_0$ apply the strict exclusion from
+Theorem~\ref{thm:three} to that minimizer. Its excess over $r_0$ is
+the required $\gamma$. This last step uses attainment; pointwise
+strictness without it would not suffice.
+\end{proof}
+
+
+\begin{theorem}[Stability with respect to probes and noise]\label{thm:mod}
+Let $\mathcal P=(p_i)_{i\in J}$ and $\mathcal Q'=(q_i)_{i\in J}$ be
+fixed menus of admissible probes on the same (possibly infinite) index set.
+Suppose $|p_i(x)-q_i(x)|\le\delta$ for all $i$ and every $x\in[-1,1]$,
+where $\delta\ge0$. Then for $\eps>0$,
+\[
+ |R(\mathcal P,\eps)-R(\mathcal Q',\eps)|
+   \le \frac{\delta}{27(\eps+\delta)}.
+\]
+For the same menu and $0\le b'\le a'$ with $a'>0$,
+\[
+ 0\le R(\mathcal P,a')-R(\mathcal P,b')
+   \le \frac{a'-b'}{27a'} .
+\]
+These are upper bounds on changes in risk, not numerical lower bounds on
+the positive gap in Theorem~\ref{thm:gap}.
+\end{theorem}
+\begin{proof}
+In fact consider noise $a'\ge0$ for $\mathcal P$ and
+$0\le b'\le a'+\delta$, with $a'+\delta>0$. The two probes' expectations at
+each law differ by at most $\delta$ (the two atom masses sum to one).
+Thus a $\mathcal P$-indistinguishable chord of midpoint $m$ and half-width
+$h$ at $a'$ is $\mathcal Q'$-indistinguishable at $a'+\delta$.
+Now shorten each end symmetrically, setting $k=hb'/(a'+\delta)$.
+Because every probe expectation is quadratic in $\tau$, its signed
+half-difference across a chord is exactly $h(B_i+2A_i m)/4$.
+It scales by $k/h$ when $h>0$, and vanishes when $h=0$. The shorter
+chord is therefore $\mathcal Q'$-indistinguishable at $b'$. This step
+would not hold for arbitrary nonlinear response curves.
+
+The target is $4/81$-Lipschitz on $\I$ by \eqref{eq:model}; hence the
+target half-separation lost is at most $(4/81)(h-k)$. Since $h\le3/4$,
+taking the supremum over chords yields
+\[
+ R(\mathcal P,a')\le R(\mathcal Q',b')+
+ \frac{a'+\delta-b'}{27(a'+\delta)} .
+\]
+Taking $a'=b'=\eps$ and exchanging the menus gives the first assertion.
+Taking $\delta=0$ and identical menus gives the second upper bound;
+its lower bound is monotonicity under inclusion of the possible
+records at each law.
+\end{proof}
+
+The strict excess and the stability estimates do not determine an interval
+on which a fixed triple equals the all-probe optimum. No optimizing pair
+is exhibited, no adaptation is permitted, and no bound for a sampling
+distribution is inferred.
+
+
+% Standalone insertion for the v1.3 manuscript; no new packages required.
+\section{How much does the third read buy?}\label{sec:quantgap}
+At the noise $\eps_0$ of Theorem~\ref{thm:three}, the difference between
+requiring two reads and allowing three is positive. Its magnitude is
+not apparent from the compactness proof. The following bracket applies
+to the infimum over \emph{all} fixed pairs in the original experiment.
+
+\begin{theorem}[Size of the two-read excess]\label{thm:quantgap}
+Let $\Delta=R_2(\eps_0)-r_0$, with $r_0=R_{\mathrm{all}}(\eps_0)$
+as in Theorem~\ref{thm:three}. Then
+\[
+       \frac{371954}{10^{14}}<\Delta\le \frac{371956}{10^{14}} .
+\]
+The explicit pair $(Z_u,Z_w)$ has risk at most $r_0+371956/10^{14}$, with
+\[
+ u=\frac{22526652284555}{10^{14}},\qquad
+ w=\frac{25262034058327}{10^{14}} .
+\]
+Its risk is within $2\cdot10^{-14}$ of the optimal two-read risk. The certificate does not identify an exact minimizing pair.
+\end{theorem}
+
+\begin{proof}
+Put $L=r_0+371954/10^{14}$ and $U=r_0+371956/10^{14}$.
+For $a=3/4$, $b=15/8$, and $0\le h\le a-|x|$, the two states
+$x-h,x+h$ give target half-separation
+\[
+ c(x,h)=\frac{h}{16((b-x)^2-h^2)}.
+\]
+For $q\in\Q$, write $s_q(x)=(B+2Ax)/4$. The two states have a common
+record exactly when $h|s_q(x)|\le\eps_0$ for each selected $q$.
+We use $T(v)=(v+v^3)/2$, $D(v)=1/[(1-v^2)(1-v^4)]$ and
+$L_v(x)=s_{Z_v}(x)=(1-2v^2-3v^4+4vx)/K(v)$ from
+Section~\ref{sec:three}. By \eqref{eq:support},
+$|s_q(T(v))|\le D(v)$ for every $q\in\Q$ and $0\le v\le1/3$.
+
+\emph{Lower certificate.}
+Use the following exact numbers; the column headers specify the scale:
+\begin{center}\small
+\begin{tabular}{@{}crr@{}}
+\toprule
+$i$&$10^{16}x_i$&$10^{28}y_i$\\
+\midrule
+0&$-289652731434575$&$9156187598912485933692392942$\\
+1&$1263859440426560$&$10638459808382518285820361785$\\
+2&$1345968082154316$&$10727811153017605193275561263$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Set $h_i=\eps_0/y_i$. Direct substitution gives
+$0<h_i<a-|x_i|$ and $c(x_i,h_i)-L>3\cdot10^{-31}$ for all three.
+To distinguish chord $i$, a probe must satisfy $|s_q(x_i)|>y_i$.
+No probe can distinguish two. Indeed, for $(i,j)=(0,1),(0,2),(1,2)$ take
+$v_{ij}=u,22667/10^5,w$, respectively. With $z=T(v_{ij})$ the fractions obey
+\[
+  x_i<z<x_j,\qquad
+  \frac{(x_j-z)y_i+(z-x_i)y_j}{x_j-x_i}-D(v_{ij})>5\cdot10^{-13}.
+\]
+If $s_q(x_i)$ and $s_q(x_j)$ distinguish their chords with the same
+sign, affine interpolation contradicts the support bound at $z$.
+For opposite signs, the fourth forward difference of $q$ on the five
+equally spaced nodes $-1,-1/2,0,1/2,1$ has absolute value $3|A|/2$, at most $16$. Consequently
+\[
+ |s_q(x_j)-s_q(x_i)|\le(16/3)(x_j-x_i)<y_i+y_j .
+\]
+Thus any two probes leave at least one of these three chords compatible.
+By Lemma~\ref{lem:pairs}, their risk is at least
+$\min_i c(x_i,h_i)>L$, uniformly over the pair.
+
+\emph{Upper certificate.}
+Use the actual admissible probes $Z_u,Z_w$ of \eqref{eq:z}.
+The geometric limit $h\le a-|x|$ alone implies $c(x,h)\le U$ unless
+$\ell<x<t$, where
+\[
+ \ell=\tfrac12\!\left(b-a-\frac{1}{(b+a)^{-1}+32U}\right),\qquad
+ t=\tfrac12\!\left(b+a-\frac{1}{(b-a)^{-1}-32U}\right).
+\]
+These are the roots of $c(x,a-|x|)=U$ on the two sides of zero:
+the outer left or right state is, respectively, fixed. Let $m$ be
+the unique intersection of the two affine functions $L_u,L_w$.
+Substitution gives $\ell<0<m<t$. For $x\in[\ell,m]$ use $y=L_u(x)>0$;
+for $x\in[m,t]$ use $y=L_w(x)>0$. Define
+\[
+ G(x,y)=16U\big((b-x)^2y^2-\eps_0^2\big)-\eps_0 y .
+\]
+On each cell $G\ge0$: an exact short certificate is given below.
+It follows that $\eps_0/y<b-x$ and $c(x,\eps_0/y)\le U$.
+A compatible chord has $h\le\eps_0/y$, so it has $c(x,h)\le U$ by
+monotonicity in $h$. Lemma~\ref{lem:pairs} concludes the proof.
+\end{proof}
+
+\paragraph{Checking the two polynomial inequalities.}
+For a cell $[d,e]$ and its stated affine function $y$, substitute
+$x=d+(e-d)s$ and write $G(x,y(x))=\sum_{j=0}^{4}p_j s^j$. In the
+degree-four Bernstein basis the coefficients are
+\[
+ \beta_i=\sum_{j=0}^{i}p_j
+              \frac{\binom{i}{j}}{\binom{4}{j}},\qquad 0\le i\le4.
+\]
+All five coefficients on both cells exceed $4\cdot10^{-13}$;
+the basis functions are nonnegative and sum to one on $[0,1]$.
+The supplied \texttt{certificate.py} checks the stated rational margins
+and these two cells by integer fraction arithmetic; rounded margins are
+not inputs. Relative to $r_0$ the gain is about $2.56\cdot10^{-7}$.
+This quantifies one noise level for fixed, nonadaptive reads under
+closed deterministic errors. It gives neither a new noise threshold
+nor a lower bound for adaptive measurements.
+
+\section{Five further exact minimum menu sizes}
+\label{sec:fiveexact}
+\noindent
+Version 1.5 gives five additional \emph{pointwise} equalities for
+the experiment \eqref{eq:model} and the same minimax radius as in
+Lemma~\ref{lem:pairs}.  The underlying bounded-quartic extremal
+and one-read model~\cite{prior}, and the results of the fixed
+version 1.4~\cite{vfive}, are retained.
+
+Write \(a=3/4\), \(b=15/8\), and let
+\[
+ T(u)=\frac{u+u^3}{2},\qquad K(u)=(1-u^2)(1-u^4)^2,\qquad
+ D(T(u))=\frac{1}{(1-u^2)(1-u^4)} .
+\]
+Here \(D(t)=\sup_{q\in\Q}|(B+2tA)/4|\) is the true all-probe
+envelope on the portion of the parameter interval used below.
+The last expression follows from the previously established
+extremal~\eqref{eq:support}; it is attained by the actual probe
+\(Z_u\) of \eqref{eq:z}.  Negative \(u\) means the reflected probe
+\(-Z_{|u|}(-X)\), so both signs use admissible quartics.
+For a fixed rational \(v\) in the table, define
+\begin{equation}
+ t_0=T(v),\quad h_0=a-t_0,\quad
+ \eps_v=\frac{a-t_0}{(1-v^2)(1-v^4)},\quad
+ r_v=\frac{h_0}{16((b-t_0)^2-h_0^2)}.
+ \label{eq:fiveparams}
+\end{equation}
+Let \(N(\eps)\) be the minimum cardinality of a fixed finite menu
+whose radius equals \(R_{\rm all}(\eps)\), when such a menu exists.
+
+\begin{theorem}[Five exact attaining cardinalities]\label{thm:fiveexact}
+For each of the exact rational numbers \(v\) in the table below,
+the value of the all-probe minimax radius at noise \(\eps_v\) is
+\(r_v\), and \(N(\eps_v)\) has the indicated value.
+Every menu with fewer reads has strictly larger radius.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Exact rational \(v\) & \(N(\eps_v)\) \\
+\midrule
+\(0.2501\) & 2\\
+\(0.2544\) & 4\\
+\(0.25447121\) & 8\\
+\(0.254471211239\) & 10\\
+\(0.25447121123985764803\) & 18\\
+\bottomrule
+\end{tabular}
+\end{center}
+The data are exact decimals in \(v\), not numerical approximations
+to unknown transition values.
+\end{theorem}
+
+\paragraph{The closed-noise gate.}
+For the two physical parameters \(t-s,t+s\), the expected-read
+half-difference has magnitude \(s\,D_q(t)\), where
+\(D_q(t)=|(B+2tA)/4|\), and the target half-difference is
+\(c(t,s)=s/[16((b-t)^2-s^2)]\).  Their coordinatewise closed
+error boxes intersect exactly when
+\[
+  s D_{\mathcal M}(t)\le\eps_v .
+\]
+Here \(D_{\mathcal M}(t)=\sup(\{0\}\cup\{D_q(t):q\in\mathcal M\})\), so the empty menu is included. This is a statement about the actual observations, including
+the choice of independent deterministic errors for each read.
+At \(t=t_0,s=h_0\), every admissible probe respects the inequality
+by \eqref{eq:fiveparams}.  The corresponding physical common record
+forces every decoder, even one using all probes, to incur worst-case
+error at least \(r_v\).
+
+Put \(k=32r_v>0\).  With \(z=b-t\), the positive solution of
+\(2s=k(z^2-s^2)\), or equivalently \(c(t,s)=r_v\), is
+\[
+ w(t)=\frac{k(b-t)^2}{1+\sqrt{1+k^2(b-t)^2}} .
+\]
+It is strictly increasing as a function of \(b-t>0\).
+Consequently only the midpoints with \(a-|t|>w(t)\)
+can produce an ambiguity larger than \(r_v\).
+Directly solving the linear inequalities obtained from
+\(2(a-|t|)>k((b-t)^2-(a-|t|)^2)\) on the positive and negative
+branches shows that the active region here is
+\[
+ \ell<t<t_0,\qquad
+ \ell=\frac{k(b+a)(b-a)-2a}{2+2k(b+a)} .
+\]
+It suffices to meet the required gate
+\[
+ D_{\mathcal M}(t)\ \ge\
+ \frac{\eps_v}{w(t)}
+ \qquad(\ell<t<t_0).
+\]
+Indeed the inequalities then force all compatible half-chords to
+have \(s\le w(t)\), and the geometric restriction alone suffices
+outside the active region. Conversely, at any strictly active
+midpoint a strict failure of the gate permits a physical half-chord
+\(s>w(t)\) that remains compatible with every read. Every decoder
+then has error \(>r_v\) by Lemma~\ref{lem:pairs}.
+The upper certificates below in fact cover the two endpoints as well.
+
+\paragraph{Rational upper and lower certificates.}
+Use \(x=t_0-t\in[0,X_0]\), \(X_0=t_0-\ell\).
+For clarity set \(z(x)=b-t_0+x\) and
+\[
+ H(x)=\frac{\eps_v(1+\sqrt{1+k^2z(x)^2})}{kz(x)^2},\qquad
+ G_x(f)=kz(x)^2 f^2-2\eps_v f-k\eps_v^2.
+\]
+The positive root of \(G_x\) is \(H(x)\); the other root is negative.
+For \(f\ge0\), the conditions \(f\ge H(x)\) and \(f\le H(x)\)
+are respectively equivalent to \(G_x(f)\ge0\) and \(G_x(f)\le0\).
+The function \(H\) is convex: in \(\zeta=1/z(x)>0\) it is
+\((\eps_v/k)(\zeta^2+\zeta\sqrt{\zeta^2+k^2})\), a positive increasing
+convex function of the positive convex function \(\zeta\).
+
+The explicit legal read \(Z_u\) has signed affine profile
+\[
+ L_u(x)=
+ \frac{(1+u^2)(1-3u^2)+4u(t_0-x)}{K(u)} .
+\]
+For each table row the upper certificate provides \(n\) rational
+values \(u_i\) and adjacent closed subintervals that cover exactly
+\([0,X_0]\). At both ends of each subinterval it verifies
+\(L_{u_i}>0\) and \(G_x(L_{u_i})\ge0\).
+Since a signed line minus convex \(H\) is concave, these
+inequalities imply coverage on the entire subinterval; the
+physical quartic menu therefore attains \(r_v\).
+
+The lower certificate provides \(n\) strictly ordered
+\emph{interior} points \(0<p_1<\cdots<p_n<X_0\),
+and positive rational lower heights \(m_i\le H(p_i)\), proved by
+\(G_{p_i}(m_i)\le0\).
+For every distinct pair \(i<j\) it supplies a rational \(u_{ij}\)
+and checks
+\begin{align}
+ &p_i<x_{ij}:=t_0-T(u_{ij})<p_j,\nonumber\\[-2pt]
+ &\frac{(p_j-x_{ij})m_i+(x_{ij}-p_i)m_j}{p_j-p_i}
+       >D(T(u_{ij})).
+ \label{eq:pairs-rational}
+\end{align}
+All \(|u_{ij}|\le 27/100\), in the previously justified envelope
+range. The certificates also check the strict geometric
+activity at every \(p_i\). There is no assumption about coverage
+of the endpoint \(0\) in this lower proof.
+
+To see why this excludes every smaller \emph{physical} menu, the
+five-point finite-difference argument used earlier bounds the fourth-degree coefficient of every
+admissible probe by \(|A|\le32/3\); hence the slope of its signed
+sensitivity is bounded by \(16/3\). The certificates separately
+verify \(X_0<1/5\), \(\ell>-1/20\) and
+\[
+ H(x)\ge \frac{2\eps_v}{k(b+1/20)^2}>\frac35
+ \qquad(0\le x\le X_0).
+\]
+Thus a signed profile cannot reach \(+H\) at one covered packing
+point and \(-H\) at another: its possible change is at most
+\((16/3)X_0<16/15<6/5\). If one read covers both \(p_i,p_j\),
+choose its common sign. Affineness then forces its signed value at
+\(x_{ij}\) to exceed the true envelope by
+\eqref{eq:pairs-rational}, an impossibility. Each single read
+therefore covers at most one packing point. Fewer than \(n\) reads
+leave one strictly active midpoint violating the gate, and hence
+have radius \(>r_v\) for every decoder.
+Together with the exhibited upper menu and the physical endpoint
+common record this proves Theorem~\ref{thm:fiveexact}.
+
+\paragraph{Exact numerical data and independent replay.}
+The supplementary file \texttt{interior.json} contains each
+rational menu, all interval ends, and every pairwise lower witness.
+The rational lower heights \(m_i\) are stored explicitly; verification of
+\(G_{p_i}(m_i)\le0\) does not use a square-root solver.
+\texttt{verify-interior.py} checks them using exact rational
+arithmetic without a floating-point or nonlinear solver.
+The associated generator is not a proof input.
+The counts of verified inequalities at the two upper endpoints
+per subinterval, and of all lower pairwise witnesses, are
+\[
+  2(2+4+8+10+18)=84,\qquad
+  \binom{2}{2}+\binom{4}{2}+\binom{8}{2}
+     +\binom{10}{2}+\binom{18}{2}=233 .
+\]
+These are counts of endpoint locations and pairs, not counts of
+Lean declarations.  The original three-read example in
+Theorem~\ref{thm:three} and the excess-risk bracket at its noise
+remain separate results. Neither these five points nor the
+associated exact certificates prove an interval phase diagram,
+an order in \(v\) of the minimal read count, a globally sharp
+two-to-three threshold, a resource asymptotic, or an adaptive or
+statistical optimization statement. Classical approximating-tangent
+methods are prior art~\cite{hkb,diessel}; the claim here is the
+exact certification in the stated two-atom recovery model.
+
+\section{Scope, formalization and attribution}
+Version 1.0~\cite{vone} determined the exact information threshold between one and all bounded quartic readings and strict improvement by two preset readings below that threshold. Version 1.1 strengthened it with an explicit exact two-read window, including a region below the one-read threshold. At a distinct lower noise, Theorem~\ref{thm:three} proves the minimum attaining cardinality is three. Theorem~\ref{thm:gap} rules out even a sequence of pairs approaching the all-probe risk there; Theorem~\ref{thm:quantgap} resolves the size of the excess to an interval of width $2\cdot10^{-14}$. Compact minimization and continuity of a maximum on a compact set are classical. The quartic support family, bounded-error common-data argument and one-read curve are not claimed as new. General bounded-error optimal recovery and nonlinear information with deterministic errors are studied in~\cite{ettehad,krieg}. The argument here uses the particular moment relation, target and probe amplitude bound. It does not compute $R_2$ throughout $0<\eps<\eps_*$, determine the sharp left endpoint of the high-noise region on which two fixed readings always suffice, or establish a corresponding result for other degrees, supports, spectral measures or noise models. It is not an adaptive or statistical estimation result and does not establish a laboratory or lattice-band measurement.
+
+\paragraph{Formal verification.}
+The central Lean 4 theorem of version 1.0 remains
+\begin{center}
+\small\texttt{SACQTwoRead.FiniteNoise.Lower.exactPhaseDiagram}.
+\end{center}
+Version 1.1 added, in the namespace \texttt{SACQTwoRead.FiniteNoise.TwoNear},
+the theorems \texttt{exactPhysical}, \texttt{noiseIndexed}, \texttt{exactNewWindow}, and
+\texttt{endpointBrackets}. In particular \texttt{exactPhysical} proves
+(\ref{eq:exactwindow}) for two actual pointwise bounded polynomial probes,
+the all-probe menu and the optimum over all fixed two-probe menus.
+Theorem~\texttt{noiseIndexed} gives the unique inverse; \texttt{exactNewWindow}
+combines it with the preserved switch root and proves the strict lower-side
+window and the full upper-noise equality; \texttt{endpointBrackets}
+checks rational decimal brackets.
+
+The version 1.1 source bundle retained the same 34 mathematical modules of version
+1.0's dependency closure, five new mathematical modules and a new
+signature-and-axiom audit. The retained proofs use the actual five-coefficient
+admissible probe type and unrestricted scalar decoders. The exact
+source revisions, reproducible build and proof map accompany the note.
+The new interval-certification identities and final theorems were
+compiled under Lean 4.36.0 and pinned Mathlib; audited main statements
+depend only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The older decimal approximation of $\eps_c$ is explanatory, from separate
+rational arithmetic, rather than a replacement for the exact polynomial
+root definition. The statements use no numerical optimization.
+
+Version 1.2 adds four mathematical modules and one axiom-audit module to the 40 targets above. The point theorem \texttt{exact\_minimum\_three} in \texttt{FiniteMenuPhase.ThreePoint} combines equality for the all-probe menu and the specified three reads with strict inequality for every smaller individual menu. Its proof uses the actual polynomial-probe type, not arbitrary unrestricted affine responses. The source-only replay covers all 45 targets, including the retained 40. The new axiom audit covers 48 declarations including 20 theorems. See the accompanying proof map for their dependencies.
+
+Version 1.3 adds four mathematical modules and one audit to the
+version 1.2 sources~\cite{vthree}. In the namespace \texttt{FixedMenuGap},
+\texttt{optimum\_attained} and \texttt{uniform\_two\_read\_gap}
+give Theorem~\ref{thm:gap}; \texttt{transfer}, \texttt{menu\_modulus}
+and \texttt{noise\_modulus} give Theorem~\ref{thm:mod}. The cloud source
+replay covers 50 units. The new audit prints 37 declarations
+including 23 theorems; it found no axioms beyond the three listed above.
+
+Version 1.4 adds two mathematical modules and an audit. The main statement is \texttt{ExplicitTwoGap.optimal\_bracket} in \texttt{GapBracket.lean}; \texttt{physical\_two\_gap} covers every actual pair, and \texttt{upper\_physical\_fin} exhibits two actual probes. The kernel proof of the upper endpoint uses the previous \texttt{twoGateClosed} theorem and four exact rational endpoint inequalities, an alternative to the Bernstein verification above. The full 53-module source replay and 25 new named declaration audits (eight theorem declarations) use only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. No adaptive or stochastic claim is included.
+
+
+\paragraph{Version 1.5 verification.}
+The certificate data and exact rational replay for
+Theorem~\ref{thm:fiveexact} are included. Its operational statements
+are formalized in \texttt{AllFive.lean}, principally
+\texttt{QStrip.Universal.complete\_five}, with the individual
+\texttt{QCase2}, \texttt{QCase4}, \texttt{QCase8},
+\texttt{QCase10}, and \texttt{QCase18} exact-count results.
+The all-probe lower bound holds for arbitrary indexing types
+and arbitrary decoders (\texttt{lower\_any\_index}).
+A clean independent source-only replay of the new 33-unit proof
+closure on Lean 4.36.0 with pinned Mathlib compiled all 33 units
+and audited 153 named declarations, including 83 theorems.
+An additional separate cold-check module, \texttt{ColdAll.lean},
+compiled and audited three further theorems. A second independent
+scope-audit module, \texttt{ScopeAudit.lean}, compiled and audited two
+further theorems, including strict minimax excess for any shorter
+fixed menu (including the empty menu), but not a uniform gap.
+All audited axiom
+lists are subsets of \texttt{Classical.choice}, \texttt{Quot.sound},
+and \texttt{propext}. The five exact rational datasets replayed
+successfully and regenerated the corresponding Lean source bytes.
+This is the new finite five-point verification closure, not a
+fresh replay of the previous 53-unit version 1.4 closure.
+The general greedy or asymptotic claims are not part of
+Theorem~\ref{thm:fiveexact} or this formal verification.
+
+\paragraph{Contributions and AI disclosure.} Shi Pu provided the technical integration direction and serves as project maintainer and editor. Generative AI participated in constructing and refining the propositions, completing and integrating mathematical proofs, preparing the manuscript, building the Lean 4 formalization and conducting separate checks. Independent AI checking and kernel verification are not independent human peer review or journal acceptance.
+
+\paragraph{Rights.} This is version 1.5 of the same project technical note~\cite{vone,vtwo,vthree,vfour,vfive}, linked also to the distinct one-read baseline~\cite{prior}. Existing rights and per-file licenses of the reused sources are retained; this note does not confer an additional blanket reuse license. Lean and Mathlib are external dependencies under their own licenses. No third-party papers or binary distributions are included.
+
+\begin{thebibliography}{12}
+\raggedright
+\bibitem{vone}
+Shi Pu (project maintainer and editor), \emph{When one bounded quartic observation is as informative as all of them: an exact fixed-menu noise threshold}, project technical note, version 1.0, 31 December 2026.
+\href{https://doi.org/10.5281/zenodo.25824767}{doi:10.5281/zenodo.25824767}.
+\href{https://github.com/positer/theoretical-physics/tree/9326f3168ec15346ba182fb98f5bb78b75c7497f/results/quartic-fixed-menu-noise-threshold}{Fixed version 1.0 sources}.
+
+\bibitem{vtwo}
+Shi Pu (project maintainer and editor), same technical note, version 1.1 (archive revision 1.1.1). 
+\href{https://doi.org/10.5281/zenodo.25831318}{doi:10.5281/zenodo.25831318}. 
+\href{https://github.com/positer/theoretical-physics/tree/47ed76d5816dda6e0ec426eed0b7347d92984c61/results/quartic-fixed-menu-noise-threshold}{Fixed predecessor sources}.
+
+\bibitem{vthree}
+Shi Pu (project maintainer and editor), same technical note, version 1.2.
+\href{https://doi.org/10.5281/zenodo.25837827}{doi:10.5281/zenodo.25837827}.
+\href{https://github.com/positer/theoretical-physics/tree/ddfc0407d01e72070eb51f9aa3c010288c28dbc2/results/quartic-fixed-menu-noise-threshold}{Fixed version 1.2 sources}.
+
+\bibitem{vfour}
+Shi Pu (project maintainer and editor), same technical note, version 1.3.
+\href{https://doi.org/10.5281/zenodo.25857824}{doi:10.5281/zenodo.25857824}.
+\href{https://github.com/positer/theoretical-physics/tree/b0c565ac341971fa1dfdb0b934a7ba0affa3b8d8/results/quartic-fixed-menu-noise-threshold}{Fixed version 1.3 sources}.
+
+\bibitem{prior}
+Shi Pu (project maintainer and editor), \emph{One bounded quartic observation on a two-atom moment fibre: an exact minimax recovery curve}, project technical note, 29 December 2026.
+\href{https://doi.org/10.5281/zenodo.25751163}{doi:10.5281/zenodo.25751163}.
+\href{https://github.com/positer/theoretical-physics/tree/dbaeba35a31c2f69c1eecb28d8c1636d2a844389/results/quartic-two-atom-optimal-recovery}{Fixed source revision}, including the single-read proof and attribution.
+
+\bibitem{shadrin}
+A.~Shadrin, \emph{Twelve Proofs of the Markov Inequality}, author's manuscript,
+Sec.~1.4, Eq.~(1.2).
+\href{https://www.damtp.cam.ac.uk/user/na/people/Alexei/papers/markov.pdf}{Author's copy}.
+
+\bibitem{gusev}
+V.~A.~Gusev, Functionals of the derivatives of an algebraic polynomial and a theorem of V.~A.~Markov,
+\emph{Izv. Akad. Nauk SSSR Ser. Mat.} \textbf{25} (1961), 367--384.
+\href{https://www.mathnet.ru/eng/im3406}{Math-Net.Ru im3406}.
+
+\bibitem{ettehad}
+M.~Ettehad and S.~Foucart, Instances of computational optimal recovery: dealing with observation errors (2020).
+\href{https://arxiv.org/abs/2004.00192}{arXiv:2004.00192}.
+
+\bibitem{krieg}
+D.~Krieg, E.~Novak, L.~Plaskota, and M.~Ullrich,
+Noisy nonlinear information and entropy numbers (2025).
+\href{https://arxiv.org/abs/2510.23213}{arXiv:2510.23213}.
+
+\bibitem{vfive}
+Shi Pu (project maintainer and editor), same project technical
+note, version 1.4.
+\href{https://doi.org/10.5281/zenodo.25859856}{doi:10.5281/zenodo.25859856}.
+\href{https://github.com/positer/theoretical-physics/tree/834af4ba2495b920205eec3cec840145444d4a27/results/quartic-fixed-menu-noise-threshold}{Fixed version 1.4 sources}.
+
+\bibitem{hkb}
+K.-L.~Hsiung, S.-J.~Kim, and S.~Boyd,
+Tractable approximate robust geometric programming,
+\emph{Optimization and Engineering} \textbf{9} (2008), 95--118,
+Sec.~3.2.2.
+\href{https://doi.org/10.1007/s11081-007-9025-z}{doi:10.1007/s11081-007-9025-z}.
+
+\bibitem{diessel}
+E.~Diessel, An adaptive patch approximation algorithm for
+bicriteria convex mixed-integer problems,
+\emph{Optimization} \textbf{71} (2022), 4321--4366,
+Lemma~4.1 (online 15 June 2021).
+\href{https://doi.org/10.1080/02331934.2021.1939699}{doi:10.1080/02331934.2021.1939699}.
+\end{thebibliography}
+\noindent\small These sources give methodological context and the directly reused single-read baseline; no exhaustive novelty or priority claim is made.
+\end{document}
+

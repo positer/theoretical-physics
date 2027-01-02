@@ -1,0 +1,6 @@
+PASS v= 2501/10000 n= 2 closed endpoints and all interior pair obstructions
+PASS v= 159/625 n= 4 closed endpoints and all interior pair obstructions
+PASS v= 25447121/100000000 n= 8 closed endpoints and all interior pair obstructions
+PASS v= 254471211239/1000000000000 n= 10 closed endpoints and all interior pair obstructions
+PASS v= 25447121123985764803/100000000000000000000 n= 18 closed endpoints and all interior pair obstructions
+PASS 84 endpoint inequalities and 233 strict unordered-pair obstructions.

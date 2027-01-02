@@ -1,0 +1,33 @@
+Radius 502314debd207fc1d923faef1f07e61e59ba0c95 exact Git blob
+RealAdapter 8ea8e86aa7b24cc8c7657b84368500b93ba106ec exact Git blob
+Quartic 7700eaebeaf1f79eb4acae7d8a09b8bda5c83f62 exact Git blob
+Hardware 6858d67d580052a1d69e941c9007b382c00f26fe exact Git blob matches prior commit
+Sharp b27c251aeaa10bc18183f851cfdea1972d23bc3a exact Git blob matches prior commit
+ZSupport 344e9bca3159364c543fc080d6d9e416c23ca66a exact Git blob matches prior commit
+QuarticStrip 16e201a920b7d66e6e435b9aa96862686a827f79 exact Git blob
+MenuCount 21e31f2c1ad47cb1e954dd29da63cf99b5e360f1 exact Git blob
+PhysicalGate d1ec79ef3b24c5ef8b6b453dcdf5aaea7635752e exact Git blob
+Contact 2dd0af9f64878ba198f9db90d8176e07e51e80f9 exact Git blob
+TrueSupport 7eebf372f4522dd668d9981e3da0a760e6320c7d exact Git blob
+GateGeometry b3f48a771da0eb2b20bf3b3038eaed3b9274672d exact Git blob
+Double a2b646b2f41b0e88f61e1c46fa4f89c74a9aace9 exact Git blob matches prior commit
+ExactPair c4e2e5c63fccdb7050f96224101771d0d8f4c613 exact Git blob matches prior commit
+Adaptive 593f31fffd8e530115fee98ef058d3f34841563c exact Git blob matches prior commit
+TwoStage eb3567047fae510d6368086f65f6e9b0ec88e9f9 exact Git blob matches prior commit
+Cells d6bdb44f0b6b3398c99cd74cdaebac79a11dbb0f exact Git blob matches prior commit
+ZLocal c50e5e89b45bfa7bee1c351d7449a266702ae387 exact Git blob matches prior commit
+MenuActual a9e9068fe9ea6c695e2ad4de3153fd84343f498d exact Git blob matches prior commit
+FiniteNoiseChord 8d2d060cdd32bec3edbb99d619fdc43c5aef67ad exact Git blob matches prior commit
+GateDecision 7391795e4a59cff047dad097e8c781018afc741f exact Git blob
+FiniteCertificate 447f2fd645a726981a7c688513503f395fe5fd05 exact Git blob
+RationalVerifier 9ef27038fc2153f91411fea08cd34fb00825b5bd exact Git blob
+Case2 e66abec702429486454fac0b58d3e0b13e785c21 exact Git blob
+Case4 066a8cafd5d3e0123d11fb67001312df36df1ee2 exact Git blob
+Case8 666df5543e95e043ab26ffda1684aed1697115fe exact Git blob
+Case10 fdb47bd12efe41dfc03c22bb4cc3f80b8f643579 exact Git blob
+Case18 1096622be987c30458da99811b9f494f62aae64e exact Git blob
+ExactFive 0ba4ae59015fef19b326e5b56a4eba4ebc0fb7c3 exact Git blob
+VariableChain 75858f1a1ee3069fb66dbf74be87f8ba625bf219 exact Git blob
+Critical 9fc55f6a54b011853ba4212ab6ddc7f758d04134 exact Git blob
+note-v1.4.tex a13e745518efd91d8271e357cf6aa2e983d00691 exact prior commit blob
+NOTICE.md be8017ba4ec5311e7e3de446dbdfac23db78f473 exact prior commit blob

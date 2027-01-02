@@ -1,0 +1,5 @@
+# Bibliographic check, 1 January 2027 UTC
+
+The fixed v1.4 source commit 834af4ba2495b920205eec3cec840145444d4a27 was returned by the GitHub repository API. Its note source and notice were matched as Git blobs. DataCite returned HTTP 200 for DOI 10.5281/zenodo.25859856, identifying the same title, version 1.4, resource type Technical note, creator Pu, Shi, concept DOI 10.5281/zenodo.25824766, and retained existing rights (no additional reuse license). The record is not peer review. No public record was modified by the reviewer.
+
+The printed external references are appropriate for the restricted methodological comparison: Hsiung–Kim–Boyd, Optimization and Engineering 9 (2008), 95–118, §3.2.2 (doi:10.1007/s11081-007-9025-z; author’s copy https://web.stanford.edu/~boyd/papers/pdf/rgp.pdf) treats tangential piecewise-linear approximation of a different function; Diessel, Optimization 71 (2022), 4321–4366, Lemma 4.1 (doi:10.1080/02331934.2021.1939699) treats approximation of the logarithm by linear inequalities. Neither is represented as proving these five cardinalities. This was a citation check, not an exhaustive novelty search.

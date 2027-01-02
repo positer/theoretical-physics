@@ -1,0 +1,2 @@
+'RestoreScope.actual_risk_of_shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RestoreScope.any_detector_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'SACQTwoRead.readCenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.absBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.firstCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.adaptiveExactCells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SACQTwoRead.firstWindowError' depends on axioms: [propext, Classical.choice, Quot.sound]
