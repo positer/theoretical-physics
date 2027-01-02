@@ -4,6 +4,8 @@ Project technical note, v1.1 addendum (2 January 2027); previous v1.0 (1 January
 
 ## v1.1: exact positive-resonance scores
 
+Public archival DOI: [10.5281/zenodo.25892330](https://doi.org/10.5281/zenodo.25892330). The [fixed source](https://github.com/positer/theoretical-physics/tree/39fcc208d744ed383ad9c3ca287dc0d043cadecf/results/qutrit-reference-dimension-scores) is the archive-matched version. The concept DOI is [10.5281/zenodo.25865822](https://doi.org/10.5281/zenodo.25865822). The two public files were downloaded again and their SHA256 matched the archived files.
+
 At R=+2π/3, mix identity with the diagonal unitary branch at weight p. If τ=1/3−p≥0 and c=√(4/9+2τ+3τ²), the attained signed contrasts are e1=max(2/3,1/6+c/2,4/9+τ), e2=max(1/3+c/2,11/18+τ), e3=1−p. The hierarchy is strict for 0≤p<1/3; for 1/3≤p≤1 all equal 2/3. Exact support transitions are (2√6−3)/9 and (2√3−1)/9; both ties are included. The same actual 21-setting instrument, finite normalized ensembles and a common arbitrary contraction detector are used. This is a specific known-channel benchmark, not a claim about general Nielsen complexity, arbitrary angles, or laboratory performance.
 
 - [Cumulative manuscript (v1.0 plus v1.1 addendum)](manuscript/qutrit-reference-v1.1.pdf)
