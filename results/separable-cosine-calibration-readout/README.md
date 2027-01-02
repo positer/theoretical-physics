@@ -2,6 +2,8 @@
 
 Project technical note v1.0 — January 2, 2027.
 
+DOI: [10.5281/zenodo.25895748](https://doi.org/10.5281/zenodo.25895748). [Fixed verified source](https://github.com/positer/theoretical-physics/tree/44f52bbf531c0f5ecd4b72be6c7207027f4b7a24/results/separable-cosine-calibration-readout).
+
 Two ordered amplitude fractions p and q with 1/2 < q < p < 1 determine two separable two-harmonic profiles. Each possible calibration can have its own positive gain, baseline, phase origins and axis assignment. The error at every setting is adversarial and closed, bounded by a fraction of the *true continuous half-range* of the corresponding noiseless trace.
 
 - Full torus: the exact ambiguity threshold is (p−q)/(p+q).
