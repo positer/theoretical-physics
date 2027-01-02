@@ -4,6 +4,8 @@ Project technical note, v1.2 addendum (2 January 2027). The concept DOI is [10.5
 
 ## v1.2: all-angle coherent target and reference dimension
 
+Public archival DOI: [10.5281/zenodo.25897304](https://doi.org/10.5281/zenodo.25897304). [Fixed source](https://github.com/positer/theoretical-physics/tree/52757b91dfe9e44a892ef46e1b666511b51251c6/results/qutrit-reference-dimension-scores) is the archive-matched version. Both public files were re-downloaded and their SHA256 hashes matched the local fixed artifacts.
+
 For p=1 and arbitrary real R, write θ=2π/3−R and c=cos θ. The exact full-reference contrast is e3=(1+√(4−3[max(c,0)]²))/3. A two-dimensional reference attains that value iff c≥0 or c=−1. A single reference level has e1≤5/6, with equality iff c=0 or c=−1. The full-circle blind plateau is e1=2/3 iff c≥√(7/12); for c≥0, b=2√(4−3c²)/3 gives e1=max(2/3,1/6+b/2) and e2=e3=1/3+b/2. The true finite 21-setting instrument, normalized finite mixed preparations, common contraction detector, attained maxima and strict two-reference gaps are all included. This is not a general quantum-information theorem, laboratory test or unknown-angle estimation result. No new general mixed-target claim is included in v1.2.
 
 - [Cumulative ten-page PDF](manuscript/qutrit-reference-v1.2.pdf)
