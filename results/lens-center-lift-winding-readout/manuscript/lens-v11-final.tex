@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Tr}{Tr}
+\title{One-shot identification of five and ten Wilson-line backgrounds\\
+\large Addendum to \emph{Center lifts and winding readout on a lens space}}
+\author{Pu Shi\\ \small Project editor and technical integrator}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the local flat $SU(5)$ connections on the marked lens space
+$L(15,1)$ considered here, the gauge threshold does not label the
+connection. We study an explicitly specified stronger observation:
+coherently wind a neutral fundamental pair and discard both color
+registers. Among the five center lifts of either fixed adjoint
+background, perfect single-use identification is possible and the
+least maximum nonnegative winding is $12$. Among all ten admissible
+backgrounds the maximum equal-prior success is instead $4/5$, and
+attaining that maximum requires maximum winding at least $14$.
+Ancillas independent of the target and mixed path preparations do not
+lower these budgets. The results apply to the stated conditional
+observable, not to localized matter spectroscopy or an implemented
+M-theory experiment.
+\end{abstract}
+
+\section{Local data and the measurement model}
+Friedmann and Witten calculate a one-loop unification threshold from
+Ray--Singer torsion on an associative three-manifold~\cite{FW}.
+Specialize their local example (\S3, Eqs.~3.28--3.31) to $Q=L(15,1)$,
+fix the generator of $\pi_1(Q)$, and put $\zeta=\exp(2\pi i/15)$.
+The ten admissible labels are
+\[
+ W=\{w\in\Z/15:3\nmid w\},\qquad
+ U_w=\operatorname{diag}(\zeta^{2w} I_3,\zeta^{-3w} I_2).
+\]
+All have threshold $4\cdot15\sin^2(5\pi w/15)=45$.
+The adjoint holonomy acts on the two off-diagonal blocks with
+characters $5w$ and $-5w$. With the marking and the indicated ordered
+triplet and doublet its two fibers are $F_b=\{b+3j:0\le j<5\}$ for
+$b=1,2$. This is not a classification up to arbitrary
+changes of marking. Within one fiber the fundamental matrices differ
+by a central scalar that cancels in ordinary unitary conjugation.
+The previous note treats binary discrimination of labels $5,8$
+with different preparation and readout resources~\cite{prior}.
+Here there are either five or ten possible labels and one common
+multiclass measurement. We keep the following idealized coherent path
+access fixed; controlled access is not supplied by an unspecified
+black-box unitary~\cite{control}.
+
+The path register has labels $k=0,\ldots,m$, with normalized input
+$\psi=\sum_k |k\rangle\otimes\psi_k$ allowing arbitrary finite
+reference dimension. The input and final POVM are independent of $w$.
+The target and its conjugate are prepared independently of these
+registers, in the color singlet
+$\Omega_5=5^{-1/2}\sum_{c=1}^5|c,\bar c\rangle$.
+The controlled arm $k$ applies $U_w^k$ to the first color only;
+the conjugate is not transported. Both color registers are discarded,
+and the final POVM acts on path and untouched path reference. Set
+\[
+ t_w=2w,\qquad d_w=-3w\pmod {15},\quad
+ v_j=\sum_{k=0}^m\zeta^{jk}|k\rangle\otimes\psi_k,\quad
+ P(X)=\sum_{k=0}^m \|\psi_k\|^2 X^k .
+\]
+Tracing the orthogonal color-pair labels gives the path output
+\begin{equation}
+ \rho_w=\frac35|v_{t_w}\rangle\langle v_{t_w}|
+       +\frac25|v_{d_w}\rangle\langle v_{d_w}|,\qquad
+ \langle v_i,v_j\rangle=P(\zeta^{j-i}). \label{model}
+\end{equation}
+Each $v_j$ is normalized, $P(1)=1$, and $\deg P\le m$.
+For effects $M_w\ge0$, $\sum M_w=I$, the uniform-prior success is
+$\sum_w\Tr(M_w\rho_w)/|W'|$ where $W'$ is the chosen hypothesis set.
+The model includes finite mixtures of path inputs using the same POVM.
+Budgets are maximum numbers of nonnegative windings in a single
+coherent superposition. They do not count experimental repetitions,
+adaptive queries, or the number of distinct populated arms.
+
+\section{Five alternatives within either adjoint fiber}
+\begin{theorem}
+For either $F_b$ the least $m$ permitting perfect identification is
+$12$. A single pure input with five occupied arms attains it.
+\end{theorem}
+\begin{proof}
+For pure path-reference input, perfect identification means that
+all output supports for distinct hypotheses are orthogonal.
+Indeed $0\le M_w\le I$ and probability one imply
+$M_w v_{t_w}=v_{t_w}$ and $M_w v_{d_w}=v_{d_w}$; probability
+zero gives annihilation of the other hypotheses' support vectors.
+Conversely, mutually orthogonal supports have a common projective
+discriminator.
+
+Modulo 15, for $w=b+3j$ the two exponents are $2b+6j$ and
+$-3b+6j$. Their differences between distinct labels are
+$6r$ and $6r\pm5b$ for $r=1,\dots,4$ (modulo five in the
+index $r$). The multiples $6r$ run over all nonzero elements of
+$3\Z/15$. The three cosets obtained by adding $0,+5b,-5b$ are
+distinct because $b\ne0\bmod 3$. These differences therefore
+constitute exactly the twelve residues outside $\{0,5,10\}$.
+By Eq.~\eqref{model}, $P$ must vanish at twelve distinct roots of
+unity, so $\deg P\ge12$. This step does not assume a real
+wavefunction or orthogonality of the reference components.
+
+For attainment, put equal amplitudes on windings $0,3,6,9,12$, with
+no reference. Then
+\[
+ P(X)=(1+X^3+X^6+X^9+X^{12})/5 .
+\]
+Since $t_w-d_w=5w$, the two phase states are identical on these
+arms. The five resulting Fourier modes are mutually orthogonal,
+because the $t_w$ have different residues modulo five. A Fourier
+basis readout thus gives the label with certainty. For mixed
+preparations an average equal to one implies success one for each
+positive-weight pure component with the same detector; hence the
+lower bound remains valid.
+\end{proof}
+
+\section{Ten alternatives with the identical threshold}
+\begin{theorem}
+For all ten labels with uniform prior, the highest single-use
+success of any allowed preparation and POVM is exactly $4/5$.
+The least $m$ at which that value is attained is $14$.
+\end{theorem}
+\begin{proof}
+Triplet characters $t_w$ take ten distinct values, namely the
+nonmultiples of three. The five doublet characters $d_w$ are the
+multiples of three, each shared by a pair of candidate labels.
+Conditional on the triplet contribution the success is at most
+one. For a doublet pair $w,w'$ the path-reference state is the same
+$v_d$, so $\langle v_d,(M_w+M_{w'})v_d\rangle\le1$. Summing five
+such inequalities with the original ten equal priors bounds the
+doublet contribution's conditional success by $1/2$. Thus
+\[
+ p_{\rm succ}\le \frac35+\frac25\,\frac12=\frac45.
+\]
+This is an upper bound even without observing which component was
+drawn; no postselection is used.
+
+Equality forces conditional triplet success one for every label.
+The ten triplet states must therefore be mutually orthogonal.
+Let $T=\Z/15\setminus3\Z/15$, so $|T|=10$. Every nonzero residue
+$r$ occurs as the difference of distinct elements of $T$, as $T$
+and $T+r$ have more than fifteen elements counting multiplicities
+and must intersect. Thus $P(\zeta^r)=0$ for every $1\le r\le14$,
+requiring $\deg P\ge14$. The same argument applies to every
+positive-weight pure component of a mixed preparation attaining
+the universal upper bound (each component is separately bounded
+by $4/5$).
+
+Finally take $k=0,\ldots,14$ with amplitudes $1/\sqrt{15}$. The
+fifteen possible $v_j$ form the orthonormal Fourier basis. Measure
+that basis and report the unique $w$ for a triplet character and one
+fixed member of the appropriate pair for a doublet character. This
+single common measurement attains the upper bound.
+\end{proof}
+
+\section{Interpretation}
+The first obstruction is a limit on the available coherent paths; one
+can remove it by extending their winding span. The second obstruction
+is the erasure of information when both color registers are discarded:
+an unlimited single-use span cannot separate coincident doublet
+characters. Changing the color preparation, observing additional color information,
+introducing information correlated with the unknown background, or
+applying the protocol repeatedly would change the problem. In
+particular, conditions on the diagonal weights $P$ of a pure path
+input are not sufficient conditions for a general mixed input after
+its purification is discarded. We do not assume that the localized
+chiral matter of Ref.~\cite{FW} can be transported around the internal
+cycle. The exact finite calculations neither determine a global
+compactification nor test cosmological parameters.
+
+\paragraph{Contributions and scope.} Pu Shi provided the technical
+integration direction and edited the project. AI tools participated in
+constructing and refining the propositions, completing the derivations
+and preparing formalizations and separate checks. Independent automated
+checks do not constitute human peer review. The results here are
+finite decision problems conditional on Eq.~\eqref{model}; the
+geometric threshold is cited background, not a new derivation of
+analytic torsion.
+\begin{thebibliography}{9}
+\bibitem{FW} T. Friedmann and E. Witten, \emph{Unification Scale,
+Proton Decay, and Manifolds of $G_2$ Holonomy}, Adv.\ Theor.\ Math.\
+Phys.\ 7 (2003), 577--617, \href{https://arxiv.org/abs/hep-th/0211269}{hep-th/0211269}.
+\bibitem{prior} P. Shi (ed.), \emph{Center lifts and winding readout
+on a lens space}, project technical note, v1.0,
+\href{https://doi.org/10.5281/zenodo.25893441}{doi:10.5281/zenodo.25893441}.
+\bibitem{control} M. Ara\'ujo, A. Feix, F. Costa and \v C. Brukner,
+\emph{Quantum circuits cannot control unknown operations}, New
+J.\ Phys.\ 16 (2014), 093026,
+\href{https://arxiv.org/abs/1309.7976}{arXiv:1309.7976}.
+\end{thebibliography}
+\end{document}

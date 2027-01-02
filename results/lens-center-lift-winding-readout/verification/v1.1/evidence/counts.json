@@ -1,0 +1,29 @@
+{
+  "frozen_source_modules": 33,
+  "prior_identical_modules": 19,
+  "old_packet_all_members_identical": 30,
+  "named_declarations_by_kind": {
+    "FW": {
+      "def": 55,
+      "thm": 125,
+      "other": 2
+    },
+    "FWNext": {
+      "def": 27,
+      "thm": 59,
+      "other": 2
+    }
+  },
+  "all_imported_project_constants_including_generated": 504,
+  "all_imported_project_constants_by_kind": {
+    "thm": 365,
+    "def": 127,
+    "other": 12
+  },
+  "reviewer_constants_including_generated": 19,
+  "reviewer_constants_by_kind": {
+    "def": 3,
+    "thm": 16
+  },
+  "nonstandard_axioms": []
+}
