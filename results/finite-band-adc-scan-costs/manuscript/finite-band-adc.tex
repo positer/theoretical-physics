@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pp}[1]{(#1)_+}
+\title{Locating a translated band with a common quantizer offset:\\
+exact fixed and adaptive scan costs}
+\author{Pu Shi\\\small Project editor and technical integrator}
+\date{January 2, 2027 \quad Project technical note}
+\begin{document}
+\maketitle
+\begin{abstract}
+When the shape of a continuous band is known but its absolute energy is not, an ideal digitizer turns momentum selection into placement of a bounded cluster of comparison thresholds. We determine the optimal worst-case localization error for a finite number of scans of this specific kind. With $K$ scans, $n$ simultaneous momenta per scan, step $\Delta$, band width $W$, and arbitrary pre-quantization errors bounded by $d$, the fixed-design error is $d+\max\{\Delta/(Kn),\Delta/K-W\}/2$. For adaptive scans the exact error is $d+w_K/2$, where $w_1=\max\{\Delta/n,\Delta-W\}$ and $w_{j+1}=\max\{ w_j/(n+1),(w_j-W)/2\}$. These are information limits for a marked \emph{absolute} energy. They do not bound recovery of relative gaps, density-of-states features, or an unknown dispersion.
+\end{abstract}
+
+\section{Observation model}
+Let $f$ be a known real-valued function on a set of accessible labelled settings such that its image is the entire interval $[u,u+W]$, $W\ge0$. A continuous band on a compact connected Brillouin torus has this property. Its unknown translate is $f+\theta$, with no prior restriction on $\theta\in\R$. For $K,n\ge1$ integers, $\Delta>0$, and $d\ge0$, the data from batch $j$ are the integer vector
+\begin{equation}
+ z_{ji}=\left\lfloor
+ \frac{\theta+f(k_{ji})+o_j+e_{ji}}{\Delta}
+ \right\rfloor,\qquad i=1,\ldots,n,\quad |e_{ji}|\le d .
+ \label{eq:model}
+\end{equation}
+The offset $o_j$ is common to all settings of a batch, known to the estimator and freely selectable. The $n$ settings are queried simultaneously; repeated settings are permitted. They may be different across batches. A deterministic fixed design chooses all controls before seeing any codes. A deterministic adaptive design chooses the next entire batch using only previous codes. Unlimited computation, arbitrary real controls, no saturation, no errors in the relative band shape, and exact selection of attainable energies are assumed. There is no independence or zero-mean condition on the errors.
+
+The loss is the absolute error of a real estimate of $\theta$; estimating $f(k_s)+\theta$ at a specified marker with known $f(k_s)$ is identical. Risk is the supremum over $\theta$ and allowed errors. We minimize it over estimators and designs in the indicated class. A real interval, including a half-open interval, has optimal worst absolute error one half of its diameter. We always use suprema, so an endpoint need not itself be an admissible parameter value.
+
+\section{Fixed scans}
+\begin{lemma}[Noiseless thresholds]\label{lem:threshold}
+For a fixed finite design, let $G$ be the greatest cyclic spacing among its distinct residues $-o_j-f(k_{ji})\pmod{\Delta}$ on a circle of circumference $\Delta$ (a singleton has spacing $\Delta$). Its optimal noiseless error is $G/2$.
+\end{lemma}
+\begin{proof}
+Each coordinate jumps exactly at its periodic thresholds by one. The transcript vector is constant on consecutive half-open threshold cells. At least one coordinate increases at each boundary and none decreases, so separate cells cannot have the same vector. Their diameters are precisely the cyclic spacings. Report the cell midpoint; two parameters approaching the ends of any longest cell give the lower bound.
+\end{proof}
+
+\begin{theorem}[Fixed budget]\label{thm:fixed}
+In \eqref{eq:model} with $d=0$, the smallest worst error for the fixed designs is
+\begin{equation}
+ R_{\rm fix}^0(K,n)=\frac12\max\left\{\frac{\Delta}{Kn},\,\frac{\Delta}{K}-W\right\}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+There are at most $Kn$ threshold residues, so their largest spacing is at least $\Delta/(Kn)$. When $W<\Delta$, the residues for batch $j$ lie in the forward arc of length $W$ starting at $a_j=-o_j-u-W$. The greatest spacing of the $K$ starting points is at least $\Delta/K$; the part of this spacing farther than $W$ from its left endpoint remains unoccupied. This gives the second bound when it is positive and does not assume that the angle lists coincide.
+
+Write $\delta=\Delta/K$ and take the starts evenly spaced. For $n\ge2$ choose relative threshold positions $0,b,\ldots,(n-1)b$, where $b=\min\{W/(n-1),\delta/n\}$. They are realized by levels $u+W-i b$, $0\le i<n$. Each group has internal spacings $b$ when $b>0$ and leaves a remaining spacing $\delta-(n-1)b$. The maximum is the stated value before the factor $1/2$, even when $W=0$. With $n=1$ take one threshold at each start. Apply Lemma~\ref{lem:threshold}.
+\end{proof}
+
+\section{Adaptive scans}
+\begin{theorem}[Exact finite-horizon recurrence]\label{thm:adaptive}
+In the same noiseless model without a bounded prior the adaptive minimax error is $w_K/2$, with
+\begin{equation}
+ w_1=\max\{\Delta/n,\,\Delta-W\},\qquad
+ w_{j+1}=g_n(w_j),\qquad
+ g_n(w)=\max\{w/(n+1),\,(w-W)/2\}.
+ \label{eq:grec}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The first batch is fixed and its smallest possible greatest cell width is $w_1$, by Theorem~\ref{thm:fixed}. On a later transcript the present cell is a half-open interval $I$ of length $0<w\le\Delta$. We prove that the smallest possible greatest \emph{child} width is exactly $g_n(w)$, independent of the location of $I$.
+
+Each of the $n$ channels has at most one threshold in the strict interior of $I$, so one of the at most $n+1$ children has width at least $w/(n+1)$. For the other bound we may assume $W<\Delta$. In lifts to $\R$ all batch thresholds belong to periodic copies of a length-$W$ cluster. If just one copy contributes interior thresholds, their span is at most $W$; the two exterior pieces have combined length at least $w-W$. If more than one copy contributes, some interior gap between occupied copies has width at least $\Delta-W\ge(w-W)/2$. If no threshold is interior, all of $I$ remains. Endpoints do not affect its diameter.
+
+For the upper bound place the relative cuts $jw/(n+1)$ for $j=1,\ldots,n$ measured from the left of $I$ when their span is at most $W$. This includes the case $n=1$. If the span exceeds $W$, center $n$ equally spaced cuts with total span $W$ inside $I$. The two outside widths are $(w-W)/2$; the inner spacings $W/(n-1)$ are smaller than $w/(n+1)$. When $W=0$ the cuts coincide at the midpoint, as they should. Every cluster so constructed is realized by one offset and $n$ allowed levels, and extra periodic copies cannot spoil an upper bound. This proves the one-step equality. As $g_n$ is nondecreasing, following a greatest child yields the recursive lower bound for any history-dependent policy. Reapply the achieving construction on each actual cell to attain the upper bound through all $K$ stages.
+\end{proof}
+
+\section{Deterministic pre-quantization error}
+\begin{theorem}[An exact additive precision floor]\label{thm:noise}
+For the fixed and adaptive classes in Theorems~\ref{thm:fixed}--\ref{thm:adaptive}, the respective minimax errors at bound $d$ are their noiseless values plus $d$. The same values hold when the only uncertainty is one common unknown additive bias in $[-d,d]$ for the entire experiment.
+\end{theorem}
+\begin{proof}
+First fix any policy defined on all histories. Conditional on a completed transcript, its controls are fixed. Put
+\[
+ A=\max_{ji}\{\Delta z_{ji}-o_j-f(k_{ji})\},\quad
+ B=\min_{ji}\{\Delta(z_{ji}+1)-o_j-f(k_{ji})\}.
+\]
+The noiseless fiber is $[A,B)$ when $A<B$ and empty otherwise. Under arbitrary component errors the fiber is $[A-d,B+d)$ when nonempty: each single-coordinate noiseless interval is independently expanded by $d$ at both ends. If $A<B$ the same full expansion can be realized with just a common bias, by choosing $\theta+\mathrm{bias}\in[A,B)$. When $A\ge B$, if a componentwise-noisy history is possible its diameter is at most $2d$. Consequently the supremal diameter over noisy histories for this policy is exactly $2d$ plus the supremal diameter over noiseless histories, both for componentwise and common-bias models. A noiseless policy need only be extended arbitrarily on histories with an empty noiseless fiber. Taking midpoints and minimizing over policies concludes the proof.
+\end{proof}
+
+\section{Application and limits}
+An ordered eigenvalue of a finite Hermitian Bloch Hamiltonian for a periodic hard-vacancy system gives one possible continuous dispersion for the argument; related supercell Green-function constructions are discussed in \cite{DQ}. This application requires the specified band to be known on the full setting domain; it does not assert that every in-gap impurity branch remains isolated or present at all momenta. Translating the restricted Hamiltonian by $\theta I$ leaves its eigenspaces and the within-band energy differences unchanged. Estimation of a specified absolute saddle energy is therefore an application of the theorem, whereas an assertion that an unknown band shape, an energy \emph{difference}, or a topological index is unobservable would not follow. If some earlier spectral certificate supplies only an upper bound $\overline W$ on $W$, inserting $\overline W$ in a decreasing lower bound on required $K$ yields a necessary condition, not a sufficient hardware design. Real experiments may have restricted momenta, drift, uncertainty in relative control or dispersion, and finite dynamic range.
+
+The component ideas are established. Parallel flash comparisons and subranging conversion predate this analysis \cite{Sutarja}; deterministic ramp dither has long been used in conversion analysis \cite{HA}. Scalar quantization with periodic thresholds and random threshold spacings has also been studied under mean-square and entropy criteria \cite{Goyal}. Consistent reconstruction from quantized measurements is likewise classical; for instance \cite{Jacques} treats random high-dimensional projections, and adaptive binary thresholds can achieve exponential error decay in a different sparse recovery model \cite{Baraniuk}. The calculation here concerns the specified deterministic width-limited cluster and its budget of common offsets; it is not a new general principle of digitization, an assertion of exhaustive novelty, or a hardware demonstration.
+
+\section{Formal verification and claim coverage}
+The companion Lean 4.36.0 sources use Mathlib commit\\
+\texttt{fc4f59e577feb1a495}\allowbreak\texttt{6671bc04ac18aaaf8cd842} and the accompanying locked dependency manifest. The actual recursive policy, unwrapped integer-floor observation, and decoder quantifiers are modeled, not supplied as numerical assumptions. The main fixed and adaptive minimax statements are checked in \texttt{BandADC.angle\_fixed\_optimal} and \texttt{BandADC.angle\_adaptive\_optimal}, including existence at the stated error and impossibility below it, for both bounded component errors and one common bias. The theorem \texttt{BandADC.normalize\_run} verifies removal of an arbitrary known band minimum by translating the offset at every stage. A complete source rebuild of the twelve mathematical modules and the audit passed; all 91 explicitly named source declarations (60 theorems) were audited, with dependencies contained in the three standard Lean axioms: propositional extensionality, classical choice and quotient soundness. The fixed-design cyclic-gap description in Lemma~\ref{lem:threshold} and the explicit transcript interval explanation in the proof of Theorem~\ref{thm:noise} are paper arguments; Lean proves the full main minimax results directly using the threshold-free interval, pairwise ambiguity and actual policy theorems. It does not separately state the arbitrary prescribed circular-gap identity or exact endpoint formula as standalone theorems. No microscopic band calculation, experimental hardware, or originality claim is certified by the formalization.
+
+\paragraph{Contributions.} Pu Shi provided the research direction, technical integration and editorial oversight. AI tools participated in refining the propositions, assembling their mathematical derivations, and preparing formalization and independent checks. Any report of completed formal verification must be tied to its exact source and claim coverage; numerical examples are not substitutes for proofs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Sutarja} S. Sutarja, \emph{High-Resolution Pipelined Analog-to-Digital Conversion}, UCB/ERL M88/27 (1988), Sections 2.3--2.4. \url{https://www2.eecs.berkeley.edu/Pubs/TechRpts/1988/Archive/ERL-88-27.pdf}
+\bibitem{HA} J. Holub and O. Aumala, \emph{Data Processing and Dither Enhancement of ADC Parameters -- Trends, Applications, Limits}, IMEKO TC4 (2002). \url{https://www.imeko.org/publications/tc4-2002/IMEKO-TC4-2002-009.pdf}
+\bibitem{Jacques} L. Jacques, \emph{Error Decay of (almost) Consistent Signal Estimations from Quantized Gaussian Random Projections}, \href{https://arxiv.org/abs/1406.0022v3}{arXiv:1406.0022v3}.
+\bibitem{Goyal} V. K. Goyal, \emph{Scalar Quantization with Random Thresholds}, IEEE Signal Processing Letters 18 (2011), 525--528. \href{https://doi.org/10.1109/LSP.2011.2161867}{doi:10.1109/LSP.2011.2161867}.
+\bibitem{Baraniuk} R. Baraniuk, S. Foucart, D. Needell, Y. Plan and M. Wootters, \emph{Exponential decay of reconstruction error from binary measurements of sparse signals}, \href{https://arxiv.org/abs/1407.8246v1}{arXiv:1407.8246v1}.
+\bibitem{DQ} P. Ding and R. Queiroz, \emph{Vacancy-driven topological transition of a Chern insulator}, \href{https://arxiv.org/abs/2610.30241v1}{arXiv:2610.30241v1}, supplemental sections II and IV.
+\end{thebibliography}
+\end{document}

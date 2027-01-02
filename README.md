@@ -41,6 +41,8 @@ Ninth project technical note: [five-frame recovery under quadratic receiver drif
 
 Tenth project technical note: [three exact reference-dimension scores for a finite qutrit channel](results/qutrit-reference-dimension-scores/README.md). For this fixed finite R=0 channel, exact scores 7/9, 17/18 and 1 for reference dimensions 1, 2 and 3, with a 21-setting averaged matrix realization; 15 fresh independently replayed Lean units. Not a claim of general hierarchy novelty or physical hardware performance. DOI [10.5281/zenodo.25865823](https://doi.org/10.5281/zenodo.25865823).
 
+Eleventh project technical note: [locating a translated band with a common quantizer offset](results/finite-band-adc-scan-costs/README.md). Exact finite fixed and between-batch adaptive minimax errors and the additive deterministic error floor, in the known-shape absolute-shift model. 13 independently replayed Lean units; not a laboratory or relative-gap claim. Archival DOI pending.
+
 ## 中文说明
 
 本仓库仅发布经过完整独立审查与 Lean 4 核验的理论物理手稿及对应形式化代码。按独立成果分区存放，每项成果的论文、Lean4 项目和核验记录集中于同一分区；尚未完成核验的材料不公开。

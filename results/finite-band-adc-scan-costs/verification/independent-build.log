@@ -1,0 +1,126 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+BEGIN Quantizer
+Quantizer.lean:173:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Quantizer.lean:173:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PASS Quantizer
+BEGIN CutGeometry
+PASS CutGeometry
+BEGIN Lower
+PASS Lower
+BEGIN CommonBias
+PASS CommonBias
+BEGIN Upper
+PASS Upper
+BEGIN Grid
+PASS Grid
+BEGIN AdaptiveLower
+PASS AdaptiveLower
+BEGIN Fixed
+PASS Fixed
+BEGIN AdaptiveUpper
+PASS AdaptiveUpper
+BEGIN FiniteADC
+PASS FiniteADC
+BEGIN Angles
+PASS Angles
+BEGIN AngleResults
+PASS AngleResults
+BEGIN Audit
+'BandADC.Policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.Admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.Codes' does not depend on any axioms
+'BandADC.Errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.Bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.zeroErr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.run_zero_get' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.run_succ_get' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.raw_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.bias_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.PairBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.CleanBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.noise_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.Recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.decoder_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.zero_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.noise_recover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.Cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.value_ne_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.nextCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.nextCut_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.unique_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.empty_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.constant_on_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.Free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.next_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.cut_period_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.erode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.periodic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.restricted_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.restricted_band_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.BiasRecover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.recover_to_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.bias_recover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.bias_noise_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.chooseMesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.progression_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.fixedOffset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.fixedLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.level_adm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.grid_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.grid_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.firstWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.stepWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.first_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.step_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.widths_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.Flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.row_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.first_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.local_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.extend_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.feedback_local_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.feedback_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.flat_le_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.IsFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.static_adm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.static_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.fixedWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.fixed_bound_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.fixed_bound_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.lift_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.LocalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.local_row_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.posterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.step_equal_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.feedback_local_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.first_row_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.feedback_bound_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.minimax_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.fixed_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.adaptive_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.AnglePolicy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.anglesToLevels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.fixedAngles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.fixedAngles_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.projected_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.policy_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.fixed_lift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.adaptive_lift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.shiftOffsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.normalize_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.angle_fixed_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandADC.angle_adaptive_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Audit
+ALL MODULES COMPILED
