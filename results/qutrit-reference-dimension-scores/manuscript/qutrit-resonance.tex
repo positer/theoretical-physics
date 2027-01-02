@@ -1,0 +1,104 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\hs}{\mathrm{HS}}
+\newtheorem{theorem}{Theorem}
+\title{Reference dimension at a finite phase resonance of a qutrit Fourier instrument}
+\author{Pu Shi (project maintainer and editor)}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed, setting-discarded qutrit instrument and a mixture of the identity and a resonant diagonal rotation, we compute the greatest single-use binary-outcome contrast with a reference of dimension one, two or three. The unassisted optimum can require a two-site superposition rather than either a basis input or a uniform three-site input. All three reference dimensions give strictly different optima below a mixing threshold and exactly the same optimum above it. This is a finite, known-channel benchmark, not a statement about universal gate complexity or time-direction inference.
+\end{abstract}
+
+\section{Experiment and result}
+Let $\omega=e^{2\pi i/3}$, $d=(1,\omega,\omega^2)^t$, $D=\operatorname{diag}(d)$,
+$H=\operatorname{diag}(-1,0,1)$ and $E_{ij}=|i\rangle\langle j|$, for $i,j=0,1,2$.
+Compare the fixed channel
+\[
+ \Phi(\rho)=\tfrac13D\rho D^*+\tfrac13\sum_{i\ne j} E_{ij}\rho E_{ij}^*
+\]
+with $\mathcal T_p=(1-p)\Id+p\Ad(D)$, $0\le p\le1$. This is the positive resonance $R=2\pi/3$ of $\Ad(e^{iRH})$: $e^{iRH}=\omega^2 D$. The experiment does not condition on a setting. For example, take $F_{ij}=\omega^{ij}/\sqrt3$, $U_{ij}=\omega^{i-i^2}F_{ij}$, marks $m=(0,1,4)$, and $S_k=\operatorname{diag}(e^{2\pi ikm_j/21})$. Averaging the channels of $S_kUS_k^*$ over $k=0,\ldots,20$ leaves a single diagonal Kraus operator $D/\sqrt3$ and six singleton off-diagonal operators, each equivalent up to a phase to $E_{ij}/\sqrt3$. Indeed the six nonzero ordered mark differences are distinct modulo 21; the zero differences coincide. An untouched maximally mixed two-level spectator followed by its partial trace does not change this channel~\cite{base}.
+
+For reference dimension at most $r$, write $e_r$ for the largest probability of one detector event under $\mathcal T_p$ minus its probability under $\Phi$. The operational class consists of finite normalized pure-state ensembles with nonnegative weights summing to one and one common detector, represented by a finite adjoint-contractive map $B$ (the event is $B^*B$). Ordinary finite-dimensional spectral decomposition and positive square roots identify this class with arbitrary density operators and effects $0\le M\le I$; the corresponding optimum is the maximum output trace distance (half the trace norm of the difference). Classical randomization with a fixed common detector cannot increase the maximum. The channel, the sign of the resonance and the mixing weight are known.
+\begin{theorem}
+For $p\ge1/3$ all three scores are $2/3$. For $0\le p\le1/3$, set $\tau=1/3-p$, $q=1-p=2/3+\tau$ and $c=\sqrt{4/9+2\tau+3\tau^2}$. Then
+\begin{align*}
+ e_1&=\max\{2/3,\,1/6+c/2,\,4/9+\tau\},\\
+ e_2&=\max\{1/3+c/2,\,q-1/18\},\\
+ e_3&=q.
+\end{align*}
+For $p<1/3$ the strict hierarchy $e_1<e_2<e_3\le1$ holds. In order of increasing $\tau$, the maximizing supports for the first formula can be chosen of size one, two and three; the transition points are $(2\sqrt6-3)/9$ and $(2\sqrt3-1)/9$. The second formula switches at the latter point. At ties either adjacent witness suffices.
+\end{theorem}
+
+\section{Reduction to physical input and detector pairs}
+Write $E_{ij}$ and $D$ also for their extensions by the identity on the reference. Pure inputs suffice by convexity. For $p\le1/3$ the difference for a pure input $\psi$ is
+\[
+ q|\psi\rangle\langle\psi|-\tau|D\psi\rangle\langle D\psi|
+ -\tfrac13\sum_{i\ne j}|E_{ij}\psi\rangle\langle E_{ij}\psi|.
+\]
+It has at most one positive eigenvalue since it is nonpositive on $\psi^\perp$. Thus optimizing the event for this input amounts to choosing one normalized test vector $\varphi$ (or a zero effect if the difference vanishes). With $X=\Tr_{\rm ref}|\psi\rangle\langle\varphi|$, define $z=\overline{\operatorname{diag}X}$ and, for $\one=(1,1,1)^t$,
+\[
+ C=I/3+q\one\one^*-\tau dd^*.
+\]
+The resulting score is $F(X)=z^*Cz-\|X\|_\hs^2/3$. This follows from $\langle\varphi|A\psi\rangle=\Tr(AX)$ and $\Tr(E_{ij}X)=X_{ji}$. If $B,B'$ are the two coefficient matrices of the normalized vectors, $X=BB'^*$, so $\operatorname{rank}X\le r$ and $\|X\|_1\le\|B\|_\hs\|B'\|_\hs=1$ (here $\|\cdot\|_1$ for matrices is nuclear norm). Conversely any nuclear-norm-one matrix of rank at most $r$, with singular value decomposition $U\Sigma V^*$, is realized by $U\sqrt\Sigma,V\sqrt\Sigma$. For the positive optimum it suffices to maximize on this boundary: $F(tX)=t^2 F(X)$ for real $t$, and a positive score is attainable. These observations do not relax to an unphysical unconstrained ancilla.
+
+\section{The one-dimensional reference}
+For input amplitudes of squared moduli $\pi_i$, the matrix of the output difference plus $I/3$, up to diagonal unitary conjugation, is $A=\operatorname{diag}(\sqrt\pi) C\operatorname{diag}(\sqrt\pi)$. Indeed its diagonal is $\pi_i$, and each off-diagonal is $\sqrt{\pi_i\pi_j}(q-\tau d_i\overline d_j)$. The three off-diagonal moduli in $C$ equal $c$. Set $u=\sum_{i<j}\pi_i\pi_j$, $v=\pi_0\pi_1\pi_2$ and $h=\det C$. Expansion of the characteristic determinant gives
+\[
+ \det(LI-A)=L^3-L^2+L(1-c^2)u-hv.
+\]
+It is exactly a convex combination of the three polynomials obtained by taking $\pi$ uniform on one, two and three sites respectively. The coefficients are $1-4u+9v,\ 4(u-9v),\ 27v$: they sum to one and recover $u,v$ by linear interpolation. For nonnegativity, order the three probabilities $x\ge y\ge z$. The first coefficient equals $(x-y)^2(x+y-z)+z(x-z)(y-z)$, and $u-9v=x(y-z)^2+y(z-x)^2+z(x-y)^2$.
+
+Beyond the largest eigenvalue of all three test matrices all three characteristic polynomials are positive. Their convex combination therefore cannot vanish there; no other population improves the maximum. The three test eigenvalues (one largest value per matrix) are $1$, $(1+c)/2$ and $1/9+q$: use the two-dimensional equal-diagonal block for the pair and the orthogonality of $\one,d$ for the triple. Subtracting $1/3$ proves the first formula. Equating the first two entries or the last two, and squaring the positive radicals, gives the stated two switches.
+
+\section{Two-dimensional and full references}
+Every complex vector $z$ of vector $\ell^1$ norm one is the conjugated diagonal of a normalized rank-one matrix $X$. Take the two factors with component magnitudes $\sqrt{|z_i|}$ and relative phases producing $\bar z_i$. Conversely the diagonal has vector $\ell^1$ norm bounded by $\|X\|_1$ (trace duality with a diagonal unitary). On the normalized rank-one boundary $\|X\|_\hs=1$, so $\max_{\|z\|_{\ell^1}\le1}z^*Cz=e_1+1/3$; the boundary maximum is positive and quadratic scaling handles the interior.
+
+For a normalized rank-at-most-two matrix, Cauchy--Schwarz applied to its singular values gives $\|X\|_\hs^2\ge1/2$. When $c\ge1$ this yields $F(X)\le e_1+1/6$, which is the desired second formula since the pair then does at least as well as the basis for $e_1$. When $c\le1$ use instead
+\[
+ z^*Cz\le c\|z\|_{\ell^1}^2+(1-c)\|z\|_2^2
+ \le c+(1-c)\|X\|_\hs^2.
+\]
+Here $c\ge2/3$, so $F(X)\le c+(2/3-c)/2=1/3+c/2$.
+
+Both candidate scores are realizable. Choose a diagonal $X$ on two sites with entries of magnitude $1/2$, and align their relative phase with the corresponding off-diagonal coefficient of $C$. This gives $1/3+c/2$. Alternatively take $X=(I-\one\one^*/3)/2$, of nuclear norm one, rank two and diagonal $(1/3,1/3,1/3)$. Its score is $q-1/18$. These witnesses also verify which branch is greater when $c\le1$.
+
+For any reference the positive term in the channel difference gives upper bound $q$. With three labels it is reached by $X=I/3$, the equally entangled input tested against itself. For $\tau>0$, equality requires $\varphi$ parallel to $\psi$ and overlap zero with every $E_{ij}\psi$ and $D\psi$. The system marginal must be diagonal and satisfy $\Tr D\rho=0$, hence equal $I/3$, impossible at rank two. Compactness gives strict inequality at rank two. To compare one and two labels, the equal two-site Schmidt-correlated input tested against itself already scores $2/3+3\tau/4$. This strictly exceeds all one-label candidates for $0<\tau\le1/3$ since $c<1+3\tau/2$ and $4/9+\tau<2/3+3\tau/4$. Finally for $p\ge1/3$, with $q=1-p$, the two positive contributions to the difference have total weight $q+p-1/3=2/3$; an input basis vector tested against itself attains it for every reference dimension.
+
+\begingroup\raggedright
+\paragraph{Formal verification.} The accompanying fixed Lean 4.36.0 source
+(Mathlib commit \texttt{fc4f59e577feb1a49566\allowbreak 71bc04ac18aaaf8cd842}) defines
+the physical setting-discarded channel, the diagonal rotation, the signed
+common-detector ensemble score and its greatest attained values.
+The theorems \texttt{NTag.Qutrit.\allowbreak Res.below}, \texttt{above},
+\texttt{displays} and \texttt{regimes} verify the three optima, strict
+hierarchy and switching boundaries, including ties. In the isolated
+replay, 32 compilation units (14 unchanged mathematical units, 16
+new mathematical units, two audits) passed with exit code zero and
+only the three standard Lean axioms on the audited declarations.
+The older source is retained byte-for-byte; its existing lint
+diagnostics do not affect kernel acceptance. This verification
+uses direct finite normalized input and contraction-filter inequalities;
+the standard density/effect and trace-distance equivalences mentioned
+above, and the alternative paper proof using the nuclear norm, are not
+asserted to be separately formalized generic APIs. Neither an
+off-resonance asymptotic nor an experimental calibration is claimed.
+
+\par\endgroup
+\paragraph{Scope and provenance.} Writing $S|j\rangle=|j+1\bmod3\rangle$, the same instrument has the Weyl decomposition $\Phi=\Ad(D)/3+\sum_{a=1,2}\sum_{b=0}^2\Ad(S^aD^b)/9$: summing over $b$ erases every off-diagonal input for each shift. The complete-reference score is therefore the classical total variation of the two Weyl weight vectors and is not a new full-reference result. General Weyl-channel results already determine the unrestricted entangled benchmark~\cite{sacchi}; ancillary-dimension hierarchies occur in earlier work~\cite{pw}. This calculation concerns the dimension-constrained scores for this particular pair, not a classification of all optimal preparations or a general solution for other phases. The $p=0$ endpoint is the earlier finite benchmark~\cite{base}. The author of record is the project maintainer/editor directing technical integration; AI participated in proposition design, proof development, integration, formalization and independent computational checks. A repository record or kernel check is not external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{base} P. Shi (ed.), \emph{Qutrit reference-dimension scores}, project technical note, \href{https://doi.org/10.5281/zenodo.25865823}{doi:10.5281/zenodo.25865823}.
+\bibitem{sacchi} M. F. Sacchi, \emph{Optimal discrimination of quantum operations}, Phys. Rev. A \textbf{71}, 062340 (2005), \href{https://arxiv.org/abs/quant-ph/0505183}{quant-ph/0505183}.
+\bibitem{pw} D. Puzzuoli and J. Watrous, \emph{Ancilla dimension in quantum channel discrimination}, Ann. Henri Poincar\'e, \href{https://doi.org/10.1007/s00023-016-0537-y}{doi:10.1007/s00023-016-0537-y}, \href{https://arxiv.org/abs/1604.08197}{arXiv:1604.08197}.
+\end{thebibliography}
+\end{document}

@@ -1,6 +1,19 @@
 # Three exact reference-dimension scores for a finite qutrit channel
 
-Project technical note, v1.0 (1 January 2027). Public archival DOI: [10.5281/zenodo.25865823](https://doi.org/10.5281/zenodo.25865823). The archived source is the fixed commit 4c15579f0ffcd71ef41dffc48e4abd8300cfe7f9.
+Project technical note, v1.1 addendum (2 January 2027); previous v1.0 (1 January 2027). Prior public archival DOI: [10.5281/zenodo.25865823](https://doi.org/10.5281/zenodo.25865823). The v1.0 archived source is the fixed commit 4c15579f0ffcd71ef41dffc48e4abd8300cfe7f9.
+
+## v1.1: exact positive-resonance scores
+
+At R=+2π/3, mix identity with the diagonal unitary branch at weight p. If τ=1/3−p≥0 and c=√(4/9+2τ+3τ²), the attained signed contrasts are e1=max(2/3,1/6+c/2,4/9+τ), e2=max(1/3+c/2,11/18+τ), e3=1−p. The hierarchy is strict for 0≤p<1/3; for 1/3≤p≤1 all equal 2/3. Exact support transitions are (2√6−3)/9 and (2√3−1)/9; both ties are included. The same actual 21-setting instrument, finite normalized ensembles and a common arbitrary contraction detector are used. This is a specific known-channel benchmark, not a claim about general Nielsen complexity, arbitrary angles, or laboratory performance.
+
+- [Cumulative manuscript (v1.0 plus v1.1 addendum)](manuscript/qutrit-reference-v1.1.pdf)
+- [Resonance addendum PDF](manuscript/qutrit-resonance.pdf) and [TeX](manuscript/qutrit-resonance.tex)
+- [Resonance source map and replay](lean/RESONANCE.md)
+- [Independent scope and audit](verification/SCOPE-resonance.md), [fresh log](verification/independent-resonance-fresh.log) and [declaration audit](verification/independent-resonance-audit.txt)
+
+The cumulative Lean closure independently compiled 32/32, 224 declarations / 140 public theorems, 76 new declarations / 51 new theorems. No new warnings or axioms; old source byte-for-byte retained. The new corpus does not claim historical priority or external peer review.
+
+## v1.0: identity target (retained)
 
 For the fixed seven-Kraus channel versus identity, the greatest signed one-outcome Born-probability contrasts for reference dimensions 1, 2, 3 are respectively 7/9, 17/18, 1. The result covers finite ensembles of normalized coefficient matrices and a common arbitrary finite contraction detector. The same scores hold for the constructed 21-setting averaged qutrit Fourier device with a maximally mixed spectator qubit bath and with the setting label discarded.
 

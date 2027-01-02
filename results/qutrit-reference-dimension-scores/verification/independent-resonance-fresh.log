@@ -1,0 +1,427 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842; all NTag objects compiled from source into new empty directory.
+PASS NTag.Flag
+NTag/Qutrit.lean:30:55: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [tr0, pos, neg, Fin.sum_univ_three, diagPhase, omega, Complex.normSq_apply, Complex.mul_re,
+    Complex.mul_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+NTag/Qutrit.lean:39:2: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+NTag/Qutrit.lean:39:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+NTag/Qutrit.lean:48:27: warning: This simp argument is unused:
+  Finset.sum_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [frob, xmat_entry, Sq, Finset.mul_sum, Fin.sum_univ_three]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+NTag/Qutrit.lean:48:42: warning: This simp argument is unused:
+  Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [frob, xmat_entry, Sq, Finset.sum_mul, Fin.sum_univ_three]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PASS NTag.Qutrit
+NTag/QutritDefect.lean:23:40: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.normSq_apply, Complex.mul_re, Complex.mul_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PASS NTag.QutritDefect
+NTag/QutritWitness.lean:15:2: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+NTag/QutritWitness.lean:15:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+NTag/QutritWitness.lean:20:2: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+NTag/QutritWitness.lean:20:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+NTag/QutritWitness.lean:42:60: warning: Unused tactic linter: `nlinarith` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+NTag/QutritWitness.lean:42:60: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+PASS NTag.QutritWitness
+PASS NTag.QutritPhysical
+NTag/QutritRank.lean:28:39: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Sq, perp, Complex.normSq_sub, Complex.mul_conj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+NTag/QutritRank.lean:30:22: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Sq, perp, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+NTag/QutritRank.lean:34:15: warning: This simp argument is unused:
+  Finset.sum_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+NTag/QutritRank.lean:29:6: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+NTag/QutritRank.lean:34:2: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+NTag/QutritRank.lean:34:31: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+NTag/QutritRank.lean:29:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+NTag/QutritRank.lean:34:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+NTag/QutritRank.lean:34:31: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+PASS NTag.QutritRank
+NTag/QutritGate.lean:7:31: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [tr0, xmat_entry, frob, Sq, Complex.mul_conj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PASS NTag.QutritGate
+PASS NTag.QutritReadout
+NTag/QutritPhase.lean:23:41: warning: This simp argument is unused:
+  norm_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Sq, Complex.normSq_eq_norm_sq, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PASS NTag.QutritPhase
+NTag/QutritEffect.lean:26:17: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ov, en, Sq, Complex.mul_conj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+NTag/QutritEffect.lean:49:101: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [physicalScore, amp_scaled, Sq, div_eq_mul_inv, mul_sub, mul_add, mul_ite, Finset.mul_sum, ← mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+NTag/QutritEffect.lean:50:33: warning: Variable name `hV` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hV
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PASS NTag.QutritEffect
+PASS NTag.QutritPOVM
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+PASS NTag.QutritRoot
+NTag/QutritHardware.lean:30:40: warning: Unused tactic linter: `nlinarith` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+NTag/QutritHardware.lean:30:40: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+NTag/QutritHardware.lean:33:22: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [born, fourierS, show Complex.normSq (fourierU y x) = 1 / 3 from fourier_flat x y]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+NTag/QutritHardware.lean:34:2: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+NTag/QutritHardware.lean:34:6: warning: Unused tactic linter: `norm_num` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+NTag/QutritHardware.lean:34:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+NTag/QutritHardware.lean:37:23: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cross, fourierS, fourierU, fourier_phase_diag, star_mul']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+NTag/QutritHardware.lean:37:68: warning: This simp argument is unused:
+  star_mul'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cross, fourierS, Fintype.sum_bool, fourierU, fourier_phase_diag]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PASS NTag.QutritHardware
+PASS NTag.QutritRawGate
+PASS NTag.NResAlg
+PASS NTag.NResSwitch
+PASS NTag.NResPoly
+PASS NTag.NResSpectrum
+PASS NTag.NResPhysical
+PASS NTag.NResFilter
+PASS NTag.NResQuad
+PASS NTag.NResTwo
+PASS NTag.NResPairCore
+PASS NTag.NResAttain
+PASS NTag.NResLift
+PASS NTag.NResGate
+PASS NTag.NResRange
+PASS NTag.NResRotation
+PASS NTag.NResEnd
+PASS NTag.NResBranches
+'NTag.Qutrit.I3' does not depend on any axioms
+'NTag.Qutrit.Sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.diagPhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.xmat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.tr0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.frob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.xmat_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.phase_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.diag_parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.decomposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.score_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.frob_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.score_upper1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.score_upper2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.score_upper3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.en' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.ov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.weighted_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.residual_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.split_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.squared_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.IsFilter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.probs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.filterScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.cauchy_ov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.self_ov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.filter_compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.amp_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.phys_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.subnorm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.filter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.self_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.three_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.canonical_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.score_maxima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.fourierRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.invSqrt3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.fourierU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.fourierS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.scale_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.fourier_phase_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.fourier_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.left_fourier_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.right_fourier_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.fourier_born' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.fourier_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.density7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.entry_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.density7_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.raw_fourier_density7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.normFilter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.one_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.one_filter_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.EnsembleScores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.attain_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.arbitrary_filter_maxima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.scale_frob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.scale_xmat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.scale_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.scale_mom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.phase_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.has_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.ActualScores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.full_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.qutrit_pure_test_maxima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.en_vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.ov_vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.mix_vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.actual_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.overlap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.one_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.ker_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.perp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.perp_frob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.perp_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.two_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.two_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.H' does not depend on any axioms
+'NTag.Qutrit.tag3' does not depend on any axioms
+'NTag.Qutrit.physicalOutput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.physical_output_is_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.measure_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.measure_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.measure_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.density_as_matrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.measure_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.rawContrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.raw_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.RawScores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.raw_all_measurements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.unitEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.amplitude_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.amplitude_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.amplitude_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.physicalScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.physical_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.root21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.root21_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.root21_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.root21_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.root21_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.oneIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.realTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.twoIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.threeIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.modelDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.density_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.one_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.two_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.three_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.achieved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.born' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.mark21' does not depend on any axioms
+'NTag.gap21' does not depend on any axioms
+'NTag.sidon21' does not depend on any axioms
+'NTag.relative21' does not depend on any axioms
+'NTag.relative_zero' does not depend on any axioms
+'NTag.character21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.twirl_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.cross_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.phaseAvg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.phase_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.diffPh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.diff_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.char_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Flag.ampRef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Flag.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Flag.labelTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Flag.atRef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Flag.raw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Flag.average_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Flag.average_ref_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Flag.avgMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AuditQutrit
+'NTag.Qutrit.Res.sqc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.dc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.e2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.cub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.csq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.det_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.form_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.pair_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.switch_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.matching_at_switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.regimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.trueContrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.TrueScores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.displays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.filter_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.all_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.PSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.RSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.subnorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.lift_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.pair_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.pair_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.basis_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.basis_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.tauScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.filt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.actual_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.single_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.mass_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.three_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.two_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.one_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.cc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.cc_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.norm_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.dc_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.det_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.form_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.form_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.form_cap_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.form_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.form_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.branch_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.target_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.rotPhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.exp_at_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.rotation_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.normal_herm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.cap_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.tA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.tB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.form_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.cc_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.form_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.val1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.val2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.val1_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.val2_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.one_pure_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NTag.Qutrit.Res.two_pure_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AuditResAll
+EXIT 0
